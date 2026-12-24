@@ -88,13 +88,35 @@ Grid container adalah elemen parent yang mengontrol layout grid. Berikut adalah 
 
 Properti pertama yang harus didefinisikan untuk membuat grid container:
 
-                    `.container { display: grid; }`
+                    
+
+```css
+.container  {
+  display: grid;
+}
+```
 
 ### 2. grid-template-columns & grid-template-rows
 
 Mendefinisikan ukuran kolom dan baris dalam grid:
 
-                    `/* Membuat 3 kolom dengan lebar yang sama */ .container { display: grid; grid-template-columns: 1fr 1fr 1fr; /* atau bisa ditulis: */ grid-template-columns: repeat(3, 1fr); } /* Membuat kolom dengan ukuran berbeda */ .container { grid-template-columns: 200px 1fr 100px; grid-template-rows: 100px 200px; }`
+                    
+
+```css
+/* Membuat 3 kolom dengan lebar yang sama */
+.container  {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  /* atau bisa ditulis: */
+grid-template-columns: repeat(3, 1fr);
+}
+
+/* Membuat kolom dengan ukuran berbeda */
+.container  {
+  grid-template-columns: 200px 1fr 100px;
+  grid-template-rows: 100px 200px;
+}
+```
 
 A
 
@@ -112,13 +134,36 @@ F
 
 Mengatur jarak antara grid items:
 
-                    `.container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; /* jarak 20px untuk semua arah */ /* atau */ gap: 20px 10px; /* 20px vertikal, 10px horizontal */ }`
+                    
+
+```css
+.container  {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  /* jarak 20px untuk semua arah */
+
+/* atau */
+gap: 20px 10px;
+  /* 20px vertikal, 10px horizontal */
+}
+```
 
 ### 4. grid-template-areas
 
 Cara yang sangat intuitif untuk mendefinisikan layout dengan nama area:
 
-                    `.container { display: grid; grid-template-areas: "header header header" "sidebar main main" "footer footer footer"; grid-template-columns: 200px 1fr 1fr; grid-template-rows: 60px 1fr 60px; gap: 10px; }`
+                    
+
+```css
+.container  {
+  display: grid;
+  grid-template-areas: "header header header" "sidebar main main" "footer footer footer";
+  grid-template-columns: 200px 1fr 1fr;
+  grid-template-rows: 60px 1fr 60px;
+  gap: 10px;
+}
+```
 
  Contoh Layout dengan Grid Areas
 
@@ -138,13 +183,46 @@ Grid items adalah elemen-elemen child yang bisa diposisikan dalam grid dengan be
 
 Mengatur posisi item berdasarkan garis grid:
 
-                    `.item1 { grid-column: 1 / 3; /* dari garis 1 sampai 3 */ grid-row: 1 / 2; } /* Shorthand */ .item2 { grid-column: span 2; /* span 2 kolom */ grid-row: span 1; }`
+                    
+
+```css
+.item1  {
+  grid-column: 1 / 3;
+  /* dari garis 1 sampai 3 */
+grid-row: 1 / 2;
+}
+
+/* Shorthand */
+.item2  {
+  grid-column: span 2;
+  /* span 2 kolom */
+grid-row: span 1;
+}
+```
 
 ### 2. grid-area
 
 Menempatkan item ke area yang sudah didefinisikan:
 
-                    `.header { grid-area: header; } .sidebar { grid-area: sidebar; } .main { grid-area: main; } .footer { grid-area: footer; }`
+                    
+
+```css
+.header  {
+  grid-area: header;
+}
+
+.sidebar  {
+  grid-area: sidebar;
+}
+
+.main  {
+  grid-area: main;
+}
+
+.footer  {
+  grid-area: footer;
+}
+```
 
 ![CSS Grid Areas](https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?w=800&h=400&fit=crop)
 
@@ -154,9 +232,49 @@ Visualisasi grid areas dalam layout web
 
 Mari kita buat contoh website sederhana menggunakan CSS Grid:
 
-                    `<div class="website-container"> <header class="header">Header</header> <nav class="navigation">Navigation</nav> <main class="content">Main Content</main> <aside class="sidebar">Sidebar</aside> <footer class="footer">Footer</footer> </div>`
+                    
 
-                    `.website-container { display: grid; grid-template-areas: "header header header" "nav content sidebar" "footer footer footer"; grid-template-columns: 200px 1fr 250px; grid-template-rows: 80px 1fr 60px; min-height: 100vh; gap: 10px; } .header { grid-area: header; background: #667eea; } .navigation { grid-area: nav; background: #764ba2; } .content { grid-area: content; background: #f093fb; } .sidebar { grid-area: sidebar; background: #4facfe; } .footer { grid-area: footer; background: #43e97b; }`
+```css
+<div class="website-container"> <header class="header">Header</header> <nav class="navigation">Navigation</nav> <main class="content">Main Content</main> <aside class="sidebar">Sidebar</aside> <footer class="footer">Footer</footer> </div>
+```
+
+                    
+
+```css
+.website-container  {
+  display: grid;
+  grid-template-areas: "header header header" "nav content sidebar" "footer footer footer";
+  grid-template-columns: 200px 1fr 250px;
+  grid-template-rows: 80px 1fr 60px;
+  min-height: 100vh;
+  gap: 10px;
+}
+
+.header  {
+  grid-area: header;
+  background: #667eea;
+}
+
+.navigation  {
+  grid-area: nav;
+  background: #764ba2;
+}
+
+.content  {
+  grid-area: content;
+  background: #f093fb;
+}
+
+.sidebar  {
+  grid-area: sidebar;
+  background: #4facfe;
+}
+
+.footer  {
+  grid-area: footer;
+  background: #43e97b;
+}
+```
 
 Tutorial praktek membuat layout website dengan CSS Grid
 
@@ -164,13 +282,47 @@ Tutorial praktek membuat layout website dengan CSS Grid
 
 CSS Grid sangat powerful untuk membuat layout responsive. Kita bisa menggunakan media queries untuk mengubah grid template:
 
-                    `/* Desktop */ .container { display: grid; grid-template-areas: "header header header" "sidebar main main" "footer footer footer"; grid-template-columns: 250px 1fr 1fr; } /* Tablet */ @media (max-width: 768px) { .container { grid-template-areas: "header header" "main main" "sidebar sidebar" "footer footer"; grid-template-columns: 1fr 1fr; } } /* Mobile */ @media (max-width: 480px) { .container { grid-template-areas: "header" "main" "sidebar" "footer"; grid-template-columns: 1fr; } }`
+                    
+
+```css
+/* Desktop */
+.container  {
+  display: grid;
+  grid-template-areas: "header header header" "sidebar main main" "footer footer footer";
+  grid-template-columns: 250px 1fr 1fr;
+}
+
+/* Tablet */
+@media (max-width: 768px)  {
+  .container  {
+  grid-template-areas: "header header" "main main" "sidebar sidebar" "footer footer";
+  grid-template-columns: 1fr 1fr;
+}
+}
+
+/* Mobile */
+@media (max-width: 480px)  {
+  .container  {
+  grid-template-areas: "header" "main" "sidebar" "footer";
+  grid-template-columns: 1fr;
+}
+}
+```
 
 ### Fungsi Auto-fit dan Auto-fill
 
 Untuk membuat grid yang benar-benar responsif tanpa media queries:
 
-                    `/* Grid akan menyesuaikan jumlah kolom berdasarkan lebar container */ .responsive-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }`
+                    
+
+```css
+/* Grid akan menyesuaikan jumlah kolom berdasarkan lebar container */
+.responsive-grid  {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+```
 
 ![Responsive Design](https://images.unsplash.com/photo-1559028006-448665bd7c7f?w=800&h=400&fit=crop)
 
@@ -182,13 +334,29 @@ Implementasi responsive design dengan CSS Grid
 
 Unit `fr` (fraction) sangat berguna untuk membuat kolom yang fleksibel:
 
-                    `/* Lebih fleksibel daripada persentase */ .container { grid-template-columns: 1fr 2fr 1fr; /* kolom tengah 2x lebih besar */ }`
+                    
+
+```css
+/* Lebih fleksibel daripada persentase */
+.container  {
+  grid-template-columns: 1fr 2fr 1fr;
+  /* kolom tengah 2x lebih besar */
+}
+```
 
 ### 2. Kombinasikan dengan Flexbox
 
 Grid untuk layout utama, Flexbox untuk komponen kecil:
 
-                    `.grid-item { display: flex; align-items: center; justify-content: center; }`
+                    
+
+```css
+.grid-item  {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+```
 
 ### 3. Manfaatkan Grid DevTools
 
@@ -198,7 +366,28 @@ Browser modern memiliki DevTools yang sangat membantu untuk debugging grid layou
 
 Selalu sediakan fallback untuk browser yang belum support grid:
 
-                    `/* Fallback */ .item { float: left; width: 33.33%; } /* Grid untuk browser modern */ @supports (display: grid) { .container { display: grid; grid-template-columns: repeat(3, 1fr); } .item { float: none; width: auto; } }`
+                    
+
+```css
+/* Fallback */
+.item  {
+  float: left;
+  width: 33.33%;
+}
+
+/* Grid untuk browser modern */
+@supports (display: grid)  {
+  .container  {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.item  {
+  float: none;
+  width: auto;
+}
+}
+```
 
 **Yang perlu diingat:**
 

@@ -108,13 +108,33 @@ Flex container mengontrol bagaimana flex items diatur. Berikut properti-properti
 
 Properti pertama untuk membuat flex container:
 
-                    `.container { display: flex; /* inline-flex untuk inline container */ }`
+                    
+
+```css
+.container  {
+  display: flex;
+  /* inline-flex untuk inline container */
+}
+```
 
 ### 2. flex-direction
 
 Mengatur arah main axis:
 
-                    `.container { flex-direction: row; /* default - horizontal */ flex-direction: row-reverse; /* horizontal terbalik */ flex-direction: column; /* vertikal */ flex-direction: column-reverse; /* vertikal terbalik */ }`
+                    
+
+```css
+.container  {
+  flex-direction: row;
+  /* default - horizontal */
+flex-direction: row-reverse;
+  /* horizontal terbalik */
+flex-direction: column;
+  /* vertikal */
+flex-direction: column-reverse;
+  /* vertikal terbalik */
+}
+```
 
 1
 
@@ -126,7 +146,24 @@ Mengatur arah main axis:
 
 Mengatur alignment di main axis:
 
-                    `.container { justify-content: flex-start; /* default - ke awal */ justify-content: flex-end; /* ke akhir */ justify-content: center; /* tengah */ justify-content: space-between; /* jarak sama, tanpa di pinggir */ justify-content: space-around; /* jarak sama, dengan di pinggir */ justify-content: space-evenly; /* jarak benar-benar sama */ }`
+                    
+
+```css
+.container  {
+  justify-content: flex-start;
+  /* default - ke awal */
+justify-content: flex-end;
+  /* ke akhir */
+justify-content: center;
+  /* tengah */
+justify-content: space-between;
+  /* jarak sama, tanpa di pinggir */
+justify-content: space-around;
+  /* jarak sama, dengan di pinggir */
+justify-content: space-evenly;
+  /* jarak benar-benar sama */
+}
+```
 
 A
 
@@ -138,7 +175,22 @@ C
 
 Mengatur alignment di cross axis:
 
-                    `.container { align-items: stretch; /* default - memenuhi tinggi container */ align-items: flex-start; /* ke awal cross axis */ align-items: flex-end; /* ke akhir cross axis */ align-items: center; /* tengah cross axis */ align-items: baseline; /* sejajar dengan baseline text */ }`
+                    
+
+```css
+.container  {
+  align-items: stretch;
+  /* default - memenuhi tinggi container */
+align-items: flex-start;
+  /* ke awal cross axis */
+align-items: flex-end;
+  /* ke akhir cross axis */
+align-items: center;
+  /* tengah cross axis */
+align-items: baseline;
+  /* sejajar dengan baseline text */
+}
+```
 
 Short
 
@@ -150,7 +202,18 @@ Normal
 
 Mengatur apakah items boleh wrap ke baris baru:
 
-                    `.container { flex-wrap: nowrap; /* default - tidak wrap */ flex-wrap: wrap; /* wrap ke baris baru */ flex-wrap: wrap-reverse; /* wrap dengan urutan terbalik */ }`
+                    
+
+```css
+.container  {
+  flex-wrap: nowrap;
+  /* default - tidak wrap */
+flex-wrap: wrap;
+  /* wrap ke baris baru */
+flex-wrap: wrap-reverse;
+  /* wrap dengan urutan terbalik */
+}
+```
 
  Flex Wrap Example
 
@@ -168,7 +231,20 @@ Item 5
 
 Mengatur jarak antara flex items:
 
-                    `.container { gap: 1rem; /* jarak sama untuk semua */ gap: 1rem 2rem; /* row-gap column-gap */ row-gap: 1rem; /* jarak antar baris */ column-gap: 2rem; /* jarak antar kolom */ }`
+                    
+
+```css
+.container  {
+  gap: 1rem;
+  /* jarak sama untuk semua */
+gap: 1rem 2rem;
+  /* row-gap column-gap */
+row-gap: 1rem;
+  /* jarak antar baris */
+column-gap: 2rem;
+  /* jarak antar kolom */
+}
+```
 
 ## Properti Flex Items
 
@@ -178,7 +254,18 @@ Flex items memiliki properti untuk mengontrol perilaku individual mereka:
 
 Mengatur seberapa banyak item akan tumbuh untuk mengisi ruang kosong:
 
-                    `.item { flex-grow: 0; /* default - tidak tumbuh */ flex-grow: 1; /* tumbuh sama dengan item lain */ flex-grow: 2; /* tumbuh 2x lebih besar */ }`
+                    
+
+```css
+.item  {
+  flex-grow: 0;
+  /* default - tidak tumbuh */
+flex-grow: 1;
+  /* tumbuh sama dengan item lain */
+flex-grow: 2;
+  /* tumbuh 2x lebih besar */
+}
+```
 
  Flex Grow Demo
 
@@ -192,13 +279,37 @@ grow: 1
 
 Mengatur seberapa banyak item akan menyusut jika tidak ada cukup ruang:
 
-                    `.item { flex-shrink: 1; /* default - bisa menyusut */ flex-shrink: 0; /* tidak akan menyusut */ flex-shrink: 2; /* menyusut 2x lebih cepat */ }`
+                    
+
+```css
+.item  {
+  flex-shrink: 1;
+  /* default - bisa menyusut */
+flex-shrink: 0;
+  /* tidak akan menyusut */
+flex-shrink: 2;
+  /* menyusut 2x lebih cepat */
+}
+```
 
 ### 3. flex-basis
 
 Mengatur ukuran awal item sebelum ruang tersisa didistribusikan:
 
-                    `.item { flex-basis: auto; /* default - berdasarkan content */ flex-basis: 200px; /* ukuran tetap 200px */ flex-basis: 50%; /* 50% dari container */ flex-basis: 0; /* tidak ada basis size */ }`
+                    
+
+```css
+.item  {
+  flex-basis: auto;
+  /* default - berdasarkan content */
+flex-basis: 200px;
+  /* ukuran tetap 200px */
+flex-basis: 50%;
+  /* 50% dari container */
+flex-basis: 0;
+  /* tidak ada basis size */
+}
+```
 
  Flex Basis Demo
 
@@ -212,13 +323,41 @@ Mengatur ukuran awal item sebelum ruang tersisa didistribusikan:
 
 Kombinasi dari flex-grow, flex-shrink, dan flex-basis:
 
-                    `.item { flex: 1; /* grow: 1, shrink: 1, basis: 0% */ flex: 0 1 auto; /* grow: 0, shrink: 1, basis: auto (default) */ flex: 2 1 200px; /* grow: 2, shrink: 1, basis: 200px */ flex: none; /* grow: 0, shrink: 0, basis: auto */ }`
+                    
+
+```css
+.item  {
+  flex: 1;
+  /* grow: 1, shrink: 1, basis: 0% */
+flex: 0 1 auto;
+  /* grow: 0, shrink: 1, basis: auto (default) */
+flex: 2 1 200px;
+  /* grow: 2, shrink: 1, basis: 200px */
+flex: none;
+  /* grow: 0, shrink: 0, basis: auto */
+}
+```
 
 ### 5. align-self
 
 Override align-items untuk item individual:
 
-                    `.item { align-self: auto; /* ikuti align-items container */ align-self: flex-start; /* ke awal cross axis */ align-self: flex-end; /* ke akhir cross axis */ align-self: center; /* tengah cross axis */ align-self: stretch; /* memenuhi tinggi container */ }`
+                    
+
+```css
+.item  {
+  align-self: auto;
+  /* ikuti align-items container */
+align-self: flex-start;
+  /* ke awal cross axis */
+align-self: flex-end;
+  /* ke akhir cross axis */
+align-self: center;
+  /* tengah cross axis */
+align-self: stretch;
+  /* memenuhi tinggi container */
+}
+```
 
  Align Self Demo
 
@@ -234,7 +373,25 @@ Stretch
 
 Mengubah urutan visual item tanpa mengubah HTML:
 
-                    `.item1 { order: 3; } /* muncul ketiga */ .item2 { order: 1; } /* muncul pertama */ .item3 { order: 2; } /* muncul kedua */`
+                    
+
+```css
+.item1  {
+  order: 3;
+}
+
+/* muncul ketiga */
+.item2  {
+  order: 1;
+}
+
+/* muncul pertama */
+.item3  {
+  order: 2;
+}
+
+/* muncul kedua */
+```
 
 ![CSS Flexbox Properties](https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=800&h=400&fit=crop)
 
@@ -248,9 +405,41 @@ Mari kita lihat beberapa contoh praktis penggunaan Flexbox dalam kehidupan nyata
 
 Membuat navigation yang responsive dengan Flexbox:
 
-                    `<nav class="navbar"> <div class="nav-logo">Brand</div> <ul class="nav-links"> <li><a href="#">Home</a></li> <li><a href="#">About</a></li> <li><a href="#">Services</a></li> <li><a href="#">Contact</a></li> </ul> </nav>`
+                    
 
-                    `.navbar { display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; background: #667eea; color: white; } .nav-links { display: flex; list-style: none; gap: 2rem; margin: 0; } .nav-links a { color: white; text-decoration: none; transition: opacity 0.3s; } .nav-links a:hover { opacity: 0.8; }`
+```css
+<nav class="navbar"> <div class="nav-logo">Brand</div> <ul class="nav-links"> <li><a href="#">Home</a></li> <li><a href="#">About</a></li> <li><a href="#">Services</a></li> <li><a href="#">Contact</a></li> </ul> </nav>
+```
+
+                    
+
+```css
+.navbar  {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: #667eea;
+  color: white;
+}
+
+.nav-links  {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+  margin: 0;
+}
+
+.nav-links a  {
+  color: white;
+  text-decoration: none;
+  transition: opacity 0.3s;
+}
+
+.nav-links a:hover  {
+  opacity: 0.8;
+}
+```
 
  Navigation Demo
 
@@ -268,7 +457,24 @@ Brand
 
 Membuat card layout yang fleksibel:
 
-                    `.card-container { display: flex; flex-wrap: wrap; gap: 1rem; } .card { flex: 1 1 300px; /* grow, shrink, basis */ padding: 1.5rem; background: white; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }`
+                    
+
+```css
+.card-container  {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.card  {
+  flex: 1 1 300px;
+  /* grow, shrink, basis */
+padding: 1.5rem;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+```
 
  Card Layout Demo
 
@@ -288,7 +494,29 @@ Ut enim ad minim veniam, quis nostrud exercitation.
 
 Salah satu kasus penggunaan paling populer - centering:
 
-                    `/* Perfect centering */ .center-container { display: flex; justify-content: center; /* horizontal center */ align-items: center; /* vertical center */ height: 100vh; } /* Center dengan flex direction column */ .center-column { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; min-height: 200px; }`
+                    
+
+```css
+/* Perfect centering */
+.center-container  {
+  display: flex;
+  justify-content: center;
+  /* horizontal center */
+align-items: center;
+  /* vertical center */
+height: 100vh;
+}
+
+/* Center dengan flex direction column */
+.center-column  {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  min-height: 200px;
+}
+```
 
  Perfect Centering
 
@@ -302,17 +530,113 @@ Flexbox sangat powerful untuk membuat layout responsive. Berikut beberapa teknik
 
 ### 1. Responsive Navigation
 
-                    `/* Desktop */ .navbar { display: flex; justify-content: space-between; align-items: center; } .nav-links { display: flex; gap: 2rem; } /* Mobile */ @media (max-width: 768px) { .navbar { flex-direction: column; gap: 1rem; } .nav-links { flex-direction: column; width: 100%; text-align: center; } }`
+                    
+
+```css
+/* Desktop */
+.navbar  {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-links  {
+  display: flex;
+  gap: 2rem;
+}
+
+/* Mobile */
+@media (max-width: 768px)  {
+  .navbar  {
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.nav-links  {
+  flex-direction: column;
+  width: 100%;
+  text-align: center;
+}
+}
+```
 
 ### 2. Flexible Card Grid
 
-                    `.card-grid { display: flex; flex-wrap: wrap; gap: 1rem; } .card { flex: 1 1 calc(33.333% - 1rem); /* 3 kolom di desktop */ } @media (max-width: 768px) { .card { flex: 1 1 calc(50% - 1rem); /* 2 kolom di tablet */ } } @media (max-width: 480px) { .card { flex: 1 1 100%; /* 1 kolom di mobile */ } }`
+                    
+
+```css
+.card-grid  {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.card  {
+  flex: 1 1 calc(33.333% - 1rem);
+  /* 3 kolom di desktop */
+}
+
+@media (max-width: 768px)  {
+  .card  {
+  flex: 1 1 calc(50% - 1rem);
+  /* 2 kolom di tablet */
+}
+}
+
+@media (max-width: 480px)  {
+  .card  {
+  flex: 1 1 100%;
+  /* 1 kolom di mobile */
+}
+}
+```
 
 ### 3. Holy Grail Layout
 
 Layout klasik dengan header, footer, sidebar, dan main content:
 
-                    `.holy-grail { display: flex; flex-direction: column; min-height: 100vh; } .header, .footer { flex: 0 0 auto; /* tidak grow/shrink */ } .main-content { display: flex; flex: 1; /* mengisi ruang tersisa */ } .sidebar { flex: 0 0 250px; /* lebar tetap */ } .content { flex: 1; /* mengisi sisa ruang */ } @media (max-width: 768px) { .main-content { flex-direction: column; } .sidebar { flex: 0 0 auto; order: 2; /* sidebar di bawah content */ } }`
+                    
+
+```css
+.holy-grail  {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.header, .footer  {
+  flex: 0 0 auto;
+  /* tidak grow/shrink */
+}
+
+.main-content  {
+  display: flex;
+  flex: 1;
+  /* mengisi ruang tersisa */
+}
+
+.sidebar  {
+  flex: 0 0 250px;
+  /* lebar tetap */
+}
+
+.content  {
+  flex: 1;
+  /* mengisi sisa ruang */
+}
+
+@media (max-width: 768px)  {
+  .main-content  {
+  flex-direction: column;
+}
+
+.sidebar  {
+  flex: 0 0 auto;
+  order: 2;
+  /* sidebar di bawah content */
+}
+}
+```
 
 ![Responsive Design](https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&h=400&fit=crop)
 
@@ -324,31 +648,117 @@ Responsive design dengan CSS Flexbox
 
 Flexbox ideal untuk layout satu dimensi (baris atau kolom), sedangkan CSS Grid untuk layout 2D:
 
-                    `/* Flexbox - untuk navbar, card row, button group */ .navbar { display: flex; } /* Grid - untuk page layout */ .page-layout { display: grid; }`
+                    
+
+```css
+/* Flexbox - untuk navbar, card row, button group */
+.navbar  {
+  display: flex;
+}
+
+/* Grid - untuk page layout */
+.page-layout  {
+  display: grid;
+}
+```
 
 ### 2. Hati-hati dengan flex-shrink
 
 Secara default, flex items bisa menyusut. Gunakan `flex-shrink: 0` jika tidak ingin item menyusut:
 
-                    `.button { flex-shrink: 0; /* button tidak boleh terlalu kecil */ padding: 0.5rem 1rem; }`
+                    
+
+```css
+.button  {
+  flex-shrink: 0;
+  /* button tidak boleh terlalu kecil */
+padding: 0.5rem 1rem;
+}
+```
 
 ### 3. Gunakan gap untuk Spacing
 
 Lebih baik menggunakan `gap` daripada margin untuk jarak antar item:
 
-                    `/* Lebih baik */ .container { display: flex; gap: 1rem; } /* Hindari */ .item { margin-right: 1rem; }`
+                    
+
+```css
+/* Lebih baik */
+.container  {
+  display: flex;
+  gap: 1rem;
+}
+
+/* Hindari */
+.item  {
+  margin-right: 1rem;
+}
+```
 
 ### 4. Fallback untuk Browser Lama
 
 Meskipun flexbox sudah didukung luas, tetap sediakan fallback:
 
-                    `/* Fallback */ .item { display: inline-block; width: 33.33%; } /* Flexbox untuk browser modern */ @supports (display: flex) { .container { display: flex; } .item { display: block; width: auto; flex: 1; } }`
+                    
+
+```css
+/* Fallback */
+.item  {
+  display: inline-block;
+  width: 33.33%;
+}
+
+/* Flexbox untuk browser modern */
+@supports (display: flex)  {
+  .container  {
+  display: flex;
+}
+
+.item  {
+  display: block;
+  width: auto;
+  flex: 1;
+}
+}
+```
 
 ### 5. Common Flexbox Patterns
 
 Beberapa pattern yang sering digunakan:
 
-                    `/* Equal height columns */ .equal-height { display: flex; align-items: stretch; } /* Sticky footer */ .page { display: flex; flex-direction: column; min-height: 100vh; } .main { flex: 1; } /* Space between first and last item */ .space-between { display: flex; justify-content: space-between; } /* Center everything */ .center-all { display: flex; justify-content: center; align-items: center; }`
+                    
+
+```css
+/* Equal height columns */
+.equal-height  {
+  display: flex;
+  align-items: stretch;
+}
+
+/* Sticky footer */
+.page  {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main  {
+  flex: 1;
+}
+
+/* Space between first and last item */
+.space-between  {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Center everything */
+.center-all  {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+```
 
 ### 6. Debugging Flexbox
 
@@ -378,4 +788,4 @@ Tips untuk debugging layout flexbox:
 
  Selamat! Anda sudah menguasai CSS Flexbox
 
-Selamat Mencoba! 
+Selamat Mencoba!
