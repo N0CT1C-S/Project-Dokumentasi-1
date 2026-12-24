@@ -1,24 +1,27 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
+import { useEffect, useMemo, useState } from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
 import {
-  ArrowUpRight,
+  ArrowLeft,
+  ArrowRight,
   BookOpen,
   Bookmark,
   BookmarkCheck,
   Calendar,
   Clock,
   Folder,
+  Info,
   LayoutGrid,
-  List,
-  Menu,
-  MoonStar,
-  RotateCcw,
-  Search,
-  SunMedium,
-  Tag,
-  X
+  List
 } from "lucide-react";
-import { allTags, categories, posts } from "./data/posts";
+import { docCategories, projectCategories, slugifyCategory } from "./data/categories";
+import { allItems, articles, projects } from "./data/items";
+import { useLocalStorage } from "./hooks/useLocalStorage";
+import { useTheme } from "./hooks/useTheme";
+import { useRouter } from "./hooks/useRouter";
+import { Sidebar } from "./components/layout/Sidebar";
+import { TopBar } from "./components/layout/TopBar";
+import { ContextPanel } from "./components/layout/ContextPanel";
+import { CommandPalette } from "./components/search/CommandPalette";
 
 function formatDate(dateString) {
   return new Date(dateString).toLocaleDateString("id-ID", {
@@ -28,469 +31,550 @@ function formatDate(dateString) {
   });
 }
 
+function migrateBookmarks(raw) {
+  if (!Array.isArray(raw)) return [];
+  return [
+    ...new Set(
+      raw.map((entry) => {
+        if (typeof entry === "string" && entry.includes(":")) return entry;
+        const num = Number(entry);
+        return num === 7 ? "project:7" : `article:${num}`;
+      })
+    )
+  ];
+}
+
+function itemPath(item) {
+  return item.kind === "project" ? `/projects/${item.slug}` : `/docs/${item.slug}`;
+}
+
 export default function App() {
-  const [theme, setTheme] = useState(() => localStorage.getItem("theme") || "dark");
-  const [query, setQuery] = useState("");
-  const [category, setCategory] = useState("Semua");
-  const [selectedTags, setSelectedTags] = useState([]);
+  const { theme, toggleTheme } = useTheme();
+  const { path, navigate } = useRouter();
+  const [bookmarks, setBookmarks] = useLocalStorage("sigmacode_saved", [], migrateBookmarks);
+  const [recentIds, setRecentIds] = useLocalStorage("sigmacode_recent", []);
   const [sortBy, setSortBy] = useState("newest");
-  const [viewMode, setViewMode] = useState("grid");
-  const [onlySaved, setOnlySaved] = useState(false);
-  const [savedIds, setSavedIds] = useState(() => {
-    try {
-      return JSON.parse(localStorage.getItem("sigmacode_saved") || "[]");
-    } catch {
-      return [];
-    }
-  });
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [activePost, setActivePost] = useState(null);
-  const searchRef = useRef(null);
+  const [viewMode, setViewMode] = useState("list");
+  const [sidebarOpen, setSidebarOpen] = useState(() =>
+    typeof window !== "undefined" ? window.innerWidth > 768 : true
+  );
+  const [contextOpen, setContextOpen] = useState(() =>
+    typeof window !== "undefined" ? window.innerWidth > 1024 : true
+  );
+  const [paletteOpen, setPaletteOpen] = useState(false);
 
   const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 200, damping: 30, restDelta: 0.001 });
+  const scaleX = useSpring(scrollYProgress, { stiffness: 260, damping: 34, restDelta: 0.001 });
+
+  const activeItem = useMemo(() => {
+    if (path.startsWith("/projects/")) {
+      const slug = path.replace("/projects/", "");
+      return projects.find((p) => p.slug === slug) || null;
+    }
+    if (path.startsWith("/docs/")) {
+      const slug = path.replace("/docs/", "");
+      return articles.find((a) => a.slug === slug) || null;
+    }
+    return null;
+  }, [path]);
 
   useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("theme", theme);
-  }, [theme]);
-
-  useEffect(() => {
-    localStorage.setItem("sigmacode_saved", JSON.stringify(savedIds));
-  }, [savedIds]);
+    if (!activeItem) return;
+    setRecentIds((prev) => [activeItem.id, ...prev.filter((id) => id !== activeItem.id)].slice(0, 8));
+  }, [activeItem, setRecentIds]);
 
   useEffect(() => {
     const onKeyDown = (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        searchRef.current?.focus();
-      } else if (e.key === "/" && document.activeElement?.tagName !== "INPUT") {
+        setPaletteOpen((v) => !v);
+      } else if (
+        e.key === "/" &&
+        !paletteOpen &&
+        !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)
+      ) {
         e.preventDefault();
-        searchRef.current?.focus();
+        setPaletteOpen(true);
       } else if (e.key === "Escape") {
-        setActivePost(null);
-        setMenuOpen(false);
+        setPaletteOpen(false);
+        if (window.innerWidth <= 768) setSidebarOpen(false);
+        if (window.innerWidth <= 1024) setContextOpen(false);
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [paletteOpen]);
 
-  const toggleTag = (tag) => {
-    setSelectedTags((prev) =>
-      prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]
-    );
+  const handleNavigate = (target) => {
+    navigate(target);
+    if (window.innerWidth <= 768) setSidebarOpen(false);
   };
 
-  const toggleSave = (e, id) => {
-    e.stopPropagation();
-    setSavedIds((prev) =>
-      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
-    );
+  const handleSelectItem = (item) => {
+    handleNavigate(itemPath(item));
   };
 
-  const resetFilters = () => {
-    setQuery("");
-    setCategory("Semua");
-    setSelectedTags([]);
-    setOnlySaved(false);
-    setSortBy("newest");
+  const toggleSave = (id) => {
+    setBookmarks((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
   };
 
-  const filteredPosts = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    const list = posts.filter((post) => {
-      if (onlySaved && !savedIds.includes(post.id)) return false;
-      if (
-        category !== "Semua" &&
-        post.category.toLowerCase() !== category.toLowerCase() &&
-        !post.tags.some((t) => t.toLowerCase() === category.toLowerCase())
-      ) {
-        return false;
-      }
-      if (
-        selectedTags.length > 0 &&
-        !selectedTags.every((t) => post.tags.includes(t))
-      ) {
-        return false;
-      }
-      if (!q) return true;
-      return (
-        post.title.toLowerCase().includes(q) ||
-        post.excerpt.toLowerCase().includes(q) ||
-        post.tags.some((t) => t.toLowerCase().includes(q))
-      );
-    });
-
-    return [...list].sort((a, b) => {
+  const sortItems = (list) =>
+    [...list].sort((a, b) => {
       if (sortBy === "oldest") return new Date(a.date) - new Date(b.date);
       if (sortBy === "title") return a.title.localeCompare(b.title);
       return new Date(b.date) - new Date(a.date);
     });
-  }, [query, category, selectedTags, sortBy, onlySaved, savedIds]);
 
-  const hasFilters = query || category !== "Semua" || selectedTags.length > 0 || onlySaved;
+  const relatedItems = useMemo(() => {
+    if (!activeItem) return [];
+    return allItems
+      .filter(
+        (candidate) =>
+          candidate.id !== activeItem.id &&
+          candidate.tags.some((tag) => activeItem.tags.includes(tag))
+      )
+      .slice(0, 4);
+  }, [activeItem]);
+
+  const recentItems = useMemo(
+    () => recentIds.map((id) => allItems.find((item) => item.id === id)).filter(Boolean),
+    [recentIds]
+  );
+
+  const bookmarkedItems = useMemo(
+    () => allItems.filter((item) => bookmarks.includes(item.id)),
+    [bookmarks]
+  );
+
+  const routeView = useMemo(() => {
+    if (activeItem) {
+      return {
+        type: "detail",
+        title: activeItem.title,
+        subtitle: activeItem.excerpt
+      };
+    }
+    if (path === "/projects") {
+      return {
+        type: "list",
+        title: "Projects",
+        subtitle: "Dokumentasi project IT dan eksperimen teknis.",
+        items: sortItems(projects),
+        emptyText: "Belum ada project pada daftar ini."
+      };
+    }
+    if (path === "/docs") {
+      return {
+        type: "list",
+        title: "Knowledge Base",
+        subtitle: "Catatan teknis, panduan, dan referensi pembelajaran.",
+        items: sortItems(articles),
+        emptyText: "Belum ada artikel pada daftar ini."
+      };
+    }
+    if (path === "/bookmarks") {
+      return {
+        type: "list",
+        title: "Bookmarks",
+        subtitle: "Daftar materi dan project yang disimpan.",
+        items: sortItems(bookmarkedItems),
+        emptyText: "Belum ada materi yang disimpan ke bookmark."
+      };
+    }
+    if (path === "/recent") {
+      return {
+        type: "list",
+        title: "Recently Viewed",
+        subtitle: "Riwayat dokumen yang terakhir dibuka.",
+        items: recentItems,
+        emptyText: "Belum ada riwayat dokumen yang dibuka."
+      };
+    }
+    if (path.startsWith("/category/")) {
+      const [, , group, catSlug] = path.split("/");
+      const pool = group === "projects" ? projectCategories : docCategories;
+      const source = group === "projects" ? projects : articles;
+      const label = pool.find((name) => slugifyCategory(name) === catSlug) || catSlug;
+      const matched = source.filter(
+        (item) => slugifyCategory(item.category) === catSlug
+      );
+      return {
+        type: "list",
+        title: label,
+        subtitle: group === "projects" ? "Kategori Project" : "Kategori Knowledge Base",
+        items: sortItems(matched),
+        emptyText: `Belum ada dokumen di kategori ${label}.`
+      };
+    }
+    return {
+      type: "overview",
+      title: "Overview",
+      subtitle: "Ringkasan dokumentasi IT dan catatan teknis SigmaCode."
+    };
+  }, [activeItem, path, sortBy, bookmarkedItems, recentItems]);
+
+  const breadcrumbs = useMemo(() => {
+    const base = [{ label: "SigmaCode", to: "/overview" }];
+    if (activeItem) {
+      base.push({
+        label: activeItem.kind === "project" ? "Projects" : "Knowledge Base",
+        to: activeItem.kind === "project" ? "/projects" : "/docs"
+      });
+      base.push({ label: activeItem.title, to: itemPath(activeItem) });
+      return base;
+    }
+    if (path.startsWith("/category/")) {
+      const group = path.split("/")[2];
+      base.push({
+        label: group === "projects" ? "Projects" : "Knowledge Base",
+        to: group === "projects" ? "/projects" : "/docs"
+      });
+    }
+    base.push({ label: routeView.title, to: path });
+    return base;
+  }, [activeItem, path, routeView.title]);
+
+  const renderCollection = (list, emptyText) => {
+    if (list.length === 0) {
+      return (
+        <div className="empty-state">
+          <span className="empty-title">Kosong</span>
+          <span className="empty-desc">{emptyText}</span>
+        </div>
+      );
+    }
+
+    if (viewMode === "grid") {
+      return (
+        <div className="doc-grid">
+          {list.map((item) => {
+            const saved = bookmarks.includes(item.id);
+            return (
+              <article
+                key={item.id}
+                className="doc-card"
+                onClick={() => handleSelectItem(item)}
+              >
+                <div>
+                  <div className="doc-card-top">
+                    <span className="doc-badge">{item.category}</span>
+                    <button
+                      type="button"
+                      className={`bookmark-btn ${saved ? "saved" : ""}`}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        toggleSave(item.id);
+                      }}
+                      aria-label="Simpan bookmark"
+                    >
+                      {saved ? (
+                        <BookmarkCheck size={15} strokeWidth={1.75} />
+                      ) : (
+                        <Bookmark size={15} strokeWidth={1.75} />
+                      )}
+                    </button>
+                  </div>
+                  <h2 className="doc-card-title">{item.title}</h2>
+                  <p className="doc-card-excerpt">{item.excerpt}</p>
+                </div>
+                <div className="doc-card-footer">
+                  <span>
+                    <Calendar size={12} strokeWidth={1.75} />
+                    {formatDate(item.date)}
+                  </span>
+                  <span>
+                    <Clock size={12} strokeWidth={1.75} />
+                    {item.readTime}
+                  </span>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      );
+    }
+
+    return (
+      <div className="doc-list">
+        {list.map((item) => {
+          const saved = bookmarks.includes(item.id);
+          const Icon = item.kind === "project" ? Folder : BookOpen;
+          return (
+            <div
+              key={item.id}
+              className="doc-row"
+              onClick={() => handleSelectItem(item)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => e.key === "Enter" && handleSelectItem(item)}
+            >
+              <div className="doc-row-main">
+                <span className="doc-row-icon">
+                  <Icon size={14} strokeWidth={1.75} />
+                </span>
+                <span className="doc-row-title">{item.title}</span>
+              </div>
+              <div className="doc-row-right">
+                <span className="doc-badge">{item.category}</span>
+                <span className="doc-row-meta">{formatDate(item.date)}</span>
+                <button
+                  type="button"
+                  className={`bookmark-btn ${saved ? "saved" : ""}`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    toggleSave(item.id);
+                  }}
+                  aria-label="Simpan bookmark"
+                >
+                  {saved ? (
+                    <BookmarkCheck size={14} strokeWidth={1.75} />
+                  ) : (
+                    <Bookmark size={14} strokeWidth={1.75} />
+                  )}
+                </button>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    );
+  };
 
   return (
-    <div>
-      <motion.div className="progress-bar" style={{ scaleX }} />
+    <div className="app-shell">
+      <motion.div className="reading-progress" style={{ scaleX }} />
 
-      <header className="navbar">
-        <div className="container nav-inner">
-          <a href="#top" className="logo">
-            <span className="logo-mark">Σ</span>
-            <span>SigmaCode</span>
-          </a>
+      {sidebarOpen && (
+        <div
+          className="mobile-backdrop"
+          style={{ display: window.innerWidth <= 768 ? "block" : "none" }}
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
 
-          <nav className="nav-links desktop-only">
-            {["Semua", "HTML", "CSS", "JavaScript"].map((item) => {
-              const active = category === item;
-              return (
-                <a
-                  key={item}
-                  href="#docs"
-                  className={active ? "active" : ""}
-                  onClick={() => setCategory(item)}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="navPill"
-                      className="nav-pill-bg"
-                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                    />
-                  )}
-                  {item === "Semua" ? "Dokumentasi" : item}
-                </a>
-              );
-            })}
-          </nav>
+      <Sidebar
+        open={sidebarOpen}
+        path={path}
+        onNavigate={handleNavigate}
+        onOpenPalette={() => setPaletteOpen(true)}
+        onCloseMobile={() => setSidebarOpen(false)}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+        bookmarkCount={bookmarkedItems.length}
+        recentCount={recentItems.length}
+        projects={projects}
+        articles={articles}
+      />
 
-          <div className="nav-actions">
-            <button
-              type="button"
-              className={`icon-btn ${onlySaved ? "active" : ""}`}
-              onClick={() => setOnlySaved((v) => !v)}
-              aria-label="Materi tersimpan"
-            >
-              <Bookmark size={15} />
-              <span>{savedIds.length}</span>
-            </button>
+      <div className="workspace">
+        <TopBar
+          breadcrumbs={breadcrumbs}
+          sidebarOpen={sidebarOpen}
+          contextOpen={contextOpen}
+          onToggleSidebar={() => setSidebarOpen((v) => !v)}
+          onToggleContext={() => setContextOpen((v) => !v)}
+          onOpenPalette={() => setPaletteOpen(true)}
+          onNavigate={handleNavigate}
+        />
 
-            <button
-              type="button"
-              className="theme-switch"
-              onClick={() => setTheme((t) => (t === "dark" ? "light" : "dark"))}
-              aria-label="Ganti tema"
-            >
-              <span className={theme === "light" ? "switch-item active" : "switch-item"}>
-                {theme === "light" && (
-                  <motion.span
-                    layoutId="themeThumb"
-                    className="switch-thumb"
-                    transition={{ type: "spring", stiffness: 450, damping: 32 }}
-                  />
-                )}
-                <SunMedium size={14} />
-              </span>
-              <span className={theme === "dark" ? "switch-item active" : "switch-item"}>
-                {theme === "dark" && (
-                  <motion.span
-                    layoutId="themeThumb"
-                    className="switch-thumb"
-                    transition={{ type: "spring", stiffness: 450, damping: 32 }}
-                  />
-                )}
-                <MoonStar size={14} />
-              </span>
-            </button>
-
-            <button
-              type="button"
-              className="icon-btn mobile-only"
-              onClick={() => setMenuOpen((v) => !v)}
-              aria-label="Menu"
-            >
-              {menuOpen ? <X size={16} /> : <Menu size={16} />}
-            </button>
-          </div>
-        </div>
-
-        <AnimatePresence>
-          {menuOpen && (
+        <div className="workspace-body">
+          <main className="main-content">
             <motion.div
-              className="mobile-drawer"
-              initial={{ opacity: 0, y: -8 }}
+              key={path}
+              className="page-inner"
+              initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.18 }}
+              transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
             >
-              {["Semua", "HTML", "CSS", "JavaScript"].map((item) => (
-                <a
-                  key={item}
-                  href="#docs"
-                  onClick={() => {
-                    setCategory(item);
-                    setMenuOpen(false);
-                  }}
-                >
-                  {item === "Semua" ? "Dokumentasi" : item}
-                </a>
-              ))}
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </header>
+              {routeView.type === "overview" && (
+                <>
+                  <div className="page-header">
+                    <div>
+                      <h1 className="page-title">{routeView.title}</h1>
+                      <p className="page-subtitle">{routeView.subtitle}</p>
+                    </div>
+                  </div>
 
-      <main className="container" id="top">
-        <section className="hero">
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35 }}
-          >
-            <div className="hero-badge">
-              <BookOpen size={13} />
-              <span>{posts.length} Modul Terstruktur</span>
-            </div>
-            <h1>Dokumentasi Web yang Bersih dan Terukur.</h1>
-            <p>
-              Kumpulan catatan HTML, CSS, dan JavaScript untuk membangun layout responsif, animasi halus, dan antarmuka modern.
-            </p>
-
-            <div className="search-row">
-              <div className="search-box">
-                <Search size={16} className="search-icon" />
-                <input
-                  ref={searchRef}
-                  type="text"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Cari tutorial, tag, atau topik..."
-                />
-                <span className="kbd">Ctrl+K</span>
-              </div>
-              {hasFilters && (
-                <button type="button" className="icon-btn" onClick={resetFilters}>
-                  <RotateCcw size={14} />
-                  <span>Reset</span>
-                </button>
-              )}
-            </div>
-          </motion.div>
-        </section>
-
-        <section id="docs">
-          <div className="toolbar">
-            <div className="pills">
-              {categories.map((cat) => {
-                const active = category === cat;
-                return (
-                  <button
-                    key={cat}
-                    type="button"
-                    className={`pill ${active ? "active" : ""}`}
-                    onClick={() => setCategory(cat)}
-                  >
-                    {active && (
-                      <motion.span
-                        layoutId="activeCategory"
-                        className="pill-bg"
-                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      />
-                    )}
-                    {cat}
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="controls">
-              <select
-                className="select"
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value)}
-                aria-label="Urutkan"
-              >
-                <option value="newest">Terbaru</option>
-                <option value="oldest">Terlama</option>
-                <option value="title">A - Z</option>
-              </select>
-
-              <button
-                type="button"
-                className={`icon-btn ${viewMode === "grid" ? "active" : ""}`}
-                onClick={() => setViewMode("grid")}
-                aria-label="Tampilan grid"
-              >
-                <LayoutGrid size={15} />
-              </button>
-              <button
-                type="button"
-                className={`icon-btn ${viewMode === "list" ? "active" : ""}`}
-                onClick={() => setViewMode("list")}
-                aria-label="Tampilan daftar"
-              >
-                <List size={15} />
-              </button>
-            </div>
-          </div>
-
-          <div className="tags-bar">
-            <Tag size={14} style={{ color: "var(--text-muted)", marginRight: 4 }} />
-            {allTags.map((tag) => (
-              <button
-                key={tag}
-                type="button"
-                className={`tag-chip ${selectedTags.includes(tag) ? "active" : ""}`}
-                onClick={() => toggleTag(tag)}
-              >
-                {tag}
-              </button>
-            ))}
-          </div>
-
-          {filteredPosts.length === 0 ? (
-            <div className="empty">
-              <p>Tidak ada materi yang cocok dengan filter saat ini.</p>
-            </div>
-          ) : (
-            <motion.div
-              layout
-              className={viewMode === "grid" ? "posts-grid" : "posts-list"}
-            >
-              <AnimatePresence mode="popLayout">
-                {filteredPosts.map((post) => {
-                  const isSaved = savedIds.includes(post.id);
-                  return (
-                    <motion.article
-                      layout
-                      key={post.id}
-                      initial={{ opacity: 0, y: 12 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, scale: 0.96 }}
-                      transition={{ duration: 0.22 }}
-                      className="card"
-                      onClick={() => setActivePost(post)}
-                    >
-                      <div>
-                        <div className="card-top">
-                          <span className="cat-label">
-                            <Folder size={13} />
-                            {post.category}
-                          </span>
-                          <button
-                            type="button"
-                            className={`bookmark-btn ${isSaved ? "saved" : ""}`}
-                            onClick={(e) => toggleSave(e, post.id)}
-                            aria-label="Simpan materi"
-                          >
-                            {isSaved ? <BookmarkCheck size={16} /> : <Bookmark size={16} />}
-                          </button>
-                        </div>
-
-                        <h2>{post.title}</h2>
-                        <p>{post.excerpt}</p>
-
-                        <div className="card-tags">
-                          {post.tags.map((tag) => (
-                            <span key={tag} className="mini-tag">{tag}</span>
-                          ))}
-                        </div>
+                  <div className="stats-row">
+                    <div className="stat-card">
+                      <div className="stat-top">
+                        <span>Projects</span>
+                        <Folder size={14} strokeWidth={1.75} />
                       </div>
-
-                      <div className="card-meta">
-                        <span>
-                          <Calendar size={12} />
-                          {formatDate(post.date)}
-                        </span>
-                        <span>
-                          <Clock size={12} />
-                          {post.readTime}
-                        </span>
+                      <span className="stat-value">{projects.length}</span>
+                    </div>
+                    <div className="stat-card">
+                      <div className="stat-top">
+                        <span>Knowledge Base</span>
+                        <BookOpen size={14} strokeWidth={1.75} />
                       </div>
-                    </motion.article>
-                  );
-                })}
-              </AnimatePresence>
-            </motion.div>
-          )}
-        </section>
-      </main>
+                      <span className="stat-value">{articles.length}</span>
+                    </div>
+                    <div className="stat-card">
+                      <div className="stat-top">
+                        <span>Bookmarks</span>
+                        <Bookmark size={14} strokeWidth={1.75} />
+                      </div>
+                      <span className="stat-value">{bookmarkedItems.length}</span>
+                    </div>
+                  </div>
 
-      <AnimatePresence>
-        {activePost && (
-          <motion.div
-            className="modal-backdrop"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setActivePost(null)}
-          >
-            <motion.div
-              className="modal"
-              initial={{ opacity: 0, y: 16, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 12, scale: 0.97 }}
-              transition={{ duration: 0.2 }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="modal-header">
-                <div>
-                  <span className="cat-label">{activePost.category}</span>
-                  <h2 style={{ marginTop: 6, fontSize: "1.2rem" }}>{activePost.title}</h2>
-                </div>
-                <button
-                  type="button"
-                  className="icon-btn"
-                  onClick={() => setActivePost(null)}
-                  aria-label="Tutup"
-                >
-                  <X size={16} />
-                </button>
-              </div>
-
-              <div className="card-meta">
-                <span>
-                  <Calendar size={12} />
-                  {formatDate(activePost.date)}
-                </span>
-                <span>
-                  <Clock size={12} />
-                  {activePost.readTime}
-                </span>
-                <span>{activePost.author}</span>
-              </div>
-
-              <p className="modal-body">{activePost.content}</p>
-
-              <div className="modal-footer">
-                <button
-                  type="button"
-                  className="icon-btn"
-                  onClick={(e) => toggleSave(e, activePost.id)}
-                >
-                  {savedIds.includes(activePost.id) ? (
-                    <>
-                      <BookmarkCheck size={14} />
-                      <span>Tersimpan</span>
-                    </>
-                  ) : (
-                    <>
-                      <Bookmark size={14} />
-                      <span>Simpan</span>
-                    </>
+                  {recentItems.length > 0 && (
+                    <section className="section-block">
+                      <div className="section-head">
+                        <h2 className="section-title">Recently Viewed</h2>
+                        <button
+                          type="button"
+                          className="text-link"
+                          onClick={() => handleNavigate("/recent")}
+                        >
+                          <span>Semua</span>
+                          <ArrowRight size={13} strokeWidth={1.75} />
+                        </button>
+                      </div>
+                      {renderCollection(recentItems.slice(0, 3), "")}
+                    </section>
                   )}
-                </button>
 
-                <a href={`#${activePost.slug}`} className="btn-primary">
-                  <span>Buka Materi</span>
-                  <ArrowUpRight size={15} />
-                </a>
-              </div>
+                  <section className="section-block">
+                    <div className="section-head">
+                      <h2 className="section-title">Dokumentasi Terbaru</h2>
+                      <button
+                        type="button"
+                        className="text-link"
+                        onClick={() => handleNavigate("/docs")}
+                      >
+                        <span>Lihat semua</span>
+                        <ArrowRight size={13} strokeWidth={1.75} />
+                      </button>
+                    </div>
+                    {renderCollection(sortItems(allItems), "")}
+                  </section>
+                </>
+              )}
+
+              {routeView.type === "list" && (
+                <>
+                  <div className="page-header">
+                    <div>
+                      <h1 className="page-title">{routeView.title}</h1>
+                      <p className="page-subtitle">{routeView.subtitle}</p>
+                    </div>
+
+                    <div className="page-toolbar">
+                      <select
+                        className="select"
+                        value={sortBy}
+                        onChange={(e) => setSortBy(e.target.value)}
+                        aria-label="Urutkan"
+                      >
+                        <option value="newest">Terbaru</option>
+                        <option value="oldest">Terlama</option>
+                        <option value="title">A - Z</option>
+                      </select>
+
+                      <div className="view-switch">
+                        <button
+                          type="button"
+                          className={`view-btn ${viewMode === "list" ? "active" : ""}`}
+                          onClick={() => setViewMode("list")}
+                          aria-label="Tampilan baris"
+                        >
+                          {viewMode === "list" && <span className="view-thumb" />}
+                          <span className="view-fg">
+                            <List size={13} strokeWidth={1.75} />
+                          </span>
+                        </button>
+                        <button
+                          type="button"
+                          className={`view-btn ${viewMode === "grid" ? "active" : ""}`}
+                          onClick={() => setViewMode("grid")}
+                          aria-label="Tampilan grid"
+                        >
+                          {viewMode === "grid" && <span className="view-thumb" />}
+                          <span className="view-fg">
+                            <LayoutGrid size={13} strokeWidth={1.75} />
+                          </span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  {renderCollection(routeView.items, routeView.emptyText)}
+                </>
+              )}
+
+              {routeView.type === "detail" && activeItem && (
+                <article className="prose">
+                  <button
+                    type="button"
+                    className="detail-back"
+                    onClick={() =>
+                      handleNavigate(activeItem.kind === "project" ? "/projects" : "/docs")
+                    }
+                    style={{ marginBottom: 16 }}
+                  >
+                    <ArrowLeft size={14} strokeWidth={1.75} />
+                    <span>
+                      Kembali ke {activeItem.kind === "project" ? "Projects" : "Knowledge Base"}
+                    </span>
+                  </button>
+
+                  <h1>{activeItem.title}</h1>
+
+                  <div className="detail-meta" style={{ marginBottom: 20 }}>
+                    <span className="doc-badge">{activeItem.category}</span>
+                    <span>
+                      <Calendar size={13} strokeWidth={1.75} />
+                      {formatDate(activeItem.date)}
+                    </span>
+                    <span>
+                      <Clock size={13} strokeWidth={1.75} />
+                      {activeItem.readTime}
+                    </span>
+                  </div>
+
+                  <p>{activeItem.excerpt}</p>
+                  <p>{activeItem.content}</p>
+
+                  <div className="detail-notice" style={{ marginTop: 24 }}>
+                    <Info size={16} strokeWidth={1.75} style={{ flexShrink: 0, marginTop: 2 }} />
+                    <span>
+                      Isi lengkap dari arsip <code>project-2/{activeItem.legacyFile}</code> akan dikonversi ke Markdown dengan syntax highlighting dan Table of Contents otomatis pada Fase 3 & Fase 4.
+                    </span>
+                  </div>
+                </article>
+              )}
             </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </main>
+
+          <ContextPanel
+            open={contextOpen}
+            onClose={() => setContextOpen(false)}
+            activeItem={activeItem}
+            relatedItems={relatedItems}
+            isSaved={activeItem ? bookmarks.includes(activeItem.id) : false}
+            onToggleSave={toggleSave}
+            onSelectItem={handleSelectItem}
+            stats={{
+              projects: projects.length,
+              articles: articles.length,
+              bookmarks: bookmarkedItems.length,
+              recent: recentItems.length
+            }}
+          />
+        </div>
+      </div>
+
+      <CommandPalette
+        open={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        items={allItems}
+        onSelectItem={handleSelectItem}
+        onNavigate={handleNavigate}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+      />
     </div>
   );
 }
