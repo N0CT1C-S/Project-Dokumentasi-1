@@ -15,6 +15,11 @@ export const docCategories = [
   "JavaScript",
   "Rust",
   "Kotlin",
+  "C++",
+  "C#",
+  "Python",
+  "Golang",
+  "Flutter",
   "Linux Commands",
   "Networking Notes",
   "Cybersecurity Notes",
@@ -30,6 +35,8 @@ export function slugifyCategory(name) {
   return name
     .toLowerCase()
     .replace(/&/g, "dan")
+    .replace(/\+\+/g, "pp")
+    .replace(/#/g, "sharp")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "");
 }

@@ -78,7 +78,7 @@ export function LineChart({ data, emptyText }) {
     .map((p, idx) => `${idx === 0 ? "M" : "L"} ${p.x} ${p.y}`)
     .join(" ");
   const step = Math.max(1, Math.ceil(points.length / 7));
-  const active = hoverIdx !== null ? points[hoverIdx] : points[points.length - 1];
+  const active = hoverIdx !== null && points[hoverIdx] ? points[hoverIdx] : points[points.length - 1];
   const chartKey = `${data.length}-${data[0]?.key || ""}-${data[data.length - 1]?.key || ""}`;
 
   return (
@@ -105,6 +105,7 @@ export function LineChart({ data, emptyText }) {
       </AnimatePresence>
 
       <svg
+        key={chartKey}
         viewBox={`0 0 ${width} ${height}`}
         className="svg-chart"
         role="img"
