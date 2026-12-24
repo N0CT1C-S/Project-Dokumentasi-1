@@ -12,16 +12,16 @@ export const LANGUAGE_COLORS = {
 };
 
 export const LANGUAGE_CHART_COLORS = {
-  HTML: "var(--chart-lang-html, var(--lang-html))",
-  CSS: "var(--chart-lang-css, var(--lang-css))",
-  JavaScript: "var(--chart-lang-javascript, var(--lang-javascript))",
-  Rust: "var(--chart-lang-rust, var(--lang-rust))",
-  Kotlin: "var(--chart-lang-kotlin, var(--lang-kotlin))",
-  "C++": "var(--chart-lang-cpp, var(--lang-cpp))",
-  "C#": "var(--chart-lang-csharp, var(--lang-csharp))",
-  Python: "var(--chart-lang-python, var(--lang-python))",
-  Golang: "var(--chart-lang-golang, var(--lang-golang))",
-  Flutter: "var(--chart-lang-flutter, var(--lang-flutter))"
+  HTML: "#e34f26",
+  CSS: "#2563eb",
+  JavaScript: "#eab308",
+  Rust: "#ea580c",
+  Kotlin: "#7c3aed",
+  "C++": "#1d4ed8",
+  "C#": "#9333ea",
+  Python: "#0284c7",
+  Golang: "#0891b2",
+  Flutter: "#0ea5e9"
 };
 
 export const LANGUAGE_DOCS_URL = {
