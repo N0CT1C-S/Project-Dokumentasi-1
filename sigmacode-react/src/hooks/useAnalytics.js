@@ -162,10 +162,25 @@ export function computeAnalytics({ events, items, bookmarks, rangeDays, granular
 
   const bucketMap = new Map();
   const bucketCats = new Map();
-  if (viewEvents.length > 0 && granularity === "daily" && rangeDays <= 30) {
-    for (let i = rangeDays - 1; i >= 0; i -= 1) {
-      const d = new Date(Date.now() - i * 86400000);
-      bucketMap.set(formatDayKey(d), 0);
+  if (viewEvents.length > 0) {
+    if (granularity === "daily") {
+      for (let i = rangeDays - 1; i >= 0; i -= 1) {
+        const d = new Date(Date.now() - i * 86400000);
+        bucketMap.set(formatDayKey(d), 0);
+      }
+    } else if (granularity === "weekly") {
+      const weeks = Math.max(2, Math.ceil(rangeDays / 7));
+      for (let i = weeks - 1; i >= 0; i -= 1) {
+        const d = new Date(Date.now() - i * 7 * 86400000);
+        bucketMap.set(formatWeekKey(d), 0);
+      }
+    } else if (granularity === "monthly") {
+      const months = Math.max(2, Math.ceil(rangeDays / 30));
+      for (let i = months - 1; i >= 0; i -= 1) {
+        const d = new Date();
+        d.setMonth(d.getMonth() - i);
+        bucketMap.set(formatMonthKey(d), 0);
+      }
     }
   }
   for (const ev of viewEvents) {
