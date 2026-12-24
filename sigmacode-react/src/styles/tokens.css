@@ -13,6 +13,15 @@
   --accent-fg: #ffffff;
   --accent-soft: rgba(94, 106, 210, 0.15);
   --code-bg: #0b0d12;
+  --code-header: #131722;
+  --tok-comment: #6e778c;
+  --tok-keyword: #c4a7e7;
+  --tok-string: #9ccfd8;
+  --tok-number: #d8a679;
+  --tok-tag: #e07a8f;
+  --tok-attr: #c8b288;
+  --tok-fn: #82aaff;
+  --tok-punct: #8b94a7;
   --shadow-sm: none;
   --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
   --font-display: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
@@ -37,6 +46,15 @@
   --accent-fg: #ffffff;
   --accent-soft: rgba(79, 91, 213, 0.1);
   --code-bg: #f2f4f8;
+  --code-header: #e8ecf2;
+  --tok-comment: #6d7688;
+  --tok-keyword: #6b46c1;
+  --tok-string: #0f766e;
+  --tok-number: #b45309;
+  --tok-tag: #be123c;
+  --tok-attr: #854d0e;
+  --tok-fn: #2563eb;
+  --tok-punct: #64748b;
   --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
   --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.12);
 }

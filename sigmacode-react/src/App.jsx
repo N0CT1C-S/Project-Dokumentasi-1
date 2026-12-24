@@ -15,6 +15,8 @@ import {
 } from "lucide-react";
 import { docCategories, projectCategories, slugifyCategory } from "./data/categories";
 import { allItems, articles, projects } from "./data/items";
+import { loadDocContent } from "./data/docLoader";
+import { extractHeadings } from "./utils/markdown";
 import { useLocalStorage } from "./hooks/useLocalStorage";
 import { useTheme } from "./hooks/useTheme";
 import { useRouter } from "./hooks/useRouter";
@@ -22,6 +24,8 @@ import { Sidebar } from "./components/layout/Sidebar";
 import { TopBar } from "./components/layout/TopBar";
 import { ContextPanel } from "./components/layout/ContextPanel";
 import { CommandPalette } from "./components/search/CommandPalette";
+import { MarkdownRenderer } from "./components/docs/MarkdownRenderer";
+import { Skeleton } from "./components/ui/Skeleton";
 
 function formatDate(dateString) {
   return new Date(dateString).toLocaleDateString("id-ID", {
@@ -62,6 +66,8 @@ export default function App() {
     typeof window !== "undefined" ? window.innerWidth > 1024 : true
   );
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [docState, setDocState] = useState({ status: "idle", content: "" });
+  const [activeHeadingId, setActiveHeadingId] = useState("");
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 260, damping: 34, restDelta: 0.001 });
@@ -77,6 +83,49 @@ export default function App() {
     }
     return null;
   }, [path]);
+
+  useEffect(() => {
+    if (!activeItem) {
+      setDocState({ status: "idle", content: "" });
+      setActiveHeadingId("");
+      return;
+    }
+    let cancelled = false;
+    setDocState({ status: "loading", content: "" });
+    loadDocContent(activeItem.slug).then((result) => {
+      if (!cancelled) setDocState(result);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [activeItem]);
+
+  const headings = useMemo(
+    () => (docState.status === "ok" ? extractHeadings(docState.content) : []),
+    [docState]
+  );
+
+  useEffect(() => {
+    if (headings.length === 0) {
+      setActiveHeadingId("");
+      return;
+    }
+    setActiveHeadingId(headings[0].id);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]?.target?.id) setActiveHeadingId(visible[0].target.id);
+      },
+      { rootMargin: "-64px 0px -65% 0px", threshold: 0.1 }
+    );
+    headings.forEach((h) => {
+      const el = document.getElementById(h.id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, [headings]);
 
   useEffect(() => {
     if (!activeItem) return;
@@ -112,6 +161,15 @@ export default function App() {
 
   const handleSelectItem = (item) => {
     handleNavigate(itemPath(item));
+  };
+
+  const handleJumpHeading = (id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      setActiveHeadingId(id);
+    }
+    if (window.innerWidth <= 1024) setContextOpen(false);
   };
 
   const toggleSave = (id) => {
@@ -534,15 +592,25 @@ export default function App() {
                     </span>
                   </div>
 
-                  <p>{activeItem.excerpt}</p>
-                  <p>{activeItem.content}</p>
+                  {docState.status === "loading" && <Skeleton />}
 
-                  <div className="detail-notice" style={{ marginTop: 24 }}>
-                    <Info size={16} strokeWidth={1.75} style={{ flexShrink: 0, marginTop: 2 }} />
-                    <span>
-                      Isi lengkap dari arsip <code>project-2/{activeItem.legacyFile}</code> akan dikonversi ke Markdown dengan syntax highlighting dan Table of Contents otomatis pada Fase 3 & Fase 4.
-                    </span>
-                  </div>
+                  {docState.status === "ok" && docState.content.trim().length > 0 && (
+                    <MarkdownRenderer content={docState.content} />
+                  )}
+
+                  {(docState.status === "missing" ||
+                    (docState.status === "ok" && docState.content.trim().length === 0)) && (
+                    <>
+                      <p>{activeItem.excerpt}</p>
+                      <p>{activeItem.content}</p>
+                      <div className="detail-notice" style={{ marginTop: 24 }}>
+                        <Info size={16} strokeWidth={1.75} style={{ flexShrink: 0, marginTop: 2 }} />
+                        <span>
+                          File <code>src/data/docs/{activeItem.slug}.md</code> belum tersedia. Jalankan <code>node scripts/migrate-legacy.mjs</code> dari folder <code>sigmacode-react</code> untuk mengonversi <code>project-2/{activeItem.legacyFile}</code>.
+                        </span>
+                      </div>
+                    </>
+                  )}
                 </article>
               )}
             </motion.div>
@@ -556,6 +624,9 @@ export default function App() {
             isSaved={activeItem ? bookmarks.includes(activeItem.id) : false}
             onToggleSave={toggleSave}
             onSelectItem={handleSelectItem}
+            headings={headings}
+            activeHeadingId={activeHeadingId}
+            onJumpHeading={handleJumpHeading}
             stats={{
               projects: projects.length,
               articles: articles.length,

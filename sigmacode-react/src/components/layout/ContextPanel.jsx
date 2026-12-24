@@ -1,4 +1,5 @@
 import { Bookmark, BookmarkCheck, X } from "lucide-react";
+import { TableOfContents } from "../docs/TableOfContents";
 
 function formatDate(dateString) {
   return new Date(dateString).toLocaleDateString("id-ID", {
@@ -16,7 +17,10 @@ export function ContextPanel({
   isSaved,
   onToggleSave,
   onSelectItem,
-  stats
+  stats,
+  headings = [],
+  activeHeadingId = "",
+  onJumpHeading
 }) {
   if (!open) return null;
 
@@ -87,6 +91,17 @@ export function ContextPanel({
               )}
             </button>
           </div>
+
+          {headings.length > 0 && (
+            <div className="context-section">
+              <span className="context-title">Daftar Isi</span>
+              <TableOfContents
+                headings={headings}
+                activeId={activeHeadingId}
+                onJump={onJumpHeading}
+              />
+            </div>
+          )}
 
           <div className="context-section">
             <span className="context-title">Tags</span>
