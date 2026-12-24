@@ -147,7 +147,7 @@ export function SelectorGuide({ item, relatedItems = [], onSelectItem }) {
           }
           preview={
             <div className={univOn ? "sel-univ-on" : ""}>
-              <span className="sel-preview-label">Preview DOM</span>
+              <span className="sel-preview-label">DOM</span>
               <div className="sel-row">
                 <span className="sel-box">Heading h4</span>
                 <span className="sel-box">Paragraf p</span>
@@ -177,7 +177,7 @@ export function SelectorGuide({ item, relatedItems = [], onSelectItem }) {
           ))}
           preview={
             <div>
-              <span className="sel-preview-label">Preview elemen HTML</span>
+              <span className="sel-preview-label">elemen HTML</span>
               <div className="sel-row">
                 <div className={`sel-box ${elTarget === "h4" ? "sel-hit" : ""}`}>h4 Judul</div>
                 <div className={`sel-box ${elTarget === "p" ? "sel-hit" : ""}`}>p Paragraf</div>

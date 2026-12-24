@@ -49,7 +49,7 @@ function ResponsiveDemo() {
 
   return (
     <DemoShell
-      title="Preview Media Queries"
+      title="Media Queries"
       category="CSS"
       controls={["mobile", "tablet", "desktop"].map((d) => (
         <button
@@ -84,7 +84,7 @@ function FlexboxDemo() {
 
   return (
     <DemoShell
-      title="Preview Flexbox Container"
+      title="Flexbox Container"
       category="CSS"
       controls={
         <>
@@ -125,7 +125,7 @@ function GridDemo() {
   const [cols, setCols] = useState(3);
   return (
     <DemoShell
-      title="Preview CSS Grid"
+      title="CSS Grid"
       category="CSS"
       controls={[2, 3, 4].map((n) => (
         <button
@@ -155,7 +155,7 @@ function AnimationDemo() {
   const [mode, setMode] = useState("idle");
   return (
     <DemoShell
-      title="Preview Transition & Keyframes"
+      title="Transition & Keyframes"
       category="CSS"
       controls={
         <>
@@ -194,7 +194,7 @@ function MarginDemo() {
   const [space, setSpace] = useState(16);
   return (
     <DemoShell
-      title="Preview Ruang Margin"
+      title="Ruang Margin"
       category="CSS"
       controls={[8, 16, 32].map((px) => (
         <button
@@ -219,7 +219,7 @@ function VariablesDemo() {
   const [accent, setAccent] = useState("#1572B6");
   return (
     <DemoShell
-      title="Preview CSS Custom Properties"
+      title="CSS Custom Properties"
       category="CSS"
       controls={[
         { label: "CSS Blue", val: "#1572B6" },
@@ -248,7 +248,7 @@ function SelectorDemo() {
   const [target, setTarget] = useState(".card");
   return (
     <DemoShell
-      title="Preview CSS Selectors"
+      title="CSS Selectors"
       category="CSS"
       controls={[".card", ".featured", "div"].map((sel) => (
         <button
@@ -274,7 +274,7 @@ function SelectorDemo() {
 function HtmlTablesDemo() {
   return (
     <DemoShell
-      title="Hasil Render Tabel HTML"
+      title="Tabel HTML"
       category="HTML"
       snippet="<table><thead><tr><th>Layanan</th><th>Port</th></tr></thead><tbody><tr><td>SSH</td><td>22</td></tr></tbody></table>"
     >
@@ -302,7 +302,7 @@ function HtmlFormsDemo() {
 
   return (
     <DemoShell
-      title="Hasil Render Form HTML Interaktif"
+      title="Form HTML Interaktif"
       category="HTML"
       snippet='<form><label for="email">Email</label><input id="email" type="email" required /></form>'
     >
@@ -389,7 +389,7 @@ function HtmlEntitiesDemo() {
 
   return (
     <DemoShell
-      title="Preview HTML Entities"
+      title="HTML Entities"
       category="HTML"
       controls={presets.map((p) => (
         <button
@@ -424,7 +424,7 @@ function HtmlHeadingsDemo() {
 
   return (
     <DemoShell
-      title="Preview Hierarki Heading HTML"
+      title="Hierarki Heading HTML"
       category="HTML"
       controls={["h1", "h2", "h3", "p"].map((tag) => (
         <button
@@ -451,7 +451,7 @@ function HtmlListsDemo() {
 
   return (
     <DemoShell
-      title="Preview List HTML (ul / ol)"
+      title="List HTML (ul / ol)"
       category="HTML"
       controls={["ul", "ol"].map((t) => (
         <button
@@ -486,7 +486,7 @@ function JsEventsDemo() {
 
   return (
     <DemoShell
-      title="Preview Event & State JavaScript"
+      title="Event & State JavaScript"
       category="JavaScript"
       controls={[1, 5, 10].map((s) => (
         <button
@@ -527,7 +527,7 @@ function JsArrayDemo() {
 
   return (
     <DemoShell
-      title="Preview Array Method JavaScript"
+      title="Array Method JavaScript"
       category="JavaScript"
       controls={["map", "filter", "reduce"].map((m) => (
         <button
@@ -605,7 +605,7 @@ function KotlinNullDemo() {
 
   return (
     <DemoShell
-      title="Preview Null Safety Kotlin"
+      title="Null Safety Kotlin"
       category="Kotlin"
       controls={[
         { label: 'name = "Sabil"', v: true },
