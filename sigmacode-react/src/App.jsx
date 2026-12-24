@@ -27,6 +27,8 @@ import { TopBar } from "./components/layout/TopBar";
 import { ContextPanel } from "./components/layout/ContextPanel";
 import { CommandPalette } from "./components/search/CommandPalette";
 import { MarkdownRenderer } from "./components/docs/MarkdownRenderer";
+import { SelectorGuide } from "./components/docs/SelectorGuide";
+import { YouTubeCard } from "./components/docs/YouTubeCard";
 import { DocVisualDemo } from "./components/docs/DocVisualDemo";
 import { Skeleton } from "./components/ui/Skeleton";
 import { AnalyticsDashboard } from "./components/analytics/AnalyticsDashboard";
@@ -592,11 +594,22 @@ export default function App() {
                     </span>
                   </div>
 
-                  {currentDoc.status === "loading" && <Skeleton/>}
-
-                  {currentDoc.status === "ok" && currentDoc.content.trim().length > 0 && (
-                    <MarkdownRenderer content={currentDoc.content}/>
-                  )}
+                  {activeItem.slug === "selector" ? (
+  <SelectorGuide
+    item={activeItem}
+    relatedItems={relatedItems}
+    onSelectItem={handleSelectItem}
+  />
+) : (
+  <>
+    {activeItem.video && <YouTubeCard video={activeItem.video} />}
+    <DocVisualDemo slug={activeItem.slug} />
+    {currentDoc.status === "loading" && <Skeleton />}
+    {currentDoc.status === "ok" && currentDoc.content.trim().length > 0 && (
+      <MarkdownRenderer content={currentDoc.content} />
+    )}
+  </>
+)}
 
                   {(currentDoc.status === "missing" ||
                     (currentDoc.status === "ok" && currentDoc.content.trim().length === 0)) && (
