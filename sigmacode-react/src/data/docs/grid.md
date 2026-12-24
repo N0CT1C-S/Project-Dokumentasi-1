@@ -1,16 +1,16 @@
 CSS Grid Layout - Panduan Lengkap untuk Pemula | SigmaWebsite
 
-                📅 15 Januari 2024
-                👤 SabilSigma
-                📂 CSS
-                ⏱️ 15 menit baca
+                 15 Januari 2024
+                 SabilSigma
+                 CSS
+                 15 menit baca
 
                 CSS
                 Grid
                 Layout
                 Responsive
 
-### 📋 Daftar Isi
+### Daftar Isi
 
 - 1. Pengenalan CSS Grid Layout
 
@@ -26,7 +26,7 @@ CSS Grid Layout - Panduan Lengkap untuk Pemula | SigmaWebsite
 
 - 7. Tips dan Best Practices
 
-## 🚀 Pengenalan CSS Grid Layout
+## Pengenalan CSS Grid Layout
 
 CSS Grid Layout adalah sistem tata letak dua dimensi yang revolusioner dalam dunia web development. Berbeda dengan Flexbox yang bekerja dalam satu dimensi (baik horizontal atau vertikal), CSS Grid memungkinkan kita untuk mengatur elemen dalam dua dimensi sekaligus - baris dan kolom.
 
@@ -34,7 +34,7 @@ Video tutorial CSS Grid Layout untuk pemula
 
 Grid Layout memberikan kontrol yang sangat presisi dalam mengatur posisi elemen-elemen di halaman web. Dengan Grid, kita bisa membuat layout yang kompleks dengan kode yang lebih sederhana dan mudah dipahami.
 
-### 🎯 Keunggulan CSS Grid:
+### Keunggulan CSS Grid:
 
 - Kontrol 2D: Mengatur elemen dalam baris dan kolom sekaligus
 
@@ -44,7 +44,7 @@ Grid Layout memberikan kontrol yang sangat presisi dalam mengatur posisi elemen-
 
 - Kekuatan: Dapat menangani layout yang sangat kompleks
 
-## 📐 Konsep Dasar Grid
+## Konsep Dasar Grid
 
 Sebelum mulai coding, penting untuk memahami terminologi dan konsep dasar dalam CSS Grid:
 
@@ -52,7 +52,7 @@ Sebelum mulai coding, penting untuk memahami terminologi dan konsep dasar dalam 
 
 Ilustrasi terminologi CSS Grid Layout
 
-### 🔑 Terminologi Penting:
+### Terminologi Penting:
 
 - Grid Container: Elemen parent yang memiliki `display: grid`
 
@@ -66,7 +66,7 @@ Ilustrasi terminologi CSS Grid Layout
 
 - Grid Areas: Kumpulan grid cells yang membentuk area persegi
 
-🎨 Visualisasi Grid Dasar
+ Visualisasi Grid Dasar
 
 Item 1
 
@@ -80,7 +80,7 @@ Item 5
 
 Item 6
 
-## 🏗️ Properti Grid Container
+## Properti Grid Container
 
 Grid container adalah elemen parent yang mengontrol layout grid. Berikut adalah properti-properti penting yang bisa digunakan:
 
@@ -120,7 +120,7 @@ Cara yang sangat intuitif untuk mendefinisikan layout dengan nama area:
 
                     `.container { display: grid; grid-template-areas: "header header header" "sidebar main main" "footer footer footer"; grid-template-columns: 200px 1fr 1fr; grid-template-rows: 60px 1fr 60px; gap: 10px; }`
 
-🏛️ Contoh Layout dengan Grid Areas
+ Contoh Layout dengan Grid Areas
 
 Header
 
@@ -130,7 +130,7 @@ Main Content
 
 Footer
 
-## 🎯 Properti Grid Items
+## Properti Grid Items
 
 Grid items adalah elemen-elemen child yang bisa diposisikan dalam grid dengan berbagai cara:
 
@@ -150,7 +150,7 @@ Menempatkan item ke area yang sudah didefinisikan:
 
 Visualisasi grid areas dalam layout web
 
-## 💡 Contoh Praktis
+## Contoh Praktis
 
 Mari kita buat contoh website sederhana menggunakan CSS Grid:
 
@@ -160,13 +160,13 @@ Mari kita buat contoh website sederhana menggunakan CSS Grid:
 
 Tutorial praktek membuat layout website dengan CSS Grid
 
-## 📱 Membuat Layout Responsive
+## Membuat Layout Responsive
 
 CSS Grid sangat powerful untuk membuat layout responsive. Kita bisa menggunakan media queries untuk mengubah grid template:
 
                     `/* Desktop */ .container { display: grid; grid-template-areas: "header header header" "sidebar main main" "footer footer footer"; grid-template-columns: 250px 1fr 1fr; } /* Tablet */ @media (max-width: 768px) { .container { grid-template-areas: "header header" "main main" "sidebar sidebar" "footer footer"; grid-template-columns: 1fr 1fr; } } /* Mobile */ @media (max-width: 480px) { .container { grid-template-areas: "header" "main" "sidebar" "footer"; grid-template-columns: 1fr; } }`
 
-### 🔧 Fungsi Auto-fit dan Auto-fill
+### Fungsi Auto-fit dan Auto-fill
 
 Untuk membuat grid yang benar-benar responsif tanpa media queries:
 
@@ -176,7 +176,7 @@ Untuk membuat grid yang benar-benar responsif tanpa media queries:
 
 Implementasi responsive design dengan CSS Grid
 
-## 💎 Tips dan Best Practices
+## Tips dan Best Practices
 
 ### 1. Gunakan fr Unit
 

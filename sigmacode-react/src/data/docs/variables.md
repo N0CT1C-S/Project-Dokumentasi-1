@@ -1,16 +1,16 @@
 ## Mastering CSS Variables (Custom Properties)
 
-                📅 25 Juli 2025
-                👤 SabilSigma
-                📂 CSS
-                ⏱️ 10 menit baca
+                 25 Juli 2025
+                 SabilSigma
+                 CSS
+                 10 menit baca
 
                 CSS
                 Variables
                 Custom Properties
                 Theming
 
-## 🎯 Pengenalan CSS Variables
+## Pengenalan CSS Variables
 
 CSS Variables (Custom Properties) adalah fitur CSS yang memungkinkan kita mendefinisikan nilai yang dapat digunakan kembali dan diubah secara dinamis dalam stylesheet.
 
@@ -24,7 +24,7 @@ CSS Variables (Custom Properties) adalah fitur CSS yang memungkinkan kita mendef
 
 - Theming: Mudah membuat tema light/dark
 
-## 📝 Basic Syntax
+## Basic Syntax
 
 ### Deklarasi Variabel
 
@@ -34,7 +34,7 @@ CSS Variables (Custom Properties) adalah fitur CSS yang memungkinkan kita mendef
 
 `.button { background-color: var(--primary-color); padding: var(--spacing); border-radius: var(--border-radius); } .card { background: var(--card-bg, #f8f9fa); /* Fallback value */ }`
 
-## 🎨 Color System dengan Variables
+## Color System dengan Variables
 
 Color Palette dari CSS Variables
 
@@ -58,7 +58,7 @@ Color Palette dari CSS Variables
 
                                 var(--bg-secondary)
 
-## 🛠️ Demo Interaktif
+## Demo Interaktif
 
                             Background Color
 
@@ -82,7 +82,7 @@ Current values:
 
 - --space-md: 16px
 
-## 💡 Tips & Best Practices
+## Tips & Best Practices
 
 ### 1. Organisasi Variabel
 
@@ -96,10 +96,10 @@ Current values:
 
 `.element { color: var(--undefined-var, #ff0000); /* Fallback ke merah */ padding: var(--space-xl, var(--space-lg, 1rem)); /* Nested fallback */ }`
 
-## 🚀 Kesimpulan
+## Kesimpulan
 
 CSS Variables adalah alat yang powerful untuk membuat stylesheet yang lebih dinamis, maintainable, dan fleksibel.
 
-💎 Cheat Sheet CSS Variables
+ Cheat Sheet CSS Variables
 
 `/* Deklarasi */ :root { --var-name: value; } /* Penggunaan */ element { property: var(--var-name, fallback); } /* JavaScript */ // Set element.style.setProperty('--var-name', value); // Get getComputedStyle(element).getPropertyValue('--var-name');`

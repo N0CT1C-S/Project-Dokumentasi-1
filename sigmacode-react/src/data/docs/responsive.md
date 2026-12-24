@@ -1,14 +1,14 @@
-📅 25 Juli 2025
-                👤 SabilSigma
-                📂 CSS
-                ⏱️ 15 menit baca
+ 25 Juli 2025
+                 SabilSigma
+                 CSS
+                 15 menit baca
 
                 CSS
                 Media Queries
                 Responsive Design
                 Mobile First
 
-### 📋 Daftar Isi
+### Daftar Isi
 
 - 1. Pengenalan Media Queries
 
@@ -22,11 +22,11 @@
 
 - 6. Tips dan Best Practices
 
-## 📱 Pengenalan Media Queries
+## Pengenalan Media Queries
 
 Media Queries adalah fitur CSS yang memungkinkan kita menerapkan styling berbeda berdasarkan karakteristik device seperti ukuran layar, orientasi, dan resolusi. Ini adalah fondasi dari responsive web design modern.
 
-### 🎯 Mengapa Media Queries Penting?
+### Mengapa Media Queries Penting?
 
 - Multi-Device Support: Satu website bisa optimal di semua device
 
@@ -36,7 +36,7 @@ Media Queries adalah fitur CSS yang memungkinkan kita menerapkan styling berbeda
 
 - Cost Effective: Tidak perlu membuat aplikasi terpisah
 
-🔍 Viewport Simulator
+ Viewport Simulator
 
 #### Responsive Layout
 
@@ -48,7 +48,7 @@ Item 2
 
 Item 3
 
-## ⚙️ Syntax Media Queries
+## Syntax Media Queries
 
 ### Basic Syntax
 
@@ -66,22 +66,22 @@ Item 3
 
                     `/* AND - kedua kondisi harus terpenuhi */ @media screen and (min-width: 768px) and (max-width: 1023px) { .tablet-only { display: block; } } /* OR - menggunakan koma */ @media (max-width: 767px), (orientation: portrait) { .mobile-or-portrait { font-size: 14px; } } /* NOT - negasi */ @media not screen { body { display: none; } } /* ONLY - untuk browser lama */ @media only screen and (max-width: 480px) { .mobile-specific { display: block; } }`
 
-## 📏 Common Breakpoints
+## Common Breakpoints
 
 Breakpoints adalah titik-titik di mana layout website berubah untuk mengakomodasi ukuran layar yang berbeda.
 
 | Device | Breakpoint | Media Query | Common Use |
 | --- | --- | --- | --- |
-| 📱 Mobile | 320px - 767px | @media (max-width: 767px) | Single column, stacked navigation |
-| 📊 Tablet | 768px - 1023px | @media (min-width: 768px) | Two columns, compact navigation |
-| 💻 Desktop | 1024px - 1199px | @media (min-width: 1024px) | Multi-column, full navigation |
-| 🖥️ Large Desktop | 1200px+ | @media (min-width: 1200px) | Wide layouts, sidebars |
+|  Mobile | 320px - 767px | @media (max-width: 767px) | Single column, stacked navigation |
+|  Tablet | 768px - 1023px | @media (min-width: 768px) | Two columns, compact navigation |
+|  Desktop | 1024px - 1199px | @media (min-width: 1024px) | Multi-column, full navigation |
+|  Large Desktop | 1200px+ | @media (min-width: 1200px) | Wide layouts, sidebars |
 
 ### Bootstrap 5 Breakpoints
 
                     `/* Extra small devices (phones) */ @media (max-width: 575.98px) { ... } /* Small devices (landscape phones) */ @media (min-width: 576px) and (max-width: 767.98px) { ... } /* Medium devices (tablets) */ @media (min-width: 768px) and (max-width: 991.98px) { ... } /* Large devices (desktops) */ @media (min-width: 992px) and (max-width: 1199.98px) { ... } /* Extra large devices (large desktops) */ @media (min-width: 1200px) { ... }`
 
-## 📲 Mobile First Approach
+## Mobile First Approach
 
 Mobile First adalah metodologi design di mana kita mulai mendesain untuk device terkecil (mobile) kemudian scale up ke device yang lebih besar.
 
@@ -101,7 +101,7 @@ Mobile First adalah metodologi design di mana kita mulai mendesain untuk device 
 
                     `/* Desktop First (tidak disarankan) */ .sidebar { width: 300px; float: left; } @media (max-width: 768px) { .sidebar { width: 100%; float: none; } } /* Mobile First (disarankan) */ .sidebar { width: 100%; } @media (min-width: 769px) { .sidebar { width: 300px; float: left; } }`
 
-## 💼 Contoh Praktis
+## Contoh Praktis
 
 ### 1. Responsive Navigation
 
@@ -119,7 +119,7 @@ Mobile First adalah metodologi design di mana kita mulai mendesain untuk device 
 
                     `/* Responsive Images */ img { max-width: 100%; height: auto; } /* Art Direction dengan picture element */ .hero-image { width: 100%; height: 200px; object-fit: cover; } @media (min-width: 768px) { .hero-image { height: 300px; } } @media (min-width: 1024px) { .hero-image { height: 400px; } } /* Retina Display Support */ @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) { .logo { background-image: url('logo@2x.png'); background-size: 100px 50px; } }`
 
-## 💡 Tips dan Best Practices
+## Tips dan Best Practices
 
 ### 1. Viewport Meta Tag
 
@@ -157,26 +157,26 @@ Mobile First adalah metodologi design di mana kita mulai mendesain untuk device 
 
                     `/* Respect user preferences */ @media (prefers-reduced-motion: reduce) { * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } } @media (prefers-color-scheme: dark) { body { background: #121212; color: white; } } /* High contrast mode */ @media (prefers-contrast: high) { .btn { border: 2px solid; } } /* Focus management untuk mobile */ @media (max-width: 767px) { .skip-link:focus { top: 0; left: 0; z-index: 10000; } /* Touch-friendly focus indicators */ button:focus, a:focus { outline: 3px solid #4A90E2; outline-offset: 2px; } }`
 
-🎉 Cheat Sheet: Media Query Quick Reference
+ Cheat Sheet: Media Query Quick Reference
 
                             `/* Mobile First Template */ /* Base (Mobile) */ .element { /* styles */ } /* Small tablets */ @media (min-width: 576px) { } /* Tablets */ @media (min-width: 768px) { } /* Desktop */ @media (min-width: 992px) { } /* Large Desktop */ @media (min-width: 1200px) { } /* Extra Large */ @media (min-width: 1400px) { } /* Orientation */ @media (orientation: landscape) { } @media (orientation: portrait) { } /* Print */ @media print { } /* Dark mode */ @media (prefers-color-scheme: dark) { }`
 
-### 📚 Kesimpulan
+### Kesimpulan
 
 Media Queries adalah tool yang powerful untuk membuat website responsive. Dengan menguasai konsep mobile-first, breakpoints yang tepat, dan best practices, Anda dapat membuat website yang optimal di semua device.
 
-- ✅ Selalu gunakan viewport meta tag
+- Selalu gunakan viewport meta tag
 
-- ✅ Terapkan mobile-first approach
+- Terapkan mobile-first approach
 
-- ✅ Gunakan breakpoints yang konsisten
+- Gunakan breakpoints yang konsisten
 
-- ✅ Test di real devices
+- Test di real devices
 
-- ✅ Pertimbangkan accessibility
+- Pertimbangkan accessibility
 
-- ✅ Optimize untuk performance
+- Optimize untuk performance
 
-🚀 Selamat! Anda sudah menguasai Responsive Web Design
+ Selamat! Anda sudah menguasai Responsive Web Design
 
-                            Happy Coding dengan Media Queries! 📱💻
+                            Happy Coding dengan Media Queries! 

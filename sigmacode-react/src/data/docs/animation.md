@@ -1,7 +1,7 @@
-📅 20 Januari 2024
-                👤 SabilSigma
-                📂 CSS
-                ⏱️ 45 menit baca
+ 20 Januari 2024
+                 SabilSigma
+                 CSS
+                 45 menit baca
 
                 CSS
                 Animation
@@ -9,7 +9,7 @@
                 Keyframes
                 UI/UX
 
-### 📋 Daftar Isi
+### Daftar Isi
 
 - 1. Pengenalan CSS Animation
 
@@ -27,7 +27,7 @@
 
 - 8. Tips Advanced
 
-## 🚀 Pengenalan CSS Animation
+## Pengenalan CSS Animation
 
 CSS Animation adalah teknologi yang memungkinkan kita membuat elemen HTML bergerak dan berubah secara bertahap. Dengan animasi, kita dapat menciptakan pengalaman pengguna yang lebih menarik, interaktif, dan modern.
 
@@ -35,7 +35,7 @@ Video tutorial CSS Animation untuk pemula
 
 CSS Animation terdiri dari dua jenis utama: **Transitions** dan **Keyframe Animations**. Keduanya memiliki kelebihan dan penggunaan yang berbeda-beda.
 
-### 🎯 Keunggulan CSS Animation:
+### Keunggulan CSS Animation:
 
 - Performance: Dioptimalkan oleh browser, lebih cepat dari JavaScript
 
@@ -47,7 +47,7 @@ CSS Animation terdiri dari dua jenis utama: **Transitions** dan **Keyframe Anima
 
 - Accessibility: Mendukung prefers-reduced-motion
 
-✨ Preview Berbagai Jenis Animasi
+ Preview Berbagai Jenis Animasi
 
 Bounce
 
@@ -55,7 +55,7 @@ Rotate
 
 Pulse
 
-## 🔄 CSS Transitions
+## CSS Transitions
 
 Transitions adalah cara termudah untuk membuat animasi sederhana. Mereka menganimasikan perubahan properti CSS dari satu nilai ke nilai lainnya.
 
@@ -71,7 +71,7 @@ Transitions adalah cara termudah untuk membuat animasi sederhana. Mereka mengani
 
                     `/* Predefined timing functions */ .ease { transition-timing-function: ease; } .ease-in { transition-timing-function: ease-in; } .ease-out { transition-timing-function: ease-out; } .ease-in-out { transition-timing-function: ease-in-out; } .linear { transition-timing-function: linear; } /* Custom cubic-bezier */ .custom-ease { transition-timing-function: cubic-bezier(0.68, -0.55, 0.265, 1.55); } /* Steps function untuk animasi seperti sprite */ .steps-animation { transition-timing-function: steps(5, end); }`
 
-🎮 Interactive Transition Demo
+ Interactive Transition Demo
 
 Hover Me!
 
@@ -79,13 +79,13 @@ Hover Me!
 
                     `/* Animasi beberapa properti sekaligus */ .card { background-color: white; transform: scale(1); box-shadow: 0 2px 10px rgba(0,0,0,0.1); transition: background-color 0.3s ease, transform 0.3s ease-out, box-shadow 0.3s ease; } .card:hover { background-color: #f0f0f0; transform: scale(1.05); box-shadow: 0 10px 30px rgba(0,0,0,0.2); } /* Shorthand untuk semua properti */ .all-properties { transition: all 0.3s ease; }`
 
-🃏 Multiple Transition Demo
+ Multiple Transition Demo
 
 #### Hover This Card
 
 Kartu ini menggunakan multiple transitions untuk background, transform, dan box-shadow secara bersamaan.
 
-## 🎬 CSS Keyframes Animation
+## CSS Keyframes Animation
 
 Keyframes memungkinkan kita membuat animasi yang lebih kompleks dengan multiple steps dan kontrol penuh atas setiap tahap animasi.
 
@@ -97,7 +97,7 @@ Keyframes memungkinkan kita membuat animasi yang lebih kompleks dengan multiple 
 
                     `/* Menggunakan from dan to */ @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } } /* Multiple keyframes dengan persentase */ @keyframes complexAnimation { 0% { transform: scale(1) rotate(0deg); } 25% { transform: scale(1.2) rotate(90deg); } 50% { transform: scale(1) rotate(180deg); } 75% { transform: scale(0.8) rotate(270deg); } 100% { transform: scale(1) rotate(360deg); } }`
 
-🎭 Keyframes Animation Examples
+ Keyframes Animation Examples
 
 Fade
 
@@ -107,7 +107,7 @@ Scale
 
 Flip
 
-## ⚙️ Properti Animation
+## Properti Animation
 
 CSS Animation memiliki berbagai properti yang mengontrol perilaku animasi:
 
@@ -143,11 +143,11 @@ CSS Animation memiliki berbagai properti yang mengontrol perilaku animasi:
 
                     `/* Syntax lengkap */ .element { animation: name duration timing-function delay iteration-count direction fill-mode play-state; } /* Contoh praktis */ .element { animation: slideIn 2s ease-in-out 0.5s infinite alternate both running; } /* Multiple animations */ .element { animation: fadeIn 1s ease-out, slideUp 1s ease-out 0.5s, bounce 2s ease-in-out 1.5s infinite; }`
 
-🎛️ Animation Properties Demo
+ Animation Properties Demo
 
 Control Me!
 
-## 💡 Contoh Praktis
+## Contoh Praktis
 
 Mari kita lihat berbagai contoh praktis penggunaan CSS Animation dalam pengembangan web:
 
@@ -167,11 +167,11 @@ Mari kita lihat berbagai contoh praktis penggunaan CSS Animation dalam pengemban
 
                     `/* Modal dengan animasi fade dan scale */ .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); animation: fadeIn 0.3s ease-out; } .modal.show { display: flex; align-items: center; justify-content: center; } .modal-content { background-color: white; padding: 20px; border-radius: 10px; max-width: 500px; transform: scale(0.8); animation: modalSlideIn 0.3s ease-out forwards; } @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } } @keyframes modalSlideIn { from { transform: scale(0.8) translateY(-50px); opacity: 0; } to { transform: scale(1) translateY(0); opacity: 1; } }`
 
-🎨 Text Animation Demo
+ Text Animation Demo
 
                             Animated Gradient Text
 
-## ⏳ Loading Animations
+## Loading Animations
 
 Loading animations adalah salah satu penggunaan paling umum dari CSS Animation. Mereka memberikan feedback visual kepada pengguna bahwa sesuatu sedang berlangsung.
 
@@ -187,13 +187,13 @@ Loading animations adalah salah satu penggunaan paling umum dari CSS Animation. 
 
                     `/* Animated Progress Bar */ .progress-bar { width: 100%; height: 20px; background-color: #f0f0f0; border-radius: 10px; overflow: hidden; } .progress-fill { height: 100%; background: linear-gradient(90deg, #667eea, #764ba2); border-radius: 10px; width: 0%; transition: width 0.3s ease; position: relative; } .progress-fill::after { content: ''; position: absolute; top: 0; left: 0; bottom: 0; right: 0; background: linear-gradient( 90deg, transparent, rgba(255, 255, 255, 0.2), transparent ); animation: shimmer 2s infinite; } @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }`
 
-⏳ Loading Animations Showcase
+ Loading Animations Showcase
 
 ### 4. Skeleton Loading
 
                     `/* Skeleton Loading Animation */ .skeleton { background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%); background-size: 200% 100%; animation: skeleton-loading 1.5s infinite; } @keyframes skeleton-loading { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } } .skeleton-text { height: 20px; margin-bottom: 10px; border-radius: 4px; } .skeleton-text:last-child { width: 60%; }`
 
-## ⚡ Performance & Best Practices
+## Performance & Best Practices
 
 Membuat animasi yang smooth dan performant adalah kunci untuk pengalaman pengguna yang baik. Berikut adalah tips dan best practices:
 
@@ -207,7 +207,7 @@ Membuat animasi yang smooth dan performant adalah kunci untuk pengalaman penggun
 
 - `filter` - untuk efek visual
 
-                    `/* ✅ Good - menggunakan transform */ .element { transform: translateX(100px); transition: transform 0.3s ease; } /* ❌ Bad - menggunakan positioning */ .element { left: 100px; transition: left 0.3s ease; } /* ✅ Good - menggunakan opacity */ .element { opacity: 0; transition: opacity 0.3s ease; } /* ❌ Bad - menggunakan visibility dengan display */ .element { display: none; }`
+                    `/*  Good - menggunakan transform */ .element { transform: translateX(100px); transition: transform 0.3s ease; } /*  Bad - menggunakan positioning */ .element { left: 100px; transition: left 0.3s ease; } /*  Good - menggunakan opacity */ .element { opacity: 0; transition: opacity 0.3s ease; } /*  Bad - menggunakan visibility dengan display */ .element { display: none; }`
 
 ### 2. Hardware Acceleration
 
@@ -233,27 +233,27 @@ Membuat animasi yang smooth dan performant adalah kunci untuk pengalaman penggun
 
 ### 5. Best Practices Checklist
 
-- ✅ Gunakan `transform` dan `opacity` untuk animasi
+- Gunakan `transform` dan `opacity` untuk animasi
 
-- ✅ Tambahkan `will-change` sebelum animasi kompleks
+- Tambahkan `will-change` sebelum animasi kompleks
 
-- ✅ Hapus `will-change` setelah animasi selesai
+- Hapus `will-change` setelah animasi selesai
 
-- ✅ Gunakan `prefers-reduced-motion` untuk aksesibilitas
+- Gunakan `prefers-reduced-motion` untuk aksesibilitas
 
-- ✅ Test di device dengan spesifikasi rendah
+- Test di device dengan spesifikasi rendah
 
-- ✅ Batasi jumlah elemen yang dianimasikan bersamaan
+- Batasi jumlah elemen yang dianimasikan bersamaan
 
-- ✅ Gunakan animasi yang meaningful, bukan hanya dekoratif
+- Gunakan animasi yang meaningful, bukan hanya dekoratif
 
-- ❌ Jangan animate layout properties (width, height, padding)
+- Jangan animate layout properties (width, height, padding)
 
-- ❌ Jangan overuse animasi yang dapat mengganggu
+- Jangan overuse animasi yang dapat mengganggu
 
-- ❌ Jangan lupa fallback untuk browser lama
+- Jangan lupa fallback untuk browser lama
 
-## 💎 Tips Advanced
+## Tips Advanced
 
 ### 1. Animation dengan JavaScript Integration
 

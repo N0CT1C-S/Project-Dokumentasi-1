@@ -62,7 +62,9 @@ export function ContextPanel({
         </div>
         <div className="prop-row">
           <span className="prop-key">Sumber</span>
-          <span className="prop-val mono">{activeItem.legacyFile}</span>
+          <span className="prop-val mono">
+            {activeItem.legacyFile === "catalog" ? "modul lokal" : activeItem.legacyFile}
+          </span>
         </div>
       </div>
 

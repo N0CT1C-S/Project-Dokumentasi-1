@@ -7,7 +7,8 @@ function buildRules(lang) {
   const strSingle = { type: "string", re: /'(?:\\.|[^'\\])*'/y };
   const strTick = { type: "string", re: /`(?:\\.|[^`\\])*`/y };
   const blockComment = { type: "comment", re: /\/\*[\s\S]*?\*\//y };
-  const num = { type: "number", re: /\b\d+(?:\.\d+)?(?:px|rem|em|vh|vw|%|s|ms|fr|deg)?\b/y };
+  const lineComment = { type: "comment", re: new RegExp("\\/\\/[^\\n]*", "y") };
+  const num = { type: "number", re: /\b\d+(?:\.\d+)?(?:px|rem|em|vh|vw|%|s|ms|fr|deg|i32|u32|f64|L)?\b/y };
   const punct = { type: "punct", re: /[{}()[\]:;,=<>]/y };
 
   if (id === "css") {
@@ -35,20 +36,53 @@ function buildRules(lang) {
     ];
   }
 
+  if (id === "rust" || id === "rs") {
+    return [
+      blockComment,
+      lineComment,
+      strDouble,
+      { type: "attr", re: /#\[[^\]]+\]/y },
+      {
+        type: "keyword",
+        re: /\b(?:fn|let|mut|const|struct|enum|impl|trait|pub|mod|use|match|if|else|for|in|while|loop|return|async|await|move|where|type|Self|self|Some|None|Ok|Err|true|false)\b/y
+      },
+      { type: "fn", re: /\b[a-zA-Z_]\w*!?(?=\s*\()/y },
+      num,
+      punct
+    ];
+  }
+
+  if (id === "kotlin" || id === "kt") {
+    return [
+      blockComment,
+      lineComment,
+      strDouble,
+      strSingle,
+      { type: "attr", re: /@[a-zA-Z_]\w*/y },
+      {
+        type: "keyword",
+        re: /\b(?:fun|val|var|class|data|sealed|object|companion|interface|override|open|when|if|else|for|in|while|return|try|catch|finally|suspend|import|package|null|true|false|is|as)\b/y
+      },
+      { type: "fn", re: /\b[a-zA-Z_]\w*(?=\s*\()/y },
+      num,
+      punct
+    ];
+  }
+
   if (id === "bash" || id === "sh" || id === "shell") {
     return [
       { type: "comment", re: new RegExp("#[^\\n]*", "y") },
       strDouble,
       strSingle,
       { type: "attr", re: /--?[a-zA-Z][a-zA-Z0-9-]*/y },
-      { type: "keyword", re: /\b(?:npm|node|git|cd|ls|mkdir|rm|cp|mv|cat|curl|sudo|pacman|apt)\b/y },
+      { type: "keyword", re: /\b(?:npm|node|git|cd|ls|mkdir|rm|cp|mv|cat|curl|sudo|cargo|rustc|kotlinc)\b/y },
       num
     ];
   }
 
   return [
     blockComment,
-    { type: "comment", re: new RegExp("\\/\\/[^\\n]*", "y") },
+    lineComment,
     strTick,
     strDouble,
     strSingle,

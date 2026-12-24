@@ -1,16 +1,16 @@
 ## CSS Margin - Mengatur Ruang di Sekitar Elemen
 
-                📅 3 September 2025
-                👤 SabilSigma
-                📂 CSS
-                ⏱️ 15 menit baca
+                 3 September 2025
+                 SabilSigma
+                 CSS
+                 15 menit baca
 
                 CSS
                 Margin
                 Web Development
                 Frontend
 
-### 📋 Daftar Isi
+### Daftar Isi
 
 - 1. Pengenalan CSS Margin
 
@@ -28,7 +28,7 @@
 
 - 8. Tips dan Best Practices
 
-## 🚀 Pengenalan CSS Margin
+## Pengenalan CSS Margin
 
 CSS Margin adalah properti yang digunakan untuk mengatur ruang kosong di sekitar elemen HTML. Margin menciptakan jarak antara elemen dengan elemen lainnya, dan merupakan bagian dari box model CSS yang sangat penting untuk layout halaman web.
 
@@ -36,7 +36,7 @@ Video tutorial CSS Box Model dan Margin untuk pemula
 
 Margin berbeda dari padding karena margin adalah ruang di luar border elemen, sedangkan padding adalah ruang di dalam border elemen.
 
-### 🎯 Fungsi Utama CSS Margin:
+### Fungsi Utama CSS Margin:
 
 - Spacing: Mengatur jarak antar elemen
 
@@ -48,11 +48,11 @@ Margin berbeda dari padding karena margin adalah ruang di luar border elemen, se
 
 - Responsive Design: Menyesuaikan spacing di berbagai ukuran layar
 
-📦 Visualisasi Box Model
+ Visualisasi Box Model
 
                                 CONTENT
 
-## 📐 Sintaks Dasar Margin
+## Sintaks Dasar Margin
 
 Margin dapat ditulis dengan berbagai cara dalam CSS:
 
@@ -70,13 +70,13 @@ Margin dapat ditulis dengan berbagai cara dalam CSS:
 | inherit | Mewarisi nilai dari parent element | margin: inherit; |
 | initial | Menggunakan nilai default | margin: initial; |
 
-🎨 Demo Margin Dasar
+ Demo Margin Dasar
 
 Margin 10px semua sisi
 
 Margin 20px semua sisi
 
-## 🎯 Mengatur Margin Individual
+## Mengatur Margin Individual
 
 Setiap sisi elemen dapat memiliki nilai margin yang berbeda:
 
@@ -88,13 +88,13 @@ Setiap sisi elemen dapat memiliki nilai margin yang berbeda:
 
                     `/* Hanya margin vertikal */ .vertical-spacing { margin-top: 20px; margin-bottom: 20px; } /* Hanya margin horizontal */ .horizontal-spacing { margin-left: 15px; margin-right: 15px; } /* Margin asimetris untuk desain khusus */ .card { margin-top: 10px; margin-bottom: 30px; margin-left: 0; margin-right: 20px; }`
 
-📏 Demo Margin Individual
+ Demo Margin Individual
 
 Margin Top 30px
 
 Margin Horizontal 40px
 
-## ⚡ Shorthand Margin Properties
+## Shorthand Margin Properties
 
 Shorthand properties memungkinkan kita mengatur margin untuk beberapa sisi sekaligus dalam satu deklarasi:
 
@@ -114,11 +114,11 @@ Shorthand properties memungkinkan kita mengatur margin untuk beberapa sisi sekal
 
                     `/* 1 nilai: semua sisi sama */ .element { margin: 15px; /* margin-top: 15px; margin-right: 15px; margin-bottom: 15px; margin-left: 15px; */ }`
 
-🎮 Interactive Margin Demo
+ Interactive Margin Demo
 
                         Interactive Box - Klik tombol untuk mengubah margin
 
-## 🎯 Margin Auto untuk Centering
+## Margin Auto untuk Centering
 
 Margin auto adalah teknik yang sangat berguna untuk memusatkan elemen secara horizontal:
 
@@ -130,7 +130,7 @@ Margin auto adalah teknik yang sangat berguna untuk memusatkan elemen secara hor
 
                     `/* Centering dengan margin vertikal */ .card { width: 400px; margin: 50px auto; /* 50px vertikal, auto horizontal */ } /* Centering dengan margin bottom saja */ .header { width: 80%; margin: 0 auto 40px auto; } /* Responsive centering */ .responsive-box { width: 90%; max-width: 600px; margin: 20px auto; }`
 
-🎨 Demo Margin Auto
+ Demo Margin Auto
 
 Box dengan margin: 0 auto (centered)
 
@@ -146,7 +146,7 @@ Box dengan margin: 0 auto (centered)
 
                     `/* Contoh yang TIDAK akan bekerja */ span { margin: 0 auto; /* Tidak bekerja karena span adalah inline */ } /* Solusinya */ span { display: block; /* atau inline-block */ width: 200px; margin: 0 auto; }`
 
-## 🔄 Margin Collapse
+## Margin Collapse
 
 Margin collapse adalah fenomena dimana margin vertikal dari dua elemen yang berdekatan bergabung menjadi satu:
 
@@ -170,7 +170,7 @@ Margin collapse adalah fenomena dimana margin vertikal dari dua elemen yang berd
 
                     `/* Menggunakan padding sebagai alternatif */ .parent { padding-top: 20px; /* margin-top: 20px; */ } /* Menggunakan border */ .parent { border-top: 1px solid transparent; margin-top: 20px; } /* Menggunakan flexbox atau grid */ .flex-container { display: flex; flex-direction: column; gap: 20px; /* Tidak ada margin collapse */ } /* Menggunakan overflow */ .parent { overflow: hidden; /* Menciptakan new block formatting context */ }`
 
-🔄 Demo Margin Collapse
+ Demo Margin Collapse
 
                             Element 1 - margin-bottom: 30px
 
@@ -178,7 +178,7 @@ Margin collapse adalah fenomena dimana margin vertikal dari dua elemen yang berd
 
                             Actual spacing: 30px (bukan 50px)
 
-## ➖ Margin Negatif
+## Margin Negatif
 
 Margin negatif adalah teknik yang memungkinkan elemen untuk "tumpang tindih" atau bergerak ke arah yang berlawanan:
 
@@ -200,13 +200,13 @@ Margin negatif adalah teknik yang memungkinkan elemen untuk "tumpang tindih" ata
 
 - Debugging: Lebih sulit untuk di-debug dan maintain
 
-➖ Demo Margin Negatif
+ Demo Margin Negatif
 
 Base Element
 
                             Margin Negatif -10px (overlap)
 
-## 💡 Tips dan Best Practices
+## Tips dan Best Practices
 
 ### 1. Consistency dalam Spacing
 
@@ -238,13 +238,13 @@ Base Element
 
                     `/* Pastikan spacing cukup untuk touch targets */ .button { margin: 8px 0; /* Minimal spacing untuk touch */ padding: 12px 16px; /* Minimal 44px touch target */ } /* Responsive spacing untuk readability */ p { margin-bottom: 1em; line-height: 1.6; } /* Spacing yang proportional */ h1 { margin: 0 0 0.5em 0; } h2 { margin: 1.5em 0 0.5em 0; } h3 { margin: 1.2em 0 0.3em 0; }`
 
-🎮 Interactive Best Practices Demo
+ Interactive Best Practices Demo
 
                             Klik tombol di atas untuk melihat berbagai teknik spacing
 
 Advanced CSS Margin techniques dan tips praktis
 
-### 📚 Rangkuman Best Practices:
+### Rangkuman Best Practices:
 
 - Gunakan spacing system yang konsisten
 
@@ -266,6 +266,6 @@ Advanced CSS Margin techniques dan tips praktis
 
 - Debug dengan browser developer tools
 
-🎉 Selamat! Anda sudah menguasai CSS Margin
+ Selamat! Anda sudah menguasai CSS Margin
 
-                            Sekarang Anda bisa mengatur spacing dengan sempurna! 🚀
+                            Sekarang Anda bisa mengatur spacing dengan sempurna! 

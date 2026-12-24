@@ -1,14 +1,14 @@
-📅 15 Januari 2024
-                👤 SabilSigma
-                📂 CSS
-                ⏱️ 30 menit baca
+ 15 Januari 2024
+                 SabilSigma
+                 CSS
+                 30 menit baca
 
                 CSS
                 Selectors
                 Web Development
                 Frontend
 
-### 📋 Daftar Isi
+### Daftar Isi
 
 - 1. Pengenalan CSS Selectors
 
@@ -24,7 +24,7 @@
 
 - 7. Tips dan Best Practices
 
-## 🚀 Pengenalan CSS Selectors
+## Pengenalan CSS Selectors
 
 CSS Selectors adalah pola yang digunakan untuk memilih elemen HTML yang akan diberi styling. Selector adalah fondasi dari CSS yang memungkinkan kita mengontrol tampilan elemen-elemen spesifik di halaman web.
 
@@ -32,7 +32,7 @@ Video tutorial CSS Selectors untuk pemula
 
 Dengan CSS Selectors, kita dapat menargetkan elemen berdasarkan nama tag, class, ID, atribut, posisi dalam dokumen, dan banyak kriteria lainnya.
 
-### 🎯 Keunggulan CSS Selectors:
+### Keunggulan CSS Selectors:
 
 - Presisi: Memungkinkan penargetan elemen yang sangat spesifik
 
@@ -44,7 +44,7 @@ Dengan CSS Selectors, kita dapat menargetkan elemen berdasarkan nama tag, class,
 
 - Reusability: Selector dapat digunakan kembali
 
-## 📐 Selector Dasar
+## Selector Dasar
 
 Mari kita pelajari selector-selector dasar yang paling sering digunakan:
 
@@ -60,7 +60,7 @@ Memilih semua elemen dengan tag tertentu:
 
                     `p { color: blue; font-size: 16px; } h1 { color: red; font-size: 32px; } div { background-color: lightgray; padding: 20px; }`
 
-🎨 Demo Element Selector
+ Demo Element Selector
 
 Paragraf dengan element selector
 
@@ -80,7 +80,7 @@ Memilih elemen berdasarkan atribut ID (harus unik):
 
                     `#header { background-color: navy; color: white; padding: 20px; } #main-content { margin: 20px 0; } #footer { background-color: gray; text-align: center; }`
 
-🆔 Demo ID Selector
+ Demo ID Selector
 
 Element dengan ID selector
 
@@ -90,7 +90,7 @@ Memilih elemen berdasarkan atribut yang dimiliki:
 
                     `/* Elemen dengan atribut tertentu */ [type] { border: 2px solid blue; } /* Elemen dengan nilai atribut spesifik */ [type="text"] { background-color: white; } /* Elemen dengan nilai atribut yang mengandung kata tertentu */ [class*="btn"] { cursor: pointer; } /* Elemen dengan nilai atribut yang diawali kata tertentu */ [class^="nav"] { display: flex; } /* Elemen dengan nilai atribut yang diakhiri kata tertentu */ [class$="active"] { font-weight: bold; }`
 
-## 🔗 Selector Kombinasi
+## Selector Kombinasi
 
 Selector kombinasi memungkinkan kita memilih elemen berdasarkan hubungan mereka dengan elemen lain:
 
@@ -106,7 +106,7 @@ Memilih elemen yang merupakan anak langsung dari elemen tertentu:
 
                     `/* Hanya p yang merupakan anak langsung div */ div > p { margin-bottom: 10px; } /* Hanya li yang merupakan anak langsung ul */ ul > li { padding: 5px 0; } /* Hanya img yang merupakan anak langsung article */ article > img { width: 100%; height: auto; }`
 
-👨‍👩‍👧‍👦 Demo Child vs Descendant Selector
+ Demo Child vs Descendant Selector
 
 Direct Child
 
@@ -130,7 +130,7 @@ Memilih beberapa elemen sekaligus dengan aturan yang sama:
 
                     `/* Styling yang sama untuk h1, h2, h3 */ h1, h2, h3 { font-family: 'Arial', sans-serif; margin-bottom: 15px; } /* Styling untuk semua elemen input */ input, textarea, select { border: 1px solid #ccc; padding: 8px; border-radius: 4px; } /* Styling untuk class tertentu */ .btn, .button, .submit { background-color: blue; color: white; padding: 10px 15px; }`
 
-## 🎭 Pseudo-class Selectors
+## Pseudo-class Selectors
 
 Pseudo-class selector memungkinkan kita memilih elemen berdasarkan state atau posisi mereka:
 
@@ -138,7 +138,7 @@ Pseudo-class selector memungkinkan kita memilih elemen berdasarkan state atau po
 
                     `/* Hover effect */ a:hover { color: red; text-decoration: underline; } /* Focus state untuk form elements */ input:focus { border-color: blue; outline: none; box-shadow: 0 0 5px rgba(0,0,255,0.3); } /* Active state */ button:active { transform: scale(0.98); } /* Visited links */ a:visited { color: purple; }`
 
-🖱️ Interactive Demo
+ Interactive Demo
 
 ### 2. Structural Pseudo-classes
 
@@ -152,13 +152,13 @@ Pseudo-class selector memungkinkan kita memilih elemen berdasarkan state atau po
 
                     `/* Semua p kecuali yang memiliki class special */ p:not(.special) { color: gray; } /* Semua input kecuali yang bertipe submit */ input:not([type="submit"]) { margin-bottom: 10px; } /* Semua div kecuali yang pertama */ div:not(:first-child) { margin-top: 20px; }`
 
-## 🎨 Pseudo-element Selectors
+## Pseudo-element Selectors
 
 Pseudo-element memungkinkan kita menambahkan styling pada bagian tertentu dari elemen:
 
 ### 1. ::before dan ::after
 
-                    `/* Menambahkan konten sebelum elemen */ h2::before { content: "📋 "; color: blue; } /* Menambahkan konten setelah elemen */ .external-link::after { content: " 🔗"; font-size: 0.8em; } /* Membuat decorative elements */ .quote::before { content: """; font-size: 2em; color: #ccc; position: absolute; left: -20px; top: -10px; } .quote::after { content: """; font-size: 2em; color: #ccc; }`
+                    `/* Menambahkan konten sebelum elemen */ h2::before { content: " "; color: blue; } /* Menambahkan konten setelah elemen */ .external-link::after { content: " "; font-size: 0.8em; } /* Membuat decorative elements */ .quote::before { content: """; font-size: 2em; color: #ccc; position: absolute; left: -20px; top: -10px; } .quote::after { content: """; font-size: 2em; color: #ccc; }`
 
 ### 2. ::first-letter dan ::first-line
 
@@ -172,16 +172,16 @@ Pseudo-element memungkinkan kita menambahkan styling pada bagian tertentu dari e
 
                     `/* Styling placeholder text */ input::placeholder { color: #999; font-style: italic; opacity: 0.7; } textarea::placeholder { color: #666; font-family: serif; }`
 
-✨ Demo Pseudo-elements
+ Demo Pseudo-elements
 
                             L
                             orem ipsum dolor sit amet, consectetur adipiscing elit. Seleksi teks ini untuk melihat efek ::selection!
 
-## ⚖️ Specificity dan Priority
+## Specificity dan Priority
 
 Specificity menentukan aturan CSS mana yang akan diterapkan ketika ada konflik. Semakin tinggi specificity, semakin prioritas aturan tersebut.
 
-### 🏆 Urutan Specificity (dari tertinggi ke terendah):
+### Urutan Specificity (dari tertinggi ke terendah):
 
 1. Inline styles - style="..." (1000 poin)
 
@@ -199,13 +199,13 @@ Specificity menentukan aturan CSS mana yang akan diterapkan ketika ada konflik. 
 | div.container p | 0 | 0 | 1 | 2 | 0012 |
 | #nav .menu li a:hover | 0 | 1 | 2 | 2 | 0122 |
 
-### ⚡ !important Declaration
+### !important Declaration
 
 Deklarasi !important akan mengoverride semua aturan lain, terlepas dari specificity:
 
                     `/* Aturan normal */ p { color: blue; } /* Aturan dengan specificity lebih tinggi */ #content p { color: red; } /* !important akan mengoverride semuanya */ p { color: green !important; } /* Hanya !important lain yang bisa mengoverride */ #content p { color: yellow !important; }`
 
-### 💡 Tips Mengelola Specificity:
+### Tips Mengelola Specificity:
 
 - Hindari penggunaan !important kecuali benar-benar diperlukan
 
@@ -217,11 +217,11 @@ Deklarasi !important akan mengoverride semua aturan lain, terlepas dari specific
 
 - Atur CSS dari general ke specific
 
-🎯 Demo Specificity
+ Demo Specificity
 
                             Element ini memiliki multiple classes dan inline style dengan !important
 
-## 💎 Tips dan Best Practices
+## Tips dan Best Practices
 
 ### 1. Organisasi CSS yang Baik
 
@@ -267,7 +267,7 @@ Tools dan teknik untuk debugging:
 
 Advanced CSS Selectors dan tips praktis
 
-### 📚 Rangkuman Best Practices:
+### Rangkuman Best Practices:
 
 - Gunakan class untuk styling, ID untuk JavaScript
 
@@ -285,6 +285,6 @@ Advanced CSS Selectors dan tips praktis
 
 - Selalu pikirkan accessibility
 
-🎉 Selamat! Anda sudah menguasai CSS Selectors
+ Selamat! Anda sudah menguasai CSS Selectors
 
-                            Happy Coding dengan CSS Selectors! 🚀
+                            Happy Coding dengan CSS Selectors! 

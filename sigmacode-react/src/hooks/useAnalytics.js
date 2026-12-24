@@ -1,0 +1,256 @@
+import { useCallback, useRef } from "react";
+import { useLocalStorage } from "./useLocalStorage";
+
+const MAX_EVENTS = 1000;
+
+function getClientId() {
+  try {
+    const existing = localStorage.getItem("sigmacode_client_id");
+    if (existing) return existing;
+    const generated =
+      typeof crypto !== "undefined" && crypto.randomUUID
+        ? crypto.randomUUID()
+        : `local_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    localStorage.setItem("sigmacode_client_id", generated);
+    return generated;
+  } catch {
+    return "local_session";
+  }
+}
+
+export function useAnalytics() {
+  const [events, setEvents] = useLocalStorage("sigmacode_analytics", []);
+  const lastViewRef = useRef({ key: "", ts: 0 });
+  const cidRef = useRef(null);
+
+  const ensureCid = () => {
+    if (!cidRef.current) cidRef.current = getClientId();
+    return cidRef.current;
+  };
+
+  const pushEvent = useCallback(
+    (entry) => {
+      setEvents((prev) => {
+        const list = Array.isArray(prev) ? prev : [];
+        return [{ ...entry, ts: new Date().toISOString(), cid: ensureCid() }, ...list].slice(
+          0,
+          MAX_EVENTS
+        );
+      });
+    },
+    [setEvents]
+  );
+
+  const trackView = useCallback(
+    (path, item = null) => {
+      const key = item ? `doc:${item.slug}` : `page:${path}`;
+      const now = Date.now();
+      if (lastViewRef.current.key === key && now - lastViewRef.current.ts < 800) {
+        return;
+      }
+      lastViewRef.current = { key, ts: now };
+      if (item) {
+        pushEvent({ type: "doc_view", path, slug: item.slug, category: item.category });
+      } else {
+        pushEvent({ type: "page_view", path, slug: null, category: null });
+      }
+    },
+    [pushEvent]
+  );
+
+  const trackSearch = useCallback(
+    (rawQuery, results) => {
+      const query = String(rawQuery || "").trim().toLowerCase();
+      if (query.length < 2) return;
+      pushEvent({ type: "search", query, results: Number(results) || 0 });
+    },
+    [pushEvent]
+  );
+
+  const clearAnalytics = useCallback(() => {
+    lastViewRef.current = { key: "", ts: 0 };
+    setEvents([]);
+  }, [setEvents]);
+
+  return { events: Array.isArray(events) ? events : [], trackView, trackSearch, clearAnalytics };
+}
+
+export function buildDemoEvents(items) {
+  const out = [];
+  const now = Date.now();
+  const sampleQueries = ["flexbox", "grid", "html form", "css variables", "semantic", "margin"];
+  const docPool = items.length ? items : [];
+
+  for (let day = 0; day < 90; day += 1) {
+    const visits = (day % 5 === 0 ? 4 : day % 3 === 0 ? 2 : 1) + (day < 14 ? 1 : 0);
+    for (let v = 0; v < visits; v += 1) {
+      const hour = (8 + day * 3 + v * 4) % 24;
+      const date = new Date(now - day * 86400000);
+      date.setHours(hour, (v * 17) % 60, 0, 0);
+      const cid = `demo_user_${(day + v) % 4}`;
+      if (docPool.length > 0) {
+        const picked = docPool[(day + v * 2) % docPool.length];
+        out.push({
+          type: "doc_view",
+          path: picked.kind === "project" ? `/projects/${picked.slug}` : `/docs/${picked.slug}`,
+          slug: picked.slug,
+          category: picked.category,
+          ts: date.toISOString(),
+          cid,
+          demo: true
+        });
+      } else {
+        out.push({
+          type: "page_view",
+          path: "/overview",
+          slug: null,
+          category: null,
+          ts: date.toISOString(),
+          cid,
+          demo: true
+        });
+      }
+    }
+    if (day % 4 === 0) {
+      const qDate = new Date(now - day * 86400000);
+      qDate.setHours((10 + day) % 24, 15, 0, 0);
+      out.push({
+        type: "search",
+        query: sampleQueries[day % sampleQueries.length],
+        results: (day % 4) + 1,
+        ts: qDate.toISOString(),
+        cid: `demo_user_${day % 3}`,
+        demo: true
+      });
+    }
+  }
+  return out;
+}
+
+function formatDayKey(date) {
+  return date.toISOString().slice(0, 10);
+}
+
+function formatWeekKey(date) {
+  const d = new Date(date);
+  const diff = d.getDate() - d.getDay() + (d.getDay() === 0 ? -6 : 1);
+  d.setDate(diff);
+  return d.toISOString().slice(0, 10);
+}
+
+function formatMonthKey(date) {
+  return date.toISOString().slice(0, 7);
+}
+
+function shortBucketLabel(key, granularity) {
+  if (granularity === "monthly") {
+    const [y, m] = key.split("-");
+    return `${m}/${y.slice(2)}`;
+  }
+  const [, m, d] = key.split("-");
+  return `${d}/${m}`;
+}
+
+export function computeAnalytics({ events, items, bookmarks, rangeDays, granularity }) {
+  const cutoff = Date.now() - rangeDays * 86400000;
+  const filtered = events.filter((e) => new Date(e.ts).getTime() >= cutoff);
+  const viewEvents = filtered.filter((e) => e.type === "page_view" || e.type === "doc_view");
+  const docViews = filtered.filter((e) => e.type === "doc_view" && e.slug);
+  const searchEvents = filtered.filter((e) => e.type === "search" && e.query);
+
+  const uniqueVisitors = new Set(viewEvents.map((e) => e.cid || "local")).size;
+
+  const bucketMap = new Map();
+  if (viewEvents.length > 0 && granularity === "daily" && rangeDays <= 30) {
+    for (let i = rangeDays - 1; i >= 0; i -= 1) {
+      const d = new Date(Date.now() - i * 86400000);
+      bucketMap.set(formatDayKey(d), 0);
+    }
+  }
+  for (const ev of viewEvents) {
+    const d = new Date(ev.ts);
+    const key =
+      granularity === "monthly"
+        ? formatMonthKey(d)
+        : granularity === "weekly"
+          ? formatWeekKey(d)
+          : formatDayKey(d);
+    bucketMap.set(key, (bucketMap.get(key) || 0) + 1);
+  }
+  const trend = Array.from(bucketMap.entries())
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([key, value]) => ({
+      key,
+      label: shortBucketLabel(key, granularity),
+      value
+    }));
+
+  const docCountMap = new Map();
+  for (const ev of docViews) {
+    docCountMap.set(ev.slug, (docCountMap.get(ev.slug) || 0) + 1);
+  }
+  const topDocs = Array.from(docCountMap.entries())
+    .map(([slug, value]) => {
+      const found = items.find((item) => item.slug === slug);
+      return found ? { item: found, label: found.title, value } : null;
+    })
+    .filter(Boolean)
+    .sort((a, b) => b.value - a.value)
+    .slice(0, 6);
+
+  const catMap = new Map();
+  for (const item of items) {
+    catMap.set(item.category, (catMap.get(item.category) || 0) + 1);
+  }
+  const categoryDistribution = Array.from(catMap.entries())
+    .map(([label, value]) => ({ label, value }))
+    .sort((a, b) => b.value - a.value);
+
+  const timeBuckets = Array.from({ length: 24 }, (_, hour) => ({
+    hour,
+    label: String(hour).padStart(2, "0"),
+    value: 0
+  }));
+  for (const ev of filtered) {
+    const h = new Date(ev.ts).getHours();
+    if (h >= 0 && h < 24) timeBuckets[h].value += 1;
+  }
+
+  const searchMap = new Map();
+  for (const ev of searchEvents) {
+    const prev = searchMap.get(ev.query) || { query: ev.query, count: 0, results: ev.results, lastTs: ev.ts };
+    searchMap.set(ev.query, {
+      query: ev.query,
+      count: prev.count + 1,
+      results: ev.lastTs >= ev.ts ? prev.results : ev.results,
+      lastTs: prev.lastTs >= ev.ts ? prev.lastTs : ev.ts
+    });
+  }
+  const searchLogs = Array.from(searchMap.values())
+    .sort((a, b) => b.count - a.count || b.lastTs.localeCompare(a.lastTs))
+    .slice(0, 8);
+
+  const savedItems = items.filter((item) => bookmarks.includes(item.id));
+  const bmCatMap = new Map();
+  for (const item of savedItems) {
+    bmCatMap.set(item.category, (bmCatMap.get(item.category) || 0) + 1);
+  }
+  const bookmarkBreakdown = Array.from(bmCatMap.entries())
+    .map(([label, value]) => ({ label, value }))
+    .sort((a, b) => b.value - a.value);
+
+  return {
+    totalDocs: items.length,
+    totalViews: viewEvents.length,
+    uniqueVisitors,
+    totalSearches: searchEvents.length,
+    totalBookmarks: savedItems.length,
+    trend,
+    topDocs,
+    categoryDistribution,
+    timeBuckets,
+    hasTimeActivity: filtered.length > 0,
+    searchLogs,
+    bookmarkBreakdown
+  };
+}

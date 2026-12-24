@@ -10,9 +10,11 @@ export const projectCategories = [
 ];
 
 export const docCategories = [
-  "CSS",
   "HTML",
+  "CSS",
   "JavaScript",
+  "Rust",
+  "Kotlin",
   "Linux Commands",
   "Networking Notes",
   "Cybersecurity Notes",

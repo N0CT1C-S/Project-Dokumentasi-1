@@ -1,3 +1,5 @@
+const catalogModules = import.meta.glob("./catalogs/*.js", { eager: true });
+
 export const projects = [
   {
     id: "project:7",
@@ -15,7 +17,7 @@ export const projects = [
   }
 ];
 
-export const articles = [
+const legacyArticles = [
   {
     id: "article:8",
     kind: "article",
@@ -116,4 +118,14 @@ export const articles = [
   }
 ];
 
+const seen = new Set(legacyArticles.map((item) => item.slug));
+const catalogArticles = Object.values(catalogModules)
+  .flatMap((mod) => (Array.isArray(mod.default) ? mod.default : []))
+  .filter((item) => {
+    if (!item || seen.has(item.slug)) return false;
+    seen.add(item.slug);
+    return true;
+  });
+
+export const articles = [...legacyArticles, ...catalogArticles];
 export const allItems = [...projects, ...articles];

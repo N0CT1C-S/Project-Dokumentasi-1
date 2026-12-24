@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 import {
   ArrowLeft,
@@ -11,7 +11,8 @@ import {
   Folder,
   Info,
   LayoutGrid,
-  List
+  List,
+  Search
 } from "lucide-react";
 import { docCategories, projectCategories, slugifyCategory } from "./data/categories";
 import { allItems, articles, projects } from "./data/items";
@@ -20,12 +21,14 @@ import { extractHeadings } from "./utils/markdown";
 import { useLocalStorage } from "./hooks/useLocalStorage";
 import { useTheme } from "./hooks/useTheme";
 import { useRouter } from "./hooks/useRouter";
+import { useAnalytics } from "./hooks/useAnalytics";
 import { Sidebar } from "./components/layout/Sidebar";
 import { TopBar } from "./components/layout/TopBar";
 import { ContextPanel } from "./components/layout/ContextPanel";
 import { CommandPalette } from "./components/search/CommandPalette";
 import { MarkdownRenderer } from "./components/docs/MarkdownRenderer";
 import { Skeleton } from "./components/ui/Skeleton";
+import { AnalyticsDashboard } from "./components/analytics/AnalyticsDashboard";
 
 function formatDate(dateString) {
   return new Date(dateString).toLocaleDateString("id-ID", {
@@ -52,13 +55,23 @@ function itemPath(item) {
   return item.kind === "project" ? `/projects/${item.slug}` : `/docs/${item.slug}`;
 }
 
+function sortItemsBy(list, sortBy) {
+  return [...list].sort((a, b) => {
+    if (sortBy === "oldest") return new Date(a.date) - new Date(b.date);
+    if (sortBy === "title") return a.title.localeCompare(b.title);
+    return new Date(b.date) - new Date(a.date);
+  });
+}
+
 export default function App() {
   const { theme, toggleTheme } = useTheme();
   const { path, navigate } = useRouter();
+  const { events, trackView, trackSearch, clearAnalytics } = useAnalytics();
   const [bookmarks, setBookmarks] = useLocalStorage("sigmacode_saved", [], migrateBookmarks);
   const [recentIds, setRecentIds] = useLocalStorage("sigmacode_recent", []);
   const [sortBy, setSortBy] = useState("newest");
   const [viewMode, setViewMode] = useState("list");
+  const [listFilter, setListFilter] = useState("");
   const [sidebarOpen, setSidebarOpen] = useState(() =>
     typeof window !== "undefined" ? window.innerWidth > 768 : true
   );
@@ -66,8 +79,13 @@ export default function App() {
     typeof window !== "undefined" ? window.innerWidth > 1024 : true
   );
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const [docState, setDocState] = useState({ status: "idle", content: "" });
+  const [docState, setDocState] = useState({ slug: "", status: "idle", content: "" });
   const [activeHeadingId, setActiveHeadingId] = useState("");
+  const trackViewRef = useRef(trackView);
+
+  useEffect(() => {
+    trackViewRef.current = trackView;
+  }, [trackView]);
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 260, damping: 34, restDelta: 0.001 });
@@ -85,32 +103,44 @@ export default function App() {
   }, [path]);
 
   useEffect(() => {
-    if (!activeItem) {
-      setDocState({ status: "idle", content: "" });
-      setActiveHeadingId("");
-      return;
-    }
+    const id = setTimeout(() => {
+      trackViewRef.current(path, activeItem);
+    }, 0);
+    return () => clearTimeout(id);
+  }, [path, activeItem]);
+
+  useEffect(() => {
+    if (!activeItem || activeItem.body) return undefined;
     let cancelled = false;
-    setDocState({ status: "loading", content: "" });
     loadDocContent(activeItem.slug).then((result) => {
-      if (!cancelled) setDocState(result);
+      if (!cancelled) {
+        setDocState({ slug: activeItem.slug, status: result.status, content: result.content });
+      }
     });
     return () => {
       cancelled = true;
     };
   }, [activeItem]);
 
+  const currentDoc = useMemo(() => {
+    if (!activeItem) return { status: "idle", content: "" };
+    if (activeItem.body) return { status: "ok", content: activeItem.body };
+    if (docState.slug === activeItem.slug) return docState;
+    return { status: "loading", content: "" };
+  }, [activeItem, docState]);
+
   const headings = useMemo(
-    () => (docState.status === "ok" ? extractHeadings(docState.content) : []),
-    [docState]
+    () => (currentDoc.status === "ok" ? extractHeadings(currentDoc.content) : []),
+    [currentDoc]
+  );
+
+  const resolvedHeadingId = useMemo(
+    () => (headings.some((h) => h.id === activeHeadingId) ? activeHeadingId : headings[0]?.id || ""),
+    [headings, activeHeadingId]
   );
 
   useEffect(() => {
-    if (headings.length === 0) {
-      setActiveHeadingId("");
-      return;
-    }
-    setActiveHeadingId(headings[0].id);
+    if (headings.length === 0) return undefined;
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries
@@ -126,11 +156,6 @@ export default function App() {
     });
     return () => observer.disconnect();
   }, [headings]);
-
-  useEffect(() => {
-    if (!activeItem) return;
-    setRecentIds((prev) => [activeItem.id, ...prev.filter((id) => id !== activeItem.id)].slice(0, 8));
-  }, [activeItem, setRecentIds]);
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -155,11 +180,13 @@ export default function App() {
   }, [paletteOpen]);
 
   const handleNavigate = (target) => {
+    setListFilter("");
     navigate(target);
     if (window.innerWidth <= 768) setSidebarOpen(false);
   };
 
   const handleSelectItem = (item) => {
+    setRecentIds((prev) => [item.id, ...prev.filter((id) => id !== item.id)].slice(0, 8));
     handleNavigate(itemPath(item));
   };
 
@@ -175,13 +202,6 @@ export default function App() {
   const toggleSave = (id) => {
     setBookmarks((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
   };
-
-  const sortItems = (list) =>
-    [...list].sort((a, b) => {
-      if (sortBy === "oldest") return new Date(a.date) - new Date(b.date);
-      if (sortBy === "title") return a.title.localeCompare(b.title);
-      return new Date(b.date) - new Date(a.date);
-    });
 
   const relatedItems = useMemo(() => {
     if (!activeItem) return [];
@@ -205,6 +225,17 @@ export default function App() {
   );
 
   const routeView = useMemo(() => {
+    const filterList = (list) => {
+      const q = listFilter.trim().toLowerCase();
+      if (!q) return list;
+      return list.filter(
+        (item) =>
+          item.title.toLowerCase().includes(q) ||
+          item.excerpt.toLowerCase().includes(q) ||
+          item.tags.some((t) => t.toLowerCase().includes(q))
+      );
+    };
+
     if (activeItem) {
       return {
         type: "detail",
@@ -217,7 +248,7 @@ export default function App() {
         type: "list",
         title: "Projects",
         subtitle: "Dokumentasi project IT dan eksperimen teknis.",
-        items: sortItems(projects),
+        items: sortItemsBy(filterList(projects), sortBy),
         emptyText: "Belum ada project pada daftar ini."
       };
     }
@@ -225,8 +256,8 @@ export default function App() {
       return {
         type: "list",
         title: "Knowledge Base",
-        subtitle: "Catatan teknis, panduan, dan referensi pembelajaran.",
-        items: sortItems(articles),
+        subtitle: "Catatan teknis HTML, CSS, JavaScript, Rust, dan Kotlin.",
+        items: sortItemsBy(filterList(articles), sortBy),
         emptyText: "Belum ada artikel pada daftar ini."
       };
     }
@@ -235,7 +266,7 @@ export default function App() {
         type: "list",
         title: "Bookmarks",
         subtitle: "Daftar materi dan project yang disimpan.",
-        items: sortItems(bookmarkedItems),
+        items: sortItemsBy(filterList(bookmarkedItems), sortBy),
         emptyText: "Belum ada materi yang disimpan ke bookmark."
       };
     }
@@ -244,7 +275,7 @@ export default function App() {
         type: "list",
         title: "Recently Viewed",
         subtitle: "Riwayat dokumen yang terakhir dibuka.",
-        items: recentItems,
+        items: filterList(recentItems),
         emptyText: "Belum ada riwayat dokumen yang dibuka."
       };
     }
@@ -260,16 +291,16 @@ export default function App() {
         type: "list",
         title: label,
         subtitle: group === "projects" ? "Kategori Project" : "Kategori Knowledge Base",
-        items: sortItems(matched),
+        items: sortItemsBy(filterList(matched), sortBy),
         emptyText: `Belum ada dokumen di kategori ${label}.`
       };
     }
     return {
       type: "overview",
       title: "Overview",
-      subtitle: "Ringkasan dokumentasi IT dan catatan teknis SigmaCode."
+      subtitle: "Ringkasan analitik lokal dan dokumentasi teknis SigmaCode."
     };
-  }, [activeItem, path, sortBy, bookmarkedItems, recentItems]);
+  }, [activeItem, path, sortBy, listFilter, bookmarkedItems, recentItems]);
 
   const breadcrumbs = useMemo(() => {
     const base = [{ label: "SigmaCode", to: "/overview" }];
@@ -326,9 +357,9 @@ export default function App() {
                       aria-label="Simpan bookmark"
                     >
                       {saved ? (
-                        <BookmarkCheck size={15} strokeWidth={1.75} />
+                        <BookmarkCheck size="{15}" strokeWidth="{1.75}"/>
                       ) : (
-                        <Bookmark size={15} strokeWidth={1.75} />
+                        <Bookmark size="{15}" strokeWidth="{1.75}"/>
                       )}
                     </button>
                   </div>
@@ -337,11 +368,11 @@ export default function App() {
                 </div>
                 <div className="doc-card-footer">
                   <span>
-                    <Calendar size={12} strokeWidth={1.75} />
+                    <Calendar size="{12}" strokeWidth="{1.75}"/>
                     {formatDate(item.date)}
                   </span>
                   <span>
-                    <Clock size={12} strokeWidth={1.75} />
+                    <Clock size="{12}" strokeWidth="{1.75}"/>
                     {item.readTime}
                   </span>
                 </div>
@@ -368,7 +399,7 @@ export default function App() {
             >
               <div className="doc-row-main">
                 <span className="doc-row-icon">
-                  <Icon size={14} strokeWidth={1.75} />
+                  <Icon size="{14}" strokeWidth="{1.75}"/>
                 </span>
                 <span className="doc-row-title">{item.title}</span>
               </div>
@@ -385,9 +416,9 @@ export default function App() {
                   aria-label="Simpan bookmark"
                 >
                   {saved ? (
-                    <BookmarkCheck size={14} strokeWidth={1.75} />
+                    <BookmarkCheck size="{14}" strokeWidth="{1.75}"/>
                   ) : (
-                    <Bookmark size={14} strokeWidth={1.75} />
+                    <Bookmark size="{14}" strokeWidth="{1.75}"/>
                   )}
                 </button>
               </div>
@@ -410,11 +441,7 @@ export default function App() {
         />
       )}
 
-      <Sidebar
-        open={sidebarOpen}
-        path={path}
-        onNavigate={handleNavigate}
-        onOpenPalette={() => setPaletteOpen(true)}
+      <Sidebar onNavigate="{handleNavigate}" onOpenPalette="{()" open="{sidebarOpen}" path="{path}"> setPaletteOpen(true)}
         onCloseMobile={() => setSidebarOpen(false)}
         theme={theme}
         onToggleTheme={toggleTheme}
@@ -425,12 +452,7 @@ export default function App() {
       />
 
       <div className="workspace">
-        <TopBar
-          breadcrumbs={breadcrumbs}
-          sidebarOpen={sidebarOpen}
-          contextOpen={contextOpen}
-          hasContext={Boolean(activeItem)}
-          onToggleSidebar={() => setSidebarOpen((v) => !v)}
+        <TopBar breadcrumbs="{breadcrumbs}" contextOpen="{contextOpen}" hasContext="{Boolean(activeItem)}" onToggleSidebar="{()" sidebarOpen="{sidebarOpen}"> setSidebarOpen((v) => !v)}
           onToggleContext={() => setContextOpen((v) => !v)}
           onOpenPalette={() => setPaletteOpen(true)}
           onNavigate={handleNavigate}
@@ -454,52 +476,7 @@ export default function App() {
                     </div>
                   </div>
 
-                  <div className="overview-meta">
-                    <span className="overview-meta-item">
-                      <Folder size={13} strokeWidth={1.75} />
-                      <strong>{projects.length}</strong> Projects
-                    </span>
-                    <span className="overview-meta-item">
-                      <BookOpen size={13} strokeWidth={1.75} />
-                      <strong>{articles.length}</strong> Artikel
-                    </span>
-                    <span className="overview-meta-item">
-                      <Bookmark size={13} strokeWidth={1.75} />
-                      <strong>{bookmarkedItems.length}</strong> Bookmarks
-                    </span>
-                  </div>
-
-                  <section className="section-block">
-                    <div className="section-head">
-                      <h2 className="section-title">Projects</h2>
-                      <button
-                        type="button"
-                        className="text-link"
-                        onClick={() => handleNavigate("/projects")}
-                      >
-                        <span>Lihat semua</span>
-                        <ArrowRight size={13} strokeWidth={1.75} />
-                      </button>
-                    </div>
-                    {renderCollection(sortItems(projects), "")}
-                  </section>
-
-                  {recentItems.length > 0 && (
-                    <section className="section-block">
-                      <div className="section-head">
-                        <h2 className="section-title">Recently Viewed</h2>
-                        <button
-                          type="button"
-                          className="text-link"
-                          onClick={() => handleNavigate("/recent")}
-                        >
-                          <span>Semua</span>
-                          <ArrowRight size={13} strokeWidth={1.75} />
-                        </button>
-                      </div>
-                      {renderCollection(recentItems.slice(0, 3), "")}
-                    </section>
-                  )}
+                  <AnalyticsDashboard bookmarks="{bookmarks}" events="{events}" items="{allItems}" onClearAnalytics="{clearAnalytics}" onSelectItem="{handleSelectItem}"/>
 
                   <section className="section-block">
                     <div className="section-head">
@@ -510,10 +487,10 @@ export default function App() {
                         onClick={() => handleNavigate("/docs")}
                       >
                         <span>Lihat semua</span>
-                        <ArrowRight size={13} strokeWidth={1.75} />
+                        <ArrowRight size="{13}" strokeWidth="{1.75}"/>
                       </button>
                     </div>
-                    {renderCollection(sortItems(articles), "")}
+                    {renderCollection(sortItemsBy(articles, "newest").slice(0, 6), "")}
                   </section>
                 </>
               )}
@@ -527,6 +504,20 @@ export default function App() {
                     </div>
 
                     <div className="page-toolbar">
+                      <div className="inline-search">
+                        <Search size="{13}" strokeWidth="{1.75}"/>
+                        <input
+                          type="text"
+                          value={listFilter}
+                          onChange={(e) => setListFilter(e.target.value)}
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter") trackSearch(listFilter, routeView.items.length);
+                          }}
+                          placeholder="Filter daftar..."
+                          aria-label="Filter daftar"
+                        />
+                      </div>
+
                       <select
                         className="select"
                         value={sortBy}
@@ -547,7 +538,7 @@ export default function App() {
                         >
                           {viewMode === "list" && <span className="view-thumb" />}
                           <span className="view-fg">
-                            <List size={13} strokeWidth={1.75} />
+                            <List size="{13}" strokeWidth="{1.75}"/>
                           </span>
                         </button>
                         <button
@@ -558,7 +549,7 @@ export default function App() {
                         >
                           {viewMode === "grid" && <span className="view-thumb" />}
                           <span className="view-fg">
-                            <LayoutGrid size={13} strokeWidth={1.75} />
+                            <LayoutGrid size="{13}" strokeWidth="{1.75}"/>
                           </span>
                         </button>
                       </div>
@@ -579,7 +570,7 @@ export default function App() {
                     }
                     style={{ marginBottom: 16 }}
                   >
-                    <ArrowLeft size={14} strokeWidth={1.75} />
+                    <ArrowLeft size="{14}" strokeWidth="{1.75}"/>
                     <span>
                       Kembali ke {activeItem.kind === "project" ? "Projects" : "Knowledge Base"}
                     </span>
@@ -590,30 +581,30 @@ export default function App() {
                   <div className="detail-meta" style={{ marginBottom: 20 }}>
                     <span className="doc-badge">{activeItem.category}</span>
                     <span>
-                      <Calendar size={13} strokeWidth={1.75} />
+                      <Calendar size="{13}" strokeWidth="{1.75}"/>
                       {formatDate(activeItem.date)}
                     </span>
                     <span>
-                      <Clock size={13} strokeWidth={1.75} />
+                      <Clock size="{13}" strokeWidth="{1.75}"/>
                       {activeItem.readTime}
                     </span>
                   </div>
 
-                  {docState.status === "loading" && <Skeleton />}
+                  {currentDoc.status === "loading" && <Skeleton/>}
 
-                  {docState.status === "ok" && docState.content.trim().length > 0 && (
-                    <MarkdownRenderer content={docState.content} />
+                  {currentDoc.status === "ok" && currentDoc.content.trim().length > 0 && (
+                    <MarkdownRenderer content="{currentDoc.content}"/>
                   )}
 
-                  {(docState.status === "missing" ||
-                    (docState.status === "ok" && docState.content.trim().length === 0)) && (
+                  {(currentDoc.status === "missing" ||
+                    (currentDoc.status === "ok" && currentDoc.content.trim().length === 0)) && (
                     <>
                       <p>{activeItem.excerpt}</p>
                       <p>{activeItem.content}</p>
                       <div className="detail-notice" style={{ marginTop: 24 }}>
-                        <Info size={16} strokeWidth={1.75} style={{ flexShrink: 0, marginTop: 2 }} />
+                        <Info 0, 2 flexShrink: marginTop: size="{16}" strokeWidth="{1.75}" style="{{" }}/>
                         <span>
-                          File <code>src/data/docs/{activeItem.slug}.md</code> belum tersedia. Jalankan <code>node scripts/migrate-legacy.mjs</code> dari folder <code>sigmacode-react</code> untuk mengonversi <code>project-2/{activeItem.legacyFile}</code>.
+                          Isi lengkap <code>src/data/docs/{activeItem.slug}.md</code> belum tersedia dari arsip <code>project-2/{activeItem.legacyFile}</code>.
                         </span>
                       </div>
                     </>
@@ -623,28 +614,24 @@ export default function App() {
             </motion.div>
           </main>
 
-          <ContextPanel
-            open={contextOpen}
-            onClose={() => setContextOpen(false)}
+          <ContextPanel onClose="{()" open="{contextOpen}"> setContextOpen(false)}
             activeItem={activeItem}
             relatedItems={relatedItems}
             isSaved={activeItem ? bookmarks.includes(activeItem.id) : false}
             onToggleSave={toggleSave}
             onSelectItem={handleSelectItem}
             headings={headings}
-            activeHeadingId={activeHeadingId}
+            activeHeadingId={resolvedHeadingId}
             onJumpHeading={handleJumpHeading}
-
           />
         </div>
       </div>
 
-      <CommandPalette
-        open={paletteOpen}
-        onClose={() => setPaletteOpen(false)}
+      <CommandPalette onClose="{()" open="{paletteOpen}"> setPaletteOpen(false)}
         items={allItems}
         onSelectItem={handleSelectItem}
         onNavigate={handleNavigate}
+        onTrackSearch={trackSearch}
         theme={theme}
         onToggleTheme={toggleTheme}
       />
