@@ -247,8 +247,8 @@ export function computeAnalytics({ events, items, bookmarks, rangeDays, granular
     searchMap.set(ev.query, {
       query: ev.query,
       count: prev.count + 1,
-      results: prprev.lastTs >= ev.ts ? prev.results : ev.results,
-      lastTs: prprprev.lastTs >= ev.ts ? prev.lastTs : ev.ts
+      results: prev.lastTs >= ev.ts ? prev.results : ev.results,
+      lastTs: prev.lastTs >= ev.ts ? prev.lastTs : ev.ts
     });
   }
   const searchLogs = Array.from(searchMap.values())

@@ -58,7 +58,7 @@ export function LineChart({ data, emptyText }) {
 
   const width = 640;
   const height = 190;
-  const pad = { top: 16, right: 16, bottom: 28, left: 32 };
+  const pad = { top: 24, right: 16, bottom: 28, left: 32 };
   const plotW = width - pad.left - pad.right;
   const plotH = height - pad.top - pad.bottom;
   const maxVal = Math.max(...data.map((d) => d.value), 1);
