@@ -11,10 +11,10 @@ import {
   LayoutGrid,
   List,
   Menu,
-  Moon,
+  MoonStar,
   RotateCcw,
   Search,
-  Sun,
+  SunMedium,
   Tag,
   X
 } from "lucide-react";
@@ -143,10 +143,26 @@ export default function App() {
           </a>
 
           <nav className="nav-links desktop-only">
-            <a href="#docs" className="active">Dokumentasi</a>
-            <a href="#docs" onClick={() => setCategory("HTML")}>HTML</a>
-            <a href="#docs" onClick={() => setCategory("CSS")}>CSS</a>
-            <a href="#docs" onClick={() => setCategory("JavaScript")}>JavaScript</a>
+            {["Semua", "HTML", "CSS", "JavaScript"].map((item) => {
+              const active = category === item;
+              return (
+                <a
+                  key={item}
+                  href="#docs"
+                  className={active ? "active" : ""}
+                  onClick={() => setCategory(item)}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="navPill"
+                      className="nav-pill-bg"
+                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                    />
+                  )}
+                  {item === "Semua" ? "Dokumentasi" : item}
+                </a>
+              );
+            })}
           </nav>
 
           <div className="nav-actions">
@@ -162,11 +178,30 @@ export default function App() {
 
             <button
               type="button"
-              className="icon-btn"
+              className="theme-switch"
               onClick={() => setTheme((t) => (t === "dark" ? "light" : "dark"))}
               aria-label="Ganti tema"
             >
-              {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}
+              <span className={theme === "light" ? "switch-item active" : "switch-item"}>
+                {theme === "light" && (
+                  <motion.span
+                    layoutId="themeThumb"
+                    className="switch-thumb"
+                    transition={{ type: "spring", stiffness: 450, damping: 32 }}
+                  />
+                )}
+                <SunMedium size={14} />
+              </span>
+              <span className={theme === "dark" ? "switch-item active" : "switch-item"}>
+                {theme === "dark" && (
+                  <motion.span
+                    layoutId="themeThumb"
+                    className="switch-thumb"
+                    transition={{ type: "spring", stiffness: 450, damping: 32 }}
+                  />
+                )}
+                <MoonStar size={14} />
+              </span>
             </button>
 
             <button

@@ -102,19 +102,77 @@ html, body {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 4px;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  isolation: isolate;
 }
 
 .nav-links a {
+  position: relative;
+  z-index: 0;
   color: var(--text-muted);
   text-decoration: none;
-  font-size: 0.875rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 7px;
   transition: color 0.2s;
 }
 
-.nav-links a:hover,
-.nav-links a.active {
+.nav-links a:hover {
   color: var(--text);
+}
+
+.nav-links a.active {
+  color: var(--accent-fg);
+}
+
+.nav-pill-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  border-radius: 7px;
+  z-index: -1;
+}
+
+.theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 36px;
+  padding: 3px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  isolation: isolate;
+}
+
+.switch-item {
+  position: relative;
+  z-index: 0;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  color: var(--text-muted);
+  border-radius: 7px;
+  transition: color 0.2s;
+}
+
+.switch-item.active {
+  color: var(--accent-fg);
+}
+
+.switch-thumb {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  border-radius: 7px;
+  z-index: -1;
 }
 
 .nav-actions {
@@ -177,7 +235,7 @@ html, body {
 }
 
 .hero {
-  padding: 56px 0 36px;
+  padding: 40px 0 32px;
   border-bottom: 1px solid var(--border);
 }
 
@@ -335,6 +393,9 @@ html, body {
   overflow-x: auto;
   scrollbar-width: none;
   padding-bottom: 20px;
+  padding-right: 32px;
+  mask-image: linear-gradient(to right, black 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, black 90%, transparent 100%);
 }
 
 .tags-bar::-webkit-scrollbar {
