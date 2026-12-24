@@ -17,11 +17,11 @@ export const LANGUAGE_CHART_COLORS = {
   JavaScript: "#eab308",
   Rust: "#ea580c",
   Kotlin: "#7c3aed",
-  "C++": "#1d4ed8",
+  "C++": "#0f766e",
   "C#": "#9333ea",
   Python: "#0284c7",
   Golang: "#0891b2",
-  Flutter: "#0ea5e9"
+  Flutter: "#06b6d4"
 };
 
 export const LANGUAGE_DOCS_URL = {

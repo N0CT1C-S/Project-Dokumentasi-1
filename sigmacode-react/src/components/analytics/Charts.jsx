@@ -347,7 +347,10 @@ export function DonutChart({ data, totalLabel }) {
   const strokeWidth = 18;
   const circumference = 2 * Math.PI * radius;
 
-  const segments = data.reduce((acc, item, idx) => {
+  const topItems = data.slice(0, 6);
+  const restValue = data.slice(6).reduce((sum, d) => sum + d.value, 0);
+  const chartData = restValue > 0 ? [...topItems, { label: "Lainnya", value: restValue }] : topItems;
+  const segments = chartData.reduce((acc, item, idx) => {
     const start = acc.length ? acc[acc.length - 1].end : 0;
     const length = (item.value / total) * circumference;
     acc.push({
@@ -355,7 +358,7 @@ export function DonutChart({ data, totalLabel }) {
       length,
       start,
       end: start + length,
-      color: resolveColor(item.label, idx),
+      color: item.label === "Lainnya" ? "#94a3b8" : resolveColor(item.label, idx),
       pct: Math.round((item.value / total) * 100)
     });
     return acc;
@@ -430,7 +433,7 @@ export function DonutChart({ data, totalLabel }) {
       </div>
 
       <div className="donut-legend">
-        {segments.slice(0, 6).map((seg, idx) => {
+        {segments.map((seg, idx) => {
           const isDimmed = hovered && hovered !== seg.label;
           return (
             <motion.div
