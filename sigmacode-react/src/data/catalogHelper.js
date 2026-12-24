@@ -1,3 +1,5 @@
+import { LANGUAGE_DOCS_URL } from "./languageMeta";
+
 const f = "```";
 
 export function buildDoc({
@@ -16,23 +18,42 @@ export function buildDoc({
   explanation,
   usage,
   mistake,
-  bestPractice
+  bestPractice,
+  officialUrl,
+  youtubeQuery,
+  relatedTopics = []
 }) {
+  const docUrl = officialUrl || LANGUAGE_DOCS_URL[category] || "https://developer.mozilla.org/";
+  const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(
+    youtubeQuery || `${category} ${title} tutorial`
+  )}`;
+
+  const furtherLines = [
+    `- [Official Documentation (${category})](${docUrl})`,
+    `- [Recommended YouTube Tutorial](${ytUrl})`
+  ];
+
+  if (relatedTopics.length > 0) {
+    furtherLines.push(`- Related Topics: ${relatedTopics.join(", ")}`);
+  }
+
   const parts = [
-    "## Konsep",
+    "## Concept",
     concept,
-    "## Sintaks Dasar",
+    "## Basic Syntax",
     f + (lang || "text") + "\n" + syntax + "\n" + f,
-    "## Contoh Kode",
+    "## Code Example",
     f + (lang || "text") + "\n" + code + "\n" + f,
-    "## Penjelasan Kode",
+    "## Code Explanation",
     explanation,
-    "## Penerapan",
+    "## Real-World Usage",
     usage,
-    "## Kesalahan Umum",
+    "## Common Mistakes",
     mistake,
     "## Best Practices",
-    bestPractice
+    bestPractice,
+    "## Further Learning",
+    furtherLines.join("\n")
   ];
 
   return {

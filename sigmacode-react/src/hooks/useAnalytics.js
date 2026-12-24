@@ -161,6 +161,7 @@ export function computeAnalytics({ events, items, bookmarks, rangeDays, granular
   const uniqueVisitors = new Set(viewEvents.map((e) => e.cid || "local")).size;
 
   const bucketMap = new Map();
+  const bucketCats = new Map();
   if (viewEvents.length > 0 && granularity === "daily" && rangeDays <= 30) {
     for (let i = rangeDays - 1; i >= 0; i -= 1) {
       const d = new Date(Date.now() - i * 86400000);
@@ -176,14 +177,27 @@ export function computeAnalytics({ events, items, bookmarks, rangeDays, granular
           ? formatWeekKey(d)
           : formatDayKey(d);
     bucketMap.set(key, (bucketMap.get(key) || 0) + 1);
+    if (ev.category) {
+      const cMap = bucketCats.get(key) || new Map();
+      cMap.set(ev.category, (cMap.get(ev.category) || 0) + 1);
+      bucketCats.set(key, cMap);
+    }
   }
   const trend = Array.from(bucketMap.entries())
     .sort(([a], [b]) => a.localeCompare(b))
-    .map(([key, value]) => ({
-      key,
-      label: shortBucketLabel(key, granularity),
-      value
-    }));
+    .map(([key, value]) => {
+      const cMap = bucketCats.get(key);
+      let topCategory = null;
+      if (cMap) {
+        topCategory = Array.from(cMap.entries()).sort((a, b) => b[1] - a[1])[0]?.[0] || null;
+      }
+      return {
+        key,
+        label: shortBucketLabel(key, granularity),
+        value,
+        topCategory
+      };
+    });
 
   const docCountMap = new Map();
   for (const ev of docViews) {
@@ -192,7 +206,7 @@ export function computeAnalytics({ events, items, bookmarks, rangeDays, granular
   const topDocs = Array.from(docCountMap.entries())
     .map(([slug, value]) => {
       const found = items.find((item) => item.slug === slug);
-      return found ? { item: found, label: found.title, value } : null;
+      return found ? { item: found, category: found.category, label: found.title, value } : null;
     })
     .filter(Boolean)
     .sort((a, b) => b.value - a.value)
@@ -209,11 +223,22 @@ export function computeAnalytics({ events, items, bookmarks, rangeDays, granular
   const timeBuckets = Array.from({ length: 24 }, (_, hour) => ({
     hour,
     label: String(hour).padStart(2, "0"),
-    value: 0
+    value: 0,
+    cats: {},
+    topCategory: null
   }));
   for (const ev of filtered) {
     const h = new Date(ev.ts).getHours();
-    if (h >= 0 && h < 24) timeBuckets[h].value += 1;
+    if (h >= 0 && h < 24) {
+      timeBuckets[h].value += 1;
+      if (ev.category) {
+        timeBuckets[h].cats[ev.category] = (timeBuckets[h].cats[ev.category] || 0) + 1;
+      }
+    }
+  }
+  for (const b of timeBuckets) {
+    const sorted = Object.entries(b.cats).sort((a, c) => c[1] - a[1]);
+    b.topCategory = sorted[0]?.[0] || null;
   }
 
   const searchMap = new Map();

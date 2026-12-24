@@ -1,13 +1,17 @@
 import { useState } from "react";
+import { getLanguageColor } from "../../data/languageMeta";
 
-const CHART_COLORS = [
-  "var(--chart-1)",
+const FALLBACK_COLORS = [
   "var(--chart-2)",
   "var(--chart-3)",
   "var(--chart-4)",
   "var(--chart-5)",
   "var(--chart-6)"
 ];
+
+function resolveColor(label, idx) {
+  return getLanguageColor(label, FALLBACK_COLORS[idx % FALLBACK_COLORS.length]);
+}
 
 export function LineChart({ data, emptyText }) {
   const [hoverIdx, setHoverIdx] = useState(null);
@@ -29,7 +33,7 @@ export function LineChart({ data, emptyText }) {
         ? pad.left + plotW / 2
         : pad.left + (idx / (data.length - 1)) * plotW;
     const y = pad.top + plotH - (d.value / maxVal) * plotH;
-    return { ...d, x, y };
+    return { ...d, x, y, dotColor: d.topCategory ? resolveColor(d.topCategory, idx) : "var(--chart-1)" };
   });
 
   const polyline = points.map((p) => `${p.x},${p.y}`).join(" ");
@@ -38,8 +42,15 @@ export function LineChart({ data, emptyText }) {
 
   return (
     <div>
-      <div className="chart-readout" style={{ marginBottom: 6 }}>
-        {active.label}: {active.value} kunjungan
+      <div className="chart-readout" style={{ marginBottom: 6, display: "flex", alignItems: "center", gap: 6 }}>
+        <span
+          className="legend-dot"
+          style={{ background: active.dotColor, display: "inline-block" }}
+        />
+        <span>
+          {active.label}: {active.value} kunjungan
+          {active.topCategory ? ` · dominan ${active.topCategory}` : ""}
+        </span>
       </div>
       <svg viewBox={`0 0 ${width} ${height}`} className="svg-chart" role="img" aria-label="Tren kunjungan">
         {[0, 0.5, 1].map((ratio) => {
@@ -64,7 +75,7 @@ export function LineChart({ data, emptyText }) {
         {points.length > 1 && (
           <polyline
             fill="none"
-            stroke="var(--chart-1)"
+            stroke="var(--chart-2)"
             strokeWidth="1.75"
             strokeLinejoin="round"
             strokeLinecap="round"
@@ -72,7 +83,7 @@ export function LineChart({ data, emptyText }) {
           />
         )}
         {points.map((p, idx) => {
-          const showDot = points.length <= 16 || hoverIdx === idx;
+          const showDot = p.value > 0 || points.length <= 16 || hoverIdx === idx;
           return (
             <g key={p.key} onMouseEnter={() => setHoverIdx(idx)} onMouseLeave={() => setHoverIdx(null)}>
               <circle cx={p.x} cy={p.y} r="10" fill="transparent" />
@@ -80,8 +91,8 @@ export function LineChart({ data, emptyText }) {
                 <circle
                   cx={p.x}
                   cy={p.y}
-                  r={hoverIdx === idx ? 4 : 2.5}
-                  fill="var(--chart-1)"
+                  r={hoverIdx === idx ? 4.5 : 3}
+                  fill={p.dotColor}
                 />
               )}
               {(idx % step === 0 || idx === points.length - 1) && (
@@ -105,8 +116,25 @@ export function BarChart({ data, emptyText, onSelect }) {
 
   return (
     <div className="bar-list">
-      {data.map((entry) => {
+      {data.map((entry, idx) => {
         const pct = Math.max(4, Math.round((entry.value / maxVal) * 100));
+        const categoryKey = entry.category || entry.item?.category || entry.label;
+        const barColor = resolveColor(categoryKey, idx);
+        const content = (
+          <>
+            <span className="bar-meta">
+              <span className="bar-label" style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+                <span className="legend-dot" style={{ background: barColor }} />
+                <span>{entry.label}</span>
+              </span>
+              <span className="bar-count">{entry.value}</span>
+            </span>
+            <span className="bar-track">
+              <span className="bar-fill" style={{ width: `${pct}%`, background: barColor }} />
+            </span>
+          </>
+        );
+
         if (onSelect && entry.item) {
           return (
             <button
@@ -115,25 +143,13 @@ export function BarChart({ data, emptyText, onSelect }) {
               className="bar-row"
               onClick={() => onSelect(entry.item)}
             >
-              <span className="bar-meta">
-                <span className="bar-label">{entry.label}</span>
-                <span className="bar-count">{entry.value}</span>
-              </span>
-              <span className="bar-track">
-                <span className="bar-fill" style={{ width: `${pct}%` }} />
-              </span>
+              {content}
             </button>
           );
         }
         return (
           <div key={entry.label} className="bar-row static">
-            <span className="bar-meta">
-              <span className="bar-label">{entry.label}</span>
-              <span className="bar-count">{entry.value}</span>
-            </span>
-            <span className="bar-track">
-              <span className="bar-fill" style={{ width: `${pct}%` }} />
-            </span>
+            {content}
           </div>
         );
       })}
@@ -159,7 +175,7 @@ export function DonutChart({ data, totalLabel }) {
       length,
       start,
       end: start + length,
-      color: CHART_COLORS[idx % CHART_COLORS.length],
+      color: resolveColor(item.label, idx),
       pct: Math.round((item.value / total) * 100)
     });
     return acc;
@@ -229,7 +245,7 @@ export function TimeActivityChart({ buckets, hasActivity }) {
     <div>
       <div className="chart-readout" style={{ marginBottom: 6 }}>
         {active
-          ? `Pukul ${active.label}:00 - ${active.label}:59 · ${active.value} aktivitas`
+          ? `Pukul ${active.label}:00 - ${active.label}:59 · ${active.value} aktivitas${active.topCategory ? ` · ${active.topCategory}` : ""}`
           : "Arahkan kursor ke batang jam untuk detail"}
       </div>
       <svg viewBox={`0 0 ${width} ${height}`} className="svg-chart" role="img" aria-label="Aktivitas berdasarkan waktu">
@@ -245,20 +261,21 @@ export function TimeActivityChart({ buckets, hasActivity }) {
           const h = b.value > 0 ? Math.max(4, (b.value / maxVal) * plotH) : 2;
           const x = pad.left + i * slot + 1.5;
           const y = pad.top + plotH - h;
+          const fill =
+            b.value > 0
+              ? b.topCategory
+                ? resolveColor(b.topCategory, i)
+                : hoverHour === i
+                  ? "var(--chart-1)"
+                  : "var(--chart-3)"
+              : "var(--chart-grid)";
           return (
             <g
               key={b.label}
               onMouseEnter={() => setHoverHour(i)}
               onMouseLeave={() => setHoverHour(null)}
             >
-              <rect
-                x={x}
-                y={y}
-                width={barW}
-                height={h}
-                rx="2"
-                fill={b.value > 0 ? (hoverHour === i ? "var(--chart-1)" : "var(--chart-3)") : "var(--chart-grid)"}
-              />
+              <rect x={x} y={y} width={barW} height={h} rx="2" fill={fill} opacity={hoverHour === null || hoverHour === i ? 1 : 0.65} />
               {(i === 0 || i === 6 || i === 12 || i === 18 || i === 23) && (
                 <text x={x + barW / 2} y={height - 6} textAnchor="middle" className="axis-label">
                   {b.label}
