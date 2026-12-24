@@ -400,7 +400,7 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      <motion.div className="reading-progress" style={{ scaleX }} />
+      {activeItem && <motion.div className="reading-progress" style={{ scaleX }} />}
 
       {sidebarOpen && (
         <div
@@ -429,6 +429,7 @@ export default function App() {
           breadcrumbs={breadcrumbs}
           sidebarOpen={sidebarOpen}
           contextOpen={contextOpen}
+          hasContext={Boolean(activeItem)}
           onToggleSidebar={() => setSidebarOpen((v) => !v)}
           onToggleContext={() => setContextOpen((v) => !v)}
           onOpenPalette={() => setPaletteOpen(true)}
@@ -453,29 +454,35 @@ export default function App() {
                     </div>
                   </div>
 
-                  <div className="stats-row">
-                    <div className="stat-card">
-                      <div className="stat-top">
-                        <span>Projects</span>
-                        <Folder size={14} strokeWidth={1.75} />
-                      </div>
-                      <span className="stat-value">{projects.length}</span>
-                    </div>
-                    <div className="stat-card">
-                      <div className="stat-top">
-                        <span>Knowledge Base</span>
-                        <BookOpen size={14} strokeWidth={1.75} />
-                      </div>
-                      <span className="stat-value">{articles.length}</span>
-                    </div>
-                    <div className="stat-card">
-                      <div className="stat-top">
-                        <span>Bookmarks</span>
-                        <Bookmark size={14} strokeWidth={1.75} />
-                      </div>
-                      <span className="stat-value">{bookmarkedItems.length}</span>
-                    </div>
+                  <div className="overview-meta">
+                    <span className="overview-meta-item">
+                      <Folder size={13} strokeWidth={1.75} />
+                      <strong>{projects.length}</strong> Projects
+                    </span>
+                    <span className="overview-meta-item">
+                      <BookOpen size={13} strokeWidth={1.75} />
+                      <strong>{articles.length}</strong> Artikel
+                    </span>
+                    <span className="overview-meta-item">
+                      <Bookmark size={13} strokeWidth={1.75} />
+                      <strong>{bookmarkedItems.length}</strong> Bookmarks
+                    </span>
                   </div>
+
+                  <section className="section-block">
+                    <div className="section-head">
+                      <h2 className="section-title">Projects</h2>
+                      <button
+                        type="button"
+                        className="text-link"
+                        onClick={() => handleNavigate("/projects")}
+                      >
+                        <span>Lihat semua</span>
+                        <ArrowRight size={13} strokeWidth={1.75} />
+                      </button>
+                    </div>
+                    {renderCollection(sortItems(projects), "")}
+                  </section>
 
                   {recentItems.length > 0 && (
                     <section className="section-block">
@@ -506,7 +513,7 @@ export default function App() {
                         <ArrowRight size={13} strokeWidth={1.75} />
                       </button>
                     </div>
-                    {renderCollection(sortItems(allItems), "")}
+                    {renderCollection(sortItems(articles), "")}
                   </section>
                 </>
               )}
@@ -627,12 +634,7 @@ export default function App() {
             headings={headings}
             activeHeadingId={activeHeadingId}
             onJumpHeading={handleJumpHeading}
-            stats={{
-              projects: projects.length,
-              articles: articles.length,
-              bookmarks: bookmarkedItems.length,
-              recent: recentItems.length
-            }}
+
           />
         </div>
       </div>

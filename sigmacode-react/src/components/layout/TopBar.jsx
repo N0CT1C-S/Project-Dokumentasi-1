@@ -4,6 +4,7 @@ export function TopBar({
   breadcrumbs,
   sidebarOpen,
   contextOpen,
+  hasContext,
   onToggleSidebar,
   onToggleContext,
   onOpenPalette,
@@ -25,7 +26,10 @@ export function TopBar({
           {breadcrumbs.map((crumb, idx) => {
             const isLast = idx === breadcrumbs.length - 1;
             return (
-              <span key={crumb.label} style={{ display: "inline-flex", alignItems: "center", gap: 6, minWidth: 0 }}>
+              <span
+                key={crumb.label}
+                style={{ display: "inline-flex", alignItems: "center", gap: 6, minWidth: 0 }}
+              >
                 {idx > 0 && <ChevronRight size={13} strokeWidth={1.75} />}
                 {isLast ? (
                   <span className="crumb-current">{crumb.label}</span>
@@ -53,14 +57,16 @@ export function TopBar({
         >
           <Search size={15} strokeWidth={1.75} />
         </button>
-        <button
-          type="button"
-          className={`icon-btn ${contextOpen ? "active" : ""}`}
-          onClick={onToggleContext}
-          aria-label="Toggle context panel"
-        >
-          <PanelRight size={15} strokeWidth={1.75} />
-        </button>
+        {hasContext && (
+          <button
+            type="button"
+            className={`icon-btn ${contextOpen ? "active" : ""}`}
+            onClick={onToggleContext}
+            aria-label="Toggle context panel"
+          >
+            <PanelRight size={15} strokeWidth={1.75} />
+          </button>
+        )}
       </div>
     </header>
   );

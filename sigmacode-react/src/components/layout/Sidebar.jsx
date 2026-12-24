@@ -49,7 +49,7 @@ export function Sidebar({
             type="button"
             className="brand-link"
             onClick={() => onNavigate("/overview")}
-            style={{ background: "transparent", border: "none", cursor: "pointer" }}
+            
           >
             <span className="brand-mark">Σ</span>
             <span className="brand-name">SigmaCode</span>

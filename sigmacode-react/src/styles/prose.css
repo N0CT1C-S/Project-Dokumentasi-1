@@ -53,9 +53,14 @@
 }
 
 .md-body a {
-  color: var(--accent);
+  color: var(--text-primary);
   text-decoration: underline;
-  text-underline-offset: 2px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--border-strong);
+}
+
+.md-body a:hover {
+  text-decoration-color: var(--text-primary);
 }
 
 .md-body strong {
@@ -89,7 +94,7 @@
 .prose code {
   font-family: var(--font-mono);
   font-size: 12.5px;
-  background: var(--code-bg);
+  background: var(--bg-surface);
   color: var(--text-primary);
   padding: 2px 5px;
   border-radius: 4px;
@@ -165,6 +170,7 @@
 
 .tok-keyword {
   color: var(--tok-keyword);
+  font-weight: 600;
 }
 
 .tok-string {
@@ -177,6 +183,7 @@
 
 .tok-tag {
   color: var(--tok-tag);
+  font-weight: 500;
 }
 
 .tok-attr {
@@ -374,5 +381,5 @@
 
 .lightbox-caption {
   font-size: 12.5px;
-  color: #e6e8ee;
+  color: #ffffff;
 }
