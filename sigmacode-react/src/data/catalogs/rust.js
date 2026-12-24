@@ -184,7 +184,7 @@ export default [
     exercise: "Saring daftar angka 1..=20 memakai .iter().filter().map().collect::<Vec<_>>() untuk menghasilkan kuadrat angka genap.",
     officialUrl: "https://doc.rust-lang.org/book/ch08-00-common-collections.html",
     officialLabel: "The Rust Book: Collections",
-    youtubeQuery: "Rust Iterators Closures Let's Get Rusty",
+    youtubeUrl: "https://www.youtube.com/results?search_query=Rust+Iterators+Closures+Let%27s+Get+Rusty",
     youtubeChannel: "Let's Get Rusty",
     relatedTopics: ["Ownership dan Borrowing", "Struct, Enum, dan Match", "Error Handling (Result dan Option)"]
   }),
@@ -215,7 +215,7 @@ export default [
     exercise: "Buat fungsi find_max(nums: &[i32]) -> Option<i32> yang mengembalikan None saat slice kosong.",
     officialUrl: "https://doc.rust-lang.org/book/ch09-00-error-handling.html",
     officialLabel: "The Rust Book: Error Handling",
-    youtubeQuery: "Rust Error Handling Result Option No Boilerplate",
+    youtubeUrl: "https://www.youtube.com/results?search_query=Rust+Error+Handling+Result+Option+No+Boilerplate",
     youtubeChannel: "No Boilerplate",
     relatedTopics: ["Struct, Enum, dan Match", "Axum API, Testing, dan Produksi", "Collections dan Iterators"]
   }),
@@ -307,12 +307,13 @@ export default [
       "Microservice ringan pada VPS 1 sampai 2 GB RAM.",
       "Integrasi webhook dengan validasi signature dan logging terstruktur."
     ],
+    usage: "Backend API berlatensi rendah, auth service, dan webhook pemroses data di VPS kecil.",
     mistake: "Bind langsung ke 0.0.0.0 tanpa TLS/firewall atau mengembalikan HTTP 200 saat terjadi error database.",
     bestPractice: "Jalankan dengan user non-root, simpan rahasia di file .env dengan izin 600, dan jalankan cargo test sebelum build release.",
     exercise: "Tambahkan route /stats yang mengembalikan objek JSON berisi jumlah uptime atau versi aplikasi, lalu uji dengan curl.",
     officialUrl: "https://docs.rs/axum/latest/axum/",
     officialLabel: "Axum Official Docs",
-    youtubeQuery: "Rust Axum REST API Tutorial Jeremy Chone",
+    youtubeUrl: "https://www.youtube.com/results?search_query=Rust+Axum+REST+API+Tutorial+Jeremy+Chone",
     youtubeChannel: "Jeremy Chone",
     relatedTopics: ["Async Programming dan Smart Pointers", "Error Handling (Result dan Option)", "Konfigurasi Nginx Reverse Proxy"]
   })

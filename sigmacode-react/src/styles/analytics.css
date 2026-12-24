@@ -195,7 +195,7 @@
 }
 
 .axis-label {
-  fill: var(--text-secondary);
+  fill: var(--chart-axis, var(--text-secondary));
   font-family: var(--font-mono);
   font-size: 10px;
 }
@@ -428,8 +428,9 @@
   gap: 6px;
   padding: 4px 8px;
   border-radius: var(--radius-sm);
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-strong);
+  background: var(--chart-tooltip-bg, var(--bg-elevated));
+  border: 1px solid var(--chart-tooltip-border, var(--border-strong));
+  box-shadow: var(--chart-tooltip-shadow, none);
   font-size: 11px;
   white-space: nowrap;
   pointer-events: none;
@@ -459,6 +460,7 @@
 }
 
 
+
 :root[data-theme="light"] .analytics-wrap,
 .light .analytics-wrap {
   --chart-1: #1d4ed8;
@@ -468,5 +470,5 @@
   --chart-5: #6d28d9;
   --chart-6: #0369a1;
   --chart-line: #1e293b;
-  --chart-grid: rgba(15, 23, 42, 0.1);
+  --chart-grid: rgba(15, 23, 42, 0.12);
 }

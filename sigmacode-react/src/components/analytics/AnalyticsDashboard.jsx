@@ -47,6 +47,7 @@ export function AnalyticsDashboard({
                 key={d}
                 type="button"
                 className={`seg-btn ${rangeDays === d ? "active" : ""}`}
+                aria-pressed={rangeDays === d}
                 onClick={() => setRangeDays(d)}
               >
                 {d} Hari
@@ -64,6 +65,7 @@ export function AnalyticsDashboard({
                 key={g.id}
                 type="button"
                 className={`seg-btn ${granularity === g.id ? "active" : ""}`}
+                aria-pressed={granularity === g.id}
                 onClick={() => setGranularity(g.id)}
               >
                 {g.label}

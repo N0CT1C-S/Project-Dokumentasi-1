@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { animate, AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { getLanguageColor } from "../../data/languageMeta";
+import { getLanguageChartColor } from "../../data/languageMeta";
 
 const FALLBACK_COLORS = [
   "var(--chart-2)",
@@ -13,7 +13,42 @@ const FALLBACK_COLORS = [
 const EASE = [0.22, 1, 0.36, 1];
 
 function resolveColor(label, idx) {
-  return getLanguageColor(label, FALLBACK_COLORS[idx % FALLBACK_COLORS.length]);
+  return getLanguageChartColor(label, FALLBACK_COLORS[idx % FALLBACK_COLORS.length]);
+}
+
+function pickAxisLabelIndices(points, plotW) {
+  if (points.length <= 1) return new Set(points.map((_, idx) => idx));
+  const lastIdx = points.length - 1;
+  const maxLabels = Math.max(2, Math.floor(plotW / 64));
+  const step = Math.max(1, Math.ceil(lastIdx / (maxLabels - 1)));
+  const candidates = [];
+  for (let idx = 0; idx < points.length; idx += step) candidates.push(idx);
+  if (candidates[candidates.length - 1] !== lastIdx) candidates.push(lastIdx);
+
+  const gap = 12;
+  const boxOf = (idx) => {
+    const width = String(points[idx].label).length * 6.4 + 4;
+    if (idx === 0) return { left: points[idx].x, right: points[idx].x + width };
+    if (idx === lastIdx) return { left: points[idx].x - width, right: points[idx].x };
+    return { left: points[idx].x - width / 2, right: points[idx].x + width / 2 };
+  };
+
+  const selected = [];
+  for (const idx of candidates) {
+    const box = boxOf(idx);
+    if (idx === lastIdx) {
+      while (selected.length > 0 && box.left - boxOf(selected[selected.length - 1]).right < gap) {
+        selected.pop();
+      }
+    }
+    if (selected.length === 0) {
+      selected.push(idx);
+      continue;
+    }
+    const prev = boxOf(selected[selected.length - 1]);
+    if (box.left - prev.right >= gap) selected.push(idx);
+  }
+  return new Set(selected);
 }
 
 export function AnimatedNumber({ value, suffix = "" }) {
@@ -78,7 +113,7 @@ export function LineChart({ data, emptyText }) {
   const pathD = points
     .map((p, idx) => `${idx === 0 ? "M" : "L"} ${p.x} ${p.y}`)
     .join(" ");
-  const step = Math.max(1, Math.ceil(points.length / 7));
+  const labelIndices = pickAxisLabelIndices(points, plotW);
   const active = hoverIdx >= 0 ? points[hoverIdx] : points[points.length - 1];
   const chartKey = `${data.length}-${data[0]?.key || ""}-${data[data.length - 1]?.key || ""}`;
 
@@ -138,7 +173,7 @@ export function LineChart({ data, emptyText }) {
             x2={active.x}
             y1={pad.top}
             y2={pad.top + plotH}
-            stroke="var(--border-strong)"
+            stroke="var(--chart-crosshair, var(--border-strong))"
             strokeWidth="1"
             strokeDasharray="3 3"
           />
@@ -151,10 +186,10 @@ export function LineChart({ data, emptyText }) {
               x2={width - pad.right}
               y1={points[0].y}
               y2={points[0].y}
-              stroke="var(--chart-2)"
+              stroke="var(--chart-line, var(--chart-2))"
               strokeWidth="1.5"
               strokeDasharray="4 4"
-              opacity="0.45"
+              opacity="0.6"
             />
             <text
               x={points[0].x}
@@ -172,7 +207,7 @@ export function LineChart({ data, emptyText }) {
             key={chartKey}
             d={pathD}
             fill="none"
-            stroke="var(--chart-2)"
+            stroke="var(--chart-line, var(--chart-2))"
             strokeWidth="1.75"
             strokeLinejoin="round"
             strokeLinecap="round"
@@ -214,7 +249,7 @@ export function LineChart({ data, emptyText }) {
                   }}
                 />
               )}
-              {(idx % step === 0 || idx === points.length - 1) && (
+              {labelIndices.has(idx) && (
                 <text x={p.x} y={height - 8} textAnchor={anchor} className="axis-label">
                   {p.label}
                 </text>

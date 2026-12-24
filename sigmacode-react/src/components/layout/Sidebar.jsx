@@ -12,8 +12,7 @@ import {
   X
 } from "lucide-react";
 import { docCategories, projectCategories, slugifyCategory } from "../../data/categories";
-import { LanguageIcon } from "../ui/LanguageIcon";
-import { isLanguageCategory } from "../../data/languageMeta";
+import { CategoryIcon } from "../ui/CategoryIcon";
 import { ThemeSwitch } from "../ui/ThemeSwitch";
 
 export function Sidebar({
@@ -42,6 +41,13 @@ export function Sidebar({
 
   const countByCategory = (list, cat) =>
     list.filter((item) => item.category.toLowerCase() === cat.toLowerCase()).length;
+
+  const visibleProjectCategories = projectCategories.filter(
+    (cat) => countByCategory(projects, cat) > 0
+  );
+  const visibleDocCategories = docCategories.filter(
+    (cat) => countByCategory(articles, cat) > 0
+  );
 
   return (
     <aside className={`sidebar ${open ? "" : "collapsed"}`}>
@@ -114,84 +120,91 @@ export function Sidebar({
             })}
           </div>
 
-          <div className="nav-group">
-            <button
-              type="button"
-              className="nav-group-toggle"
-              onClick={() => setProjectsExpanded((v) => !v)}
-            >
-              {projectsExpanded ? (
-                <ChevronDown size={13} strokeWidth={1.75} />
-              ) : (
-                <ChevronRight size={13} strokeWidth={1.75} />
-              )}
-              <span>Kategori Project</span>
-            </button>
-            {projectsExpanded && (
-              <div className="nav-list">
-                {projectCategories.map((cat) => {
-                  const target = `/category/projects/${slugifyCategory(cat)}`;
-                  const count = countByCategory(projects, cat);
-                  const active = path === target;
-                  return (
-                    <button
-                      key={cat}
-                      type="button"
-                      className={`nav-item ${active ? "active" : ""}`}
-                      onClick={() => onNavigate(target)}
-                    >
-                      {active && <span className="nav-item-bg" />}
-                      <span className="nav-item-fg">
-                        <span className="nav-item-text">{cat}</span>
-                        {count > 0 && <span className="nav-badge">{count}</span>}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-
-          <div className="nav-group">
-            <button
-              type="button"
-              className="nav-group-toggle"
-              onClick={() => setDocsExpanded((v) => !v)}
-            >
-              {docsExpanded ? (
-                <ChevronDown size={13} strokeWidth={1.75} />
-              ) : (
-                <ChevronRight size={13} strokeWidth={1.75} />
-              )}
-              <span>Knowledge Base</span>
-            </button>
-            {docsExpanded && (
-              <div className="nav-list">
-                {docCategories.map((cat) => {
-                  const target = `/category/docs/${slugifyCategory(cat)}`;
-                  const count = countByCategory(articles, cat);
-                  const active = path === target;
-                  return (
-                    <button
-                      key={cat}
-                      type="button"
-                      className={`nav-item ${active ? "active" : ""}`}
-                      onClick={() => onNavigate(target)}
-                    >
-                      {active && <span className="nav-item-bg" />}
-                      <span className="nav-item-fg">
-                        <span className="nav-item-left" style={{ gap: 7 }}>
-                          {isLanguageCategory(cat) && <LanguageIcon name={cat} size={13} />}
-                          <span className="nav-item-text">{cat}</span>
+          {visibleProjectCategories.length > 0 && (
+            <div className="nav-group">
+              <button
+                type="button"
+                className="nav-group-toggle"
+                onClick={() => setProjectsExpanded((v) => !v)}
+              >
+                {projectsExpanded ? (
+                  <ChevronDown size={13} strokeWidth={1.75} />
+                ) : (
+                  <ChevronRight size={13} strokeWidth={1.75} />
+                )}
+                <span>Kategori Project</span>
+              </button>
+              {projectsExpanded && (
+                <div className="nav-list">
+                  {visibleProjectCategories.map((cat) => {
+                    const target = `/category/projects/${slugifyCategory(cat)}`;
+                    const count = countByCategory(projects, cat);
+                    const active = path === target;
+                    return (
+                      <button
+                        key={cat}
+                        type="button"
+                        className={`nav-item ${active ? "active" : ""}`}
+                        onClick={() => onNavigate(target)}
+                      >
+                        {active && <span className="nav-item-bg" />}
+                        <span className="nav-item-fg">
+                          <span className="nav-item-left" style={{ gap: 7 }}>
+                            <CategoryIcon category={cat} kind="project" size={13} />
+                            <span className="nav-item-text">{cat}</span>
+                          </span>
+                          {count > 0 && <span className="nav-badge">{count}</span>}
                         </span>
-                        {count > 0 && <span className="nav-badge">{count}</span>}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            )}
-          </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          )}
+
+          {visibleDocCategories.length > 0 && (
+            <div className="nav-group">
+              <button
+                type="button"
+                className="nav-group-toggle"
+                onClick={() => setDocsExpanded((v) => !v)}
+              >
+                {docsExpanded ? (
+                  <ChevronDown size={13} strokeWidth={1.75} />
+                ) : (
+                  <ChevronRight size={13} strokeWidth={1.75} />
+                )}
+                <span>Knowledge Base</span>
+              </button>
+              {docsExpanded && (
+                <div className="nav-list">
+                  {visibleDocCategories.map((cat) => {
+                    const target = `/category/docs/${slugifyCategory(cat)}`;
+                    const count = countByCategory(articles, cat);
+                    const active = path === target;
+                    return (
+                      <button
+                        key={cat}
+                        type="button"
+                        className={`nav-item ${active ? "active" : ""}`}
+                        onClick={() => onNavigate(target)}
+                      >
+                        {active && <span className="nav-item-bg" />}
+                        <span className="nav-item-fg">
+                          <span className="nav-item-left" style={{ gap: 7 }}>
+                            <CategoryIcon category={cat} size={13} />
+                            <span className="nav-item-text">{cat}</span>
+                          </span>
+                          {count > 0 && <span className="nav-badge">{count}</span>}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          )}
         </div>
 
         <div className="sidebar-footer">

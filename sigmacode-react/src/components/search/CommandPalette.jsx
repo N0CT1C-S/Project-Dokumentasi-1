@@ -10,6 +10,7 @@ import {
   Search,
   Sun
 } from "lucide-react";
+import { CategoryIcon } from "../ui/CategoryIcon";
 
 function PaletteBody({
   onClose,
@@ -63,7 +64,8 @@ function PaletteBody({
         group: item.kind === "project" ? "Projects" : "Knowledge Base",
         label: item.title,
         meta: item.category,
-        icon: item.kind === "project" ? Folder : BookOpen,
+        category: item.category,
+        kind: item.kind,
         run: () => onSelectItem(item)
       }));
 
@@ -153,7 +155,11 @@ function PaletteBody({
                       onClick={() => execute(entry)}
                     >
                       <span className="palette-item-left">
-                        <Icon size={14} strokeWidth={1.75} />
+                        {entry.category ? (
+                          <CategoryIcon category={entry.category} kind={entry.kind} size={14} />
+                        ) : (
+                          Icon && <Icon size={14} strokeWidth={1.75} />
+                        )}
                         <span className="palette-item-title">{entry.label}</span>
                       </span>
                       <span className="palette-item-meta">{entry.meta}</span>

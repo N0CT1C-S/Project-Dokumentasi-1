@@ -183,7 +183,7 @@ export default [
     exercise: "Buat fungsi generik <T> firstOrDefault(list: List<T>, fallback: T): T dan uji dengan List kosong.",
     officialUrl: "https://kotlinlang.org/docs/generics.html",
     officialLabel: "Kotlin Docs: Generics",
-    youtubeQuery: "Kotlin Result runCatching Coroutines Philipp Lackner",
+    youtubeUrl: "https://www.youtube.com/results?search_query=Kotlin+Result+runCatching+Coroutines+Philipp+Lackner",
     youtubeChannel: "Philipp Lackner",
     relatedTopics: ["Null Safety Kotlin", "Coroutines dan Flow", "Android Architecture dan Testing"]
   }),
@@ -239,6 +239,7 @@ export default [
     syntax: "@Composable\nfun Greeting(name: String) {\n    Text(text = \"Halo $name\")\n}",
     code: '@Composable\nfun FilterChipRow(\n    selected: String,\n    options: List<String>,\n    onSelect: (String) -> Unit\n) {\n    Row {\n        options.forEach { genre ->\n            FilterChip(\n                selected = genre == selected,\n                onClick = { onSelect(genre) },\n                label = { Text(genre) }\n            )\n        }\n    }\n}',
     explanation: "State selected diangkat ke parent (state hoisting) sehingga FilterChipRow menjadi murni, mudah dipreview, dan tidak menyimpan state ganda.",
+    output: "(Row menampilkan FilterChip untuk tiap genre dan memanggil onSelect saat dipilih)",
     usage: "Halaman utama pemutar musik, mini player, daftar lagu, dan transisi antar layar Android.",
     mistake: "Memanggil API jaringan langsung di body fungsi @Composable alih-alih di ViewModel atau LaunchedEffect.",
     bestPractice: "Gunakan key stabil pada LazyColumn(items(..., key = { it.id })) agar animasi dan scroll tetap mulus.",
@@ -280,5 +281,58 @@ export default [
     youtubeUrl: "https://www.youtube.com/watch?v=tXC9DQRWHUQ",
     youtubeChannel: "Philipp Lackner",
     relatedTopics: ["Jetpack Compose Dasar", "Coroutines dan Flow", "OOP, Data Class, dan Sealed Class"]
+  }),
+  buildDoc({
+    id: "article:kotlin-10",
+    slug: "kotlin-retrofit-networking",
+    title: "Android Networking dengan Retrofit & Serialization",
+    excerpt: "Mendefinisikan API Retrofit, memetakan DTO JSON, dan membungkus hasil jaringan secara aman.",
+    category: "Kotlin",
+    level: "Advanced",
+    tags: ["Kotlin", "Retrofit", "Networking", "Android"],
+    date: "2026-12-24",
+    readTime: "7 mnt",
+    lang: "kotlin",
+    objectives: [
+      "Mendefinisikan endpoint Retrofit memakai suspend function.",
+      "Memetakan respons JSON ke data class DTO dengan anotasi serialization.",
+      "Membungkus pemanggilan jaringan di repository dan menangani kegagalannya."
+    ],
+    concept: "Retrofit mengubah interface beranotasi menjadi implementasi HTTP client saat runtime. Dengan suspend function, pemanggilan jaringan berjalan asinkron di Dispatchers.IO sehingga tidak memblokir main thread Android, sementara kotlinx.serialization mengubah JSON menjadi data class type-safe.",
+    syntax: `interface Api {
+    @GET("tracks")
+    suspend fun getTracks(): List<TrackDto>
+}`,
+    code: `import kotlinx.serialization.Serializable
+import retrofit2.http.GET
+import java.io.IOException
+
+@Serializable
+data class TrackDto(val id: Int, val title: String)
+
+interface TrackApi {
+    @GET("tracks")
+    suspend fun getTracks(): List<TrackDto>
+}
+
+class TrackRepository(private val api: TrackApi) {
+    suspend fun load(): Result<List<TrackDto>> =
+        try {
+            Result.success(api.getTracks())
+        } catch (e: IOException) {
+            Result.failure(e)
+        }
+}`,
+    explanation: "Anotasi @GET terhubung ke path tracks relatif terhadap base URL Retrofit. Repository memanggil api.getTracks() dan mengubah sukses atau gagal menjadi Result agar ViewModel dapat menampilkan state yang sesuai.",
+    output: "GET /tracks -> 200 OK -> [TrackDto(id=1, title=Night Drive)]",
+    usage: "Aplikasi musik yang mengambil daftar lagu, berita, atau profil pengguna dari REST API.",
+    mistake: "Memanggil API langsung dari Composable atau menyimpan token sensitif di kode sumber serta mencatat body respons berisi data pribadi ke log.",
+    bestPractice: "Sediakan instance Retrofit lewat dependency injection, gunakan OkHttp interceptor untuk autentikasi, dan bedakan kegagalan jaringan dari pembatalan coroutine.",
+    exercise: "Tambahkan endpoint GET tracks/{id} dengan @Path dan method repository untuk mengambil satu lagu berdasarkan ID.",
+    officialUrl: "https://square.github.io/retrofit/",
+    officialLabel: "Retrofit Official Documentation",
+    youtubeUrl: "https://www.youtube.com/results?search_query=Android+Kotlin+Retrofit+serialization+tutorial",
+    youtubeChannel: "Philipp Lackner",
+    relatedTopics: ["Coroutines dan Flow", "Android Architecture dan Unit Testing", "Jetpack Compose Dasar"]
   })
 ];

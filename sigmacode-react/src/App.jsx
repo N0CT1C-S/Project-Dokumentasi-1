@@ -3,12 +3,10 @@ import { MotionConfig, motion, useScroll, useSpring } from "framer-motion";
 import {
   ArrowLeft,
   ArrowRight,
-  BookOpen,
   Bookmark,
   BookmarkCheck,
   Calendar,
   Clock,
-  Folder,
   Info,
   LayoutGrid,
   List,
@@ -31,6 +29,7 @@ import { SelectorGuide } from "./components/docs/SelectorGuide";
 import { YouTubeCard } from "./components/docs/YouTubeCard";
 import { DocVisualDemo } from "./components/docs/DocVisualDemo";
 import { Skeleton } from "./components/ui/Skeleton";
+import { CategoryIcon } from "./components/ui/CategoryIcon";
 import { AnalyticsDashboard } from "./components/analytics/AnalyticsDashboard";
 
 function formatDate(dateString) {
@@ -259,7 +258,7 @@ export default function App() {
       return {
         type: "list",
         title: "Knowledge Base",
-        subtitle: "Catatan teknis HTML, CSS, JavaScript, Rust, dan Kotlin.",
+        subtitle: "Catatan teknis web, bahasa pemrograman, dan infrastruktur.",
         items: sortItemsBy(filterList(articles), sortBy),
         emptyText: "Belum ada artikel pada daftar ini."
       };
@@ -390,7 +389,6 @@ export default function App() {
       <div className="doc-list">
         {list.map((item) => {
           const saved = bookmarks.includes(item.id);
-          const Icon = item.kind === "project" ? Folder : BookOpen;
           return (
             <div
               key={item.id}
@@ -402,7 +400,7 @@ export default function App() {
             >
               <div className="doc-row-main">
                 <span className="doc-row-icon">
-                  <Icon size={14} strokeWidth={1.75}/>
+                  <CategoryIcon category={item.category} kind={item.kind} size={15} />
                 </span>
                 <span className="doc-row-title">{item.title}</span>
               </div>

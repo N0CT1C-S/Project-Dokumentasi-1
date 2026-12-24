@@ -180,6 +180,11 @@ function buildBucketKeys(start, end, granularity) {
       keys.push(formatDayKey(cursor));
       cursor.setDate(cursor.getDate() + 7);
     }
+    if (keys.length < 2) {
+      const prev = startOfWeek(start);
+      prev.setDate(prev.getDate() - 7);
+      keys.unshift(formatDayKey(prev));
+    }
     return keys;
   }
   if (granularity === "monthly") {
@@ -189,6 +194,11 @@ function buildBucketKeys(start, end, granularity) {
       keys.push(formatMonthKey(cursor));
       cursor.setMonth(cursor.getMonth() + 1);
     }
+    if (keys.length < 2) {
+      const prev = startOfMonth(start);
+      prev.setMonth(prev.getMonth() - 1);
+      keys.unshift(formatMonthKey(prev));
+    }
     return keys;
   }
   const cursor = startOfDay(start);
@@ -196,6 +206,11 @@ function buildBucketKeys(start, end, granularity) {
   while (cursor <= last) {
     keys.push(formatDayKey(cursor));
     cursor.setDate(cursor.getDate() + 1);
+  }
+  if (keys.length < 2) {
+    const prev = startOfDay(start);
+    prev.setDate(prev.getDate() - 1);
+    keys.unshift(formatDayKey(prev));
   }
   return keys;
 }
