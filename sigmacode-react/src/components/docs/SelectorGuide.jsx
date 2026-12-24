@@ -2,7 +2,6 @@ import { useRef, useState } from "react";
 import {
   AlertCircle,
   ArrowUpRight,
-  BookOpen,
   CheckCircle2,
   ExternalLink,
   ListOrdered
@@ -296,12 +295,7 @@ export function SelectorGuide({ item, relatedItems = [], onSelectItem }) {
               </label>
               <div className="sel-field">
                 <span>Tautan eksternal</span>
-                <a
-                  href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_selectors"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`sel-link ${attrMode === "blank" ? "sel-hit" : ""}`}
-                >
+                <a href="#konsep">
                   <span>MDN Docs</span>
                   <ExternalLink size={12} strokeWidth={1.75} />
                 </a>
@@ -581,12 +575,7 @@ export function SelectorGuide({ item, relatedItems = [], onSelectItem }) {
             </button>
           }
           preview={
-            <a
-              href="https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-elements"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`sel-link ${afterOn ? "sel-pe-after-on" : ""}`}
-            >
+            <a href="#konsep">
               Dokumentasi MDN
             </a>
           }
@@ -808,20 +797,6 @@ export function SelectorGuide({ item, relatedItems = [], onSelectItem }) {
       <section id="referensi-belajar" className="sel-section">
         <h2>Referensi Belajar</h2>
         <ul className="sel-ref-list">
-          <li>
-            <a
-              href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_selectors"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="sel-ref-link"
-            >
-              <span>
-                <strong>MDN Web Docs: CSS Selectors</strong>
-                <span className="sel-ref-sub">Dokumentasi resmi seluruh selector dan combinators CSS</span>
-              </span>
-              <BookOpen size={15} strokeWidth={1.75} />
-            </a>
-          </li>
           <li>
             <a
               href="https://www.youtube.com/watch?v=l1mER1bV0N0"

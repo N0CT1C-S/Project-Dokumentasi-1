@@ -273,7 +273,11 @@ function SelectorDemo() {
 
 function HtmlTablesDemo() {
   return (
-    <DemoShell title="Hasil Render Tabel HTML" category="HTML">
+    <DemoShell
+      title="Hasil Render Tabel HTML"
+      category="HTML"
+      snippet="<table><thead><tr><th>Layanan</th><th>Port</th></tr></thead><tbody><tr><td>SSH</td><td>22</td></tr></tbody></table>"
+    >
       <div className="demo-html-preview">
         <table>
           <thead>
@@ -297,7 +301,11 @@ function HtmlFormsDemo() {
   const [sent, setSent] = useState(false);
 
   return (
-    <DemoShell title="Hasil Render Form HTML Interaktif" category="HTML">
+    <DemoShell
+      title="Hasil Render Form HTML Interaktif"
+      category="HTML"
+      snippet='<form><label for="email">Email</label><input id="email" type="email" required /></form>'
+    >
       <div className="demo-html-preview">
         <form
           className="demo-html-form"
@@ -330,7 +338,11 @@ function HtmlFormsDemo() {
 
 function HtmlSemanticDemo() {
   return (
-    <DemoShell title="Struktur Visual Semantic HTML" category="HTML">
+    <DemoShell
+      title="Struktur Visual Semantic HTML"
+      category="HTML"
+      snippet="<header><nav></nav></header><main><article></article><aside></aside></main><footer></footer>"
+    >
       <div className="demo-semantic-grid">
         <div className="demo-semantic-block demo-semantic-full">&lt;header&gt; + &lt;nav&gt;</div>
         <div className="demo-semantic-block">&lt;main&gt; &rarr; &lt;article&gt;</div>
@@ -340,7 +352,6 @@ function HtmlSemanticDemo() {
     </DemoShell>
   );
 }
-
 
 function HtmlEntitiesDemo() {
   const presets = [
@@ -407,6 +418,224 @@ function HtmlEntitiesDemo() {
   );
 }
 
+function HtmlHeadingsDemo() {
+  const [level, setLevel] = useState("h1");
+  const sizes = { h1: 24, h2: 20, h3: 16, p: 13.5 };
+
+  return (
+    <DemoShell
+      title="Preview Hierarki Heading HTML"
+      category="HTML"
+      controls={["h1", "h2", "h3", "p"].map((tag) => (
+        <button
+          key={tag}
+          type="button"
+          className={`demo-btn ${level === tag ? "active" : ""}`}
+          onClick={() => setLevel(tag)}
+        >
+          &lt;{tag}&gt;
+        </button>
+      ))}
+      snippet={`<${level}>Judul ${level.toUpperCase()} Dokumentasi</${level}>`}
+    >
+      <div className="demo-html-preview" style={{ fontSize: sizes[level], fontWeight: level === "p" ? 400 : 700 }}>
+        Judul {level.toUpperCase()} Dokumentasi
+      </div>
+    </DemoShell>
+  );
+}
+
+function HtmlListsDemo() {
+  const [type, setType] = useState("ul");
+  const items = ["Setup project", "Tulis markup", "Tambahkan style"];
+
+  return (
+    <DemoShell
+      title="Preview List HTML (ul / ol)"
+      category="HTML"
+      controls={["ul", "ol"].map((t) => (
+        <button
+          key={t}
+          type="button"
+          className={`demo-btn ${type === t ? "active" : ""}`}
+          onClick={() => setType(t)}
+        >
+          &lt;{t}&gt;
+        </button>
+      ))}
+      snippet={`<${type}><li>Setup project</li><li>Tulis markup</li></${type}>`}
+    >
+      <div className="demo-html-preview">
+        {type === "ul" ? (
+          <ul style={{ margin: 0, paddingLeft: 20 }}>
+            {items.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+        ) : (
+          <ol style={{ margin: 0, paddingLeft: 20 }}>
+            {items.map((item) => <li key={item}>{item}</li>)}
+          </ol>
+        )}
+      </div>
+    </DemoShell>
+  );
+}
+
+function JsEventsDemo() {
+  const [count, setCount] = useState(0);
+  const [step, setStep] = useState(1);
+
+  return (
+    <DemoShell
+      title="Preview Event & State JavaScript"
+      category="JavaScript"
+      controls={[1, 5, 10].map((s) => (
+        <button
+          key={s}
+          type="button"
+          className={`demo-btn ${step === s ? "active" : ""}`}
+          onClick={() => setStep(s)}
+        >
+          +{s}
+        </button>
+      ))}
+      snippet={`btn.addEventListener("click", () => { count += ${step}; });`}
+    >
+      <div className="demo-flex-stage" style={{ minHeight: 74, alignItems: "center", justifyContent: "space-between" }}>
+        <div className="demo-box accent">Total: {count}</div>
+        <div style={{ display: "flex", gap: 6 }}>
+          <button type="button" className="demo-btn active" onClick={() => setCount((c) => c + step)}>
+            Tambah {step}
+          </button>
+          <button type="button" className="demo-btn" onClick={() => setCount(0)}>
+            Reset
+          </button>
+        </div>
+      </div>
+    </DemoShell>
+  );
+}
+
+function JsArrayDemo() {
+  const base = [1, 2, 3, 4, 5, 6];
+  const [op, setOp] = useState("map");
+  const result = op === "map" ? base.map((n) => n * 2) : op === "filter" ? base.filter((n) => n % 2 === 0) : [base.reduce((a, b) => a + b, 0)];
+  const snippet = op === "map"
+    ? "nums.map((n) => n * 2);"
+    : op === "filter"
+      ? "nums.filter((n) => n % 2 === 0);"
+      : "nums.reduce((a, b) => a + b, 0);";
+
+  return (
+    <DemoShell
+      title="Preview Array Method JavaScript"
+      category="JavaScript"
+      controls={["map", "filter", "reduce"].map((m) => (
+        <button
+          key={m}
+          type="button"
+          className={`demo-btn ${op === m ? "active" : ""}`}
+          onClick={() => setOp(m)}
+        >
+          .{m}()
+        </button>
+      ))}
+      caption="Input: [1, 2, 3, 4, 5, 6]"
+      snippet={snippet}
+    >
+      <div className="demo-grid-preview" style={{ gridTemplateColumns: `repeat(${result.length}, minmax(0, 1fr))` }}>
+        {result.map((val, idx) => (
+          <div key={idx} className="demo-box accent">{val}</div>
+        ))}
+      </div>
+    </DemoShell>
+  );
+}
+
+function RustOwnershipDemo() {
+  const [mode, setMode] = useState("move");
+  const config = {
+    move: {
+      owner: "s2",
+      s1Status: "invalid (moved)",
+      s2Status: 'pemilik "sigma"',
+      snippet: 'let s1 = String::from("sigma"); let s2 = s1;'
+    },
+    borrow: {
+      owner: "s1",
+      s1Status: 'pemilik "sigma"',
+      s2Status: "&s1 (meminjam)",
+      snippet: 'let s1 = String::from("sigma"); let s2 = &s1;'
+    }
+  }[mode];
+
+  return (
+    <DemoShell
+      title="Diagram Ownership & Borrowing Rust"
+      category="Rust"
+      controls={["move", "borrow"].map((m) => (
+        <button
+          key={m}
+          type="button"
+          className={`demo-btn ${mode === m ? "active" : ""}`}
+          onClick={() => setMode(m)}
+        >
+          {m}
+        </button>
+      ))}
+      snippet={config.snippet}
+    >
+      <div className="demo-entity-grid">
+        <div className="demo-entity-box" style={{ opacity: mode === "move" ? 0.5 : 1 }}>
+          <span className="demo-entity-label">Variable s1</span>
+          <div className="demo-entity-val">{config.s1Status}</div>
+        </div>
+        <div className="demo-entity-box" style={{ borderColor: "var(--demo-accent)" }}>
+          <span className="demo-entity-label">Variable s2 (aktif: {config.owner})</span>
+          <div className="demo-entity-val">{config.s2Status}</div>
+        </div>
+      </div>
+    </DemoShell>
+  );
+}
+
+function KotlinNullDemo() {
+  const [hasValue, setHasValue] = useState(true);
+  const val = hasValue ? "Sabil" : null;
+  const output = val?.length ?? 0;
+
+  return (
+    <DemoShell
+      title="Preview Null Safety Kotlin"
+      category="Kotlin"
+      controls={[
+        { label: 'name = "Sabil"', v: true },
+        { label: "name = null", v: false }
+      ].map((opt) => (
+        <button
+          key={opt.label}
+          type="button"
+          className={`demo-btn ${hasValue === opt.v ? "active" : ""}`}
+          onClick={() => setHasValue(opt.v)}
+        >
+          {opt.label}
+        </button>
+      ))}
+      snippet="val length = name?.length ?: 0"
+    >
+      <div className="demo-entity-grid">
+        <div className="demo-entity-box">
+          <span className="demo-entity-label">Input</span>
+          <div className="demo-entity-val">{hasValue ? '"Sabil"' : "null"}</div>
+        </div>
+        <div className="demo-entity-box" style={{ borderColor: "var(--demo-accent)" }}>
+          <span className="demo-entity-label">Output Elvis (?:)</span>
+          <div className="demo-entity-val">{output}</div>
+        </div>
+      </div>
+    </DemoShell>
+  );
+}
+
 const DEMO_MAP = {
   responsive: ResponsiveDemo,
   flexbox: FlexboxDemo,
@@ -419,8 +648,18 @@ const DEMO_MAP = {
   "html-forms-input": HtmlFormsDemo,
   "html-semantic": HtmlSemanticDemo,
   "html-entities": HtmlEntitiesDemo,
-  "entities": HtmlEntitiesDemo,
-  "html-entity": HtmlEntitiesDemo
+  entities: HtmlEntitiesDemo,
+  "html-entity": HtmlEntitiesDemo,
+  "html-headings": HtmlHeadingsDemo,
+  "html-lists": HtmlListsDemo,
+  "js-events": JsEventsDemo,
+  "js-dom": JsEventsDemo,
+  javascript: JsEventsDemo,
+  "js-arrays": JsArrayDemo,
+  rust: RustOwnershipDemo,
+  "rust-ownership": RustOwnershipDemo,
+  kotlin: KotlinNullDemo,
+  "kotlin-null-safety": KotlinNullDemo
 };
 
 export function DocVisualDemo({ slug }) {

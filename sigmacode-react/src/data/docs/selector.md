@@ -59,7 +59,6 @@ Utamakan class selector datar agar specificity rendah, gunakan sintaks dua titik
 
 ## Referensi Belajar
 
-- [MDN Web Docs: CSS Selectors](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_selectors)
 - [Web Dev Simplified: Learn Every CSS Selector In 20 Minutes (English)](https://www.youtube.com/watch?v=l1mER1bV0N0)
 - [Web Dev Simplified: Learn CSS Pseudo Elements In 8 Minutes (English)](https://www.youtube.com/watch?v=OtBpgtqrjyo)
 - [Kevin Powell: CSS Selectors - beyond the very basics (English)](https://www.youtube.com/watch?v=a69OMEJXaJo)
