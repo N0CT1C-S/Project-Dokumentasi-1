@@ -142,13 +142,7 @@ export function Sidebar({
                     >
                       {active && <span className="nav-item-bg" />}
                       <span className="nav-item-fg">
-                        <span className="nav-item-left" style={{ gap: 7 }}>
-                    {isLanguageCategory(cat) && <LanguageIcon name={cat} size={13} />}
-                    <span className="nav-item-left" style={{ gap: 7 }}>
-                    {isLanguageCategory(cat) && <LanguageIcon name={cat} size={13} />}
-                    <span className="nav-item-text">{cat}</span>
-                  </span>
-                  </span>
+                        <span className="nav-item-text">{cat}</span>
                         {count > 0 && <span className="nav-badge">{count}</span>}
                       </span>
                     </button>
@@ -186,7 +180,10 @@ export function Sidebar({
                     >
                       {active && <span className="nav-item-bg" />}
                       <span className="nav-item-fg">
-                        <span className="nav-item-text">{cat}</span>
+                        <span className="nav-item-left" style={{ gap: 7 }}>
+                          {isLanguageCategory(cat) && <LanguageIcon name={cat} size={13} />}
+                          <span className="nav-item-text">{cat}</span>
+                        </span>
                         {count > 0 && <span className="nav-badge">{count}</span>}
                       </span>
                     </button>

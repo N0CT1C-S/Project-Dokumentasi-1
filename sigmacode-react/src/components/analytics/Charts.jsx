@@ -47,10 +47,7 @@ export function AnimatedNumber({ value, suffix = "" }) {
 
 export function LineChart({ data, emptyText }) {
   const prefersReduced = useReducedMotion();
-  const [hoverIdx, setHoverIdx] = useState(null);
-  useEffect(() => {
-    setHoverIdx(null);
-  }, [data]);
+  const [hoverKey, setHoverKey] = useState(null);
 
   if (!data || data.length === 0 || data.every((d) => d.value === 0)) {
     return <div className="chart-empty">{emptyText}</div>;
@@ -58,7 +55,7 @@ export function LineChart({ data, emptyText }) {
 
   const width = 640;
   const height = 190;
-  const pad = { top: 24, right: 16, bottom: 28, left: 32 };
+  const pad = { top: 24, right: 16, bottom: 28, left: 40 };
   const plotW = width - pad.left - pad.right;
   const plotH = height - pad.top - pad.bottom;
   const maxVal = Math.max(...data.map((d) => d.value), 1);
@@ -77,11 +74,12 @@ export function LineChart({ data, emptyText }) {
     };
   });
 
+  const hoverIdx = hoverKey === null ? -1 : points.findIndex((p) => p.key === hoverKey);
   const pathD = points
     .map((p, idx) => `${idx === 0 ? "M" : "L"} ${p.x} ${p.y}`)
     .join(" ");
   const step = Math.max(1, Math.ceil(points.length / 7));
-  const active = hoverIdx !== null && points[hoverIdx] ? points[hoverIdx] : points[points.length - 1];
+  const active = hoverIdx >= 0 ? points[hoverIdx] : points[points.length - 1];
   const chartKey = `${data.length}-${data[0]?.key || ""}-${data[data.length - 1]?.key || ""}`;
 
   return (
@@ -134,7 +132,7 @@ export function LineChart({ data, emptyText }) {
           );
         })}
 
-        {hoverIdx !== null && (
+        {hoverIdx >= 0 && (
           <line
             x1={active.x}
             x2={active.x}
@@ -186,11 +184,19 @@ export function LineChart({ data, emptyText }) {
 
         {points.map((p, idx) => {
           const showDot = p.value > 0 || points.length <= 16 || hoverIdx === idx;
+          const anchor =
+            points.length === 1
+              ? "middle"
+              : idx === 0
+                ? "start"
+                : idx === points.length - 1
+                  ? "end"
+                  : "middle";
           return (
             <g
               key={p.key}
-              onMouseEnter={() => setHoverIdx(idx)}
-              onMouseLeave={() => setHoverIdx(null)}
+              onMouseEnter={() => setHoverKey(p.key)}
+              onMouseLeave={() => setHoverKey(null)}
             >
               <circle cx={p.x} cy={p.y} r="10" fill="transparent" />
               {showDot && (
@@ -209,7 +215,7 @@ export function LineChart({ data, emptyText }) {
                 />
               )}
               {(idx % step === 0 || idx === points.length - 1) && (
-                <text x={p.x} y={height - 8} textAnchor="middle" className="axis-label">
+                <text x={p.x} y={height - 8} textAnchor={anchor} className="axis-label">
                   {p.label}
                 </text>
               )}

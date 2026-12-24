@@ -75,18 +75,26 @@ export function useAnalytics() {
   return { events: Array.isArray(events) ? events : [], trackView, trackSearch, clearAnalytics };
 }
 
-export function buildDemoEvents(items) {
+export function buildDemoEvents(items = []) {
   const out = [];
-  const now = Date.now();
+  const now = new Date();
   const sampleQueries = ["flexbox", "grid", "html form", "css variables", "semantic", "margin"];
-  const docPool = items.length ? items : [];
+  const docPool = Array.isArray(items) ? items.filter((item) => item?.slug) : [];
+  const atTime = (daysAgo, hour, minute = 0) => {
+    const date = new Date(now);
+    date.setDate(date.getDate() - daysAgo);
+    date.setHours(hour, minute, 0, 0);
+    if (date > now) {
+      date.setHours(Math.max(0, now.getHours() - 1), 0, 0, 0);
+    }
+    return date;
+  };
 
   for (let day = 0; day < 90; day += 1) {
     const visits = (day % 5 === 0 ? 4 : day % 3 === 0 ? 2 : 1) + (day < 14 ? 1 : 0);
     for (let v = 0; v < visits; v += 1) {
       const hour = (8 + day * 3 + v * 4) % 24;
-      const date = new Date(now - day * 86400000);
-      date.setHours(hour, (v * 17) % 60, 0, 0);
+      const date = atTime(day, hour, (v * 17) % 60);
       const cid = `demo_user_${(day + v) % 4}`;
       if (docPool.length > 0) {
         const picked = docPool[(day + v * 2) % docPool.length];
@@ -112,8 +120,7 @@ export function buildDemoEvents(items) {
       }
     }
     if (day % 4 === 0) {
-      const qDate = new Date(now - day * 86400000);
-      qDate.setHours((10 + day) % 24, 15, 0, 0);
+      const qDate = atTime(day, (10 + day) % 24, 15);
       out.push({
         type: "search",
         query: sampleQueries[day % sampleQueries.length],
@@ -127,19 +134,70 @@ export function buildDemoEvents(items) {
   return out;
 }
 
+function startOfDay(date) {
+  const d = new Date(date);
+  d.setHours(0, 0, 0, 0);
+  return d;
+}
+
+function startOfWeek(date) {
+  const d = startOfDay(date);
+  const day = d.getDay();
+  d.setDate(d.getDate() - (day === 0 ? 6 : day - 1));
+  return d;
+}
+
+function startOfMonth(date) {
+  const d = startOfDay(date);
+  d.setDate(1);
+  return d;
+}
+
+function pad2(value) {
+  return String(value).padStart(2, "0");
+}
+
 function formatDayKey(date) {
-  return date.toISOString().slice(0, 10);
+  const d = startOfDay(date);
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
 }
 
 function formatWeekKey(date) {
-  const d = new Date(date);
-  const diff = d.getDate() - d.getDay() + (d.getDay() === 0 ? -6 : 1);
-  d.setDate(diff);
-  return d.toISOString().slice(0, 10);
+  return formatDayKey(startOfWeek(date));
 }
 
 function formatMonthKey(date) {
-  return date.toISOString().slice(0, 7);
+  const d = startOfDay(date);
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}`;
+}
+
+function buildBucketKeys(start, end, granularity) {
+  const keys = [];
+  if (granularity === "weekly") {
+    const cursor = startOfWeek(start);
+    const last = startOfWeek(end);
+    while (cursor <= last) {
+      keys.push(formatDayKey(cursor));
+      cursor.setDate(cursor.getDate() + 7);
+    }
+    return keys;
+  }
+  if (granularity === "monthly") {
+    const cursor = startOfMonth(start);
+    const last = startOfMonth(end);
+    while (cursor <= last) {
+      keys.push(formatMonthKey(cursor));
+      cursor.setMonth(cursor.getMonth() + 1);
+    }
+    return keys;
+  }
+  const cursor = startOfDay(start);
+  const last = startOfDay(end);
+  while (cursor <= last) {
+    keys.push(formatDayKey(cursor));
+    cursor.setDate(cursor.getDate() + 1);
+  }
+  return keys;
 }
 
 function shortBucketLabel(key, granularity) {
@@ -151,9 +209,26 @@ function shortBucketLabel(key, granularity) {
   return `${d}/${m}`;
 }
 
-export function computeAnalytics({ events, items, bookmarks, rangeDays, granularity }) {
-  const cutoff = Date.now() - rangeDays * 86400000;
-  const filtered = events.filter((e) => new Date(e.ts).getTime() >= cutoff);
+export function computeAnalytics({
+  events = [],
+  items = [],
+  bookmarks = [],
+  rangeDays = 30,
+  granularity = "daily"
+} = {}) {
+  const now = new Date();
+  const days = Math.max(1, Number(rangeDays) || 30);
+  const start = startOfDay(now);
+  start.setDate(start.getDate() - (days - 1));
+  const cutoff = start.getTime();
+  const end = now.getTime();
+  const safeEvents = Array.isArray(events) ? events : [];
+  const itemList = Array.isArray(items) ? items : [];
+  const bookmarkList = Array.isArray(bookmarks) ? bookmarks : [];
+  const filtered = safeEvents.filter((event) => {
+    const ts = new Date(event?.ts).getTime();
+    return Number.isFinite(ts) && ts >= cutoff && ts <= end;
+  });
   const viewEvents = filtered.filter((e) => e.type === "page_view" || e.type === "doc_view");
   const docViews = filtered.filter((e) => e.type === "doc_view" && e.slug);
   const searchEvents = filtered.filter((e) => e.type === "search" && e.query);
@@ -163,25 +238,7 @@ export function computeAnalytics({ events, items, bookmarks, rangeDays, granular
   const bucketMap = new Map();
   const bucketCats = new Map();
   if (viewEvents.length > 0) {
-    if (granularity === "daily") {
-      for (let i = rangeDays - 1; i >= 0; i -= 1) {
-        const d = new Date(Date.now() - i * 86400000);
-        bucketMap.set(formatDayKey(d), 0);
-      }
-    } else if (granularity === "weekly") {
-      const weeks = Math.max(2, Math.ceil(rangeDays / 7));
-      for (let i = weeks - 1; i >= 0; i -= 1) {
-        const d = new Date(Date.now() - i * 7 * 86400000);
-        bucketMap.set(formatWeekKey(d), 0);
-      }
-    } else if (granularity === "monthly") {
-      const months = Math.max(2, Math.ceil(rangeDays / 30));
-      for (let i = months - 1; i >= 0; i -= 1) {
-        const d = new Date();
-        d.setMonth(d.getMonth() - i);
-        bucketMap.set(formatMonthKey(d), 0);
-      }
-    }
+    buildBucketKeys(start, now, granularity).forEach((key) => bucketMap.set(key, 0));
   }
   for (const ev of viewEvents) {
     const d = new Date(ev.ts);
@@ -220,7 +277,7 @@ export function computeAnalytics({ events, items, bookmarks, rangeDays, granular
   }
   const topDocs = Array.from(docCountMap.entries())
     .map(([slug, value]) => {
-      const found = items.find((item) => item.slug === slug);
+      const found = itemList.find((item) => item.slug === slug);
       return found ? { item: found, category: found.category, label: found.title, value } : null;
     })
     .filter(Boolean)
@@ -228,7 +285,7 @@ export function computeAnalytics({ events, items, bookmarks, rangeDays, granular
     .slice(0, 6);
 
   const catMap = new Map();
-  for (const item of items) {
+  for (const item of itemList) {
     catMap.set(item.category, (catMap.get(item.category) || 0) + 1);
   }
   const categoryDistribution = Array.from(catMap.entries())
@@ -270,7 +327,7 @@ export function computeAnalytics({ events, items, bookmarks, rangeDays, granular
     .sort((a, b) => b.count - a.count || b.lastTs.localeCompare(a.lastTs))
     .slice(0, 8);
 
-  const savedItems = items.filter((item) => bookmarks.includes(item.id));
+  const savedItems = itemList.filter((item) => bookmarkList.includes(item.id));
   const bmCatMap = new Map();
   for (const item of savedItems) {
     bmCatMap.set(item.category, (bmCatMap.get(item.category) || 0) + 1);
@@ -280,7 +337,7 @@ export function computeAnalytics({ events, items, bookmarks, rangeDays, granular
     .sort((a, b) => b.value - a.value);
 
   return {
-    totalDocs: items.length,
+    totalDocs: itemList.length,
     totalViews: viewEvents.length,
     uniqueVisitors,
     totalSearches: searchEvents.length,

@@ -12,9 +12,9 @@ import { motion } from "framer-motion";
 import { AnimatedNumber, BarChart, DonutChart, LineChart, TimeActivityChart } from "./Charts";
 
 export function AnalyticsDashboard({
-  events,
-  items,
-  bookmarks,
+  events = [],
+  items = [],
+  bookmarks = [],
   onSelectItem,
   onClearAnalytics
 }) {

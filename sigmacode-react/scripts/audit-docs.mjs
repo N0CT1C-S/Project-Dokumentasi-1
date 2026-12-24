@@ -18,11 +18,13 @@ for (const file of files) {
     mdnHits += 1;
     console.log("MDN_DETECTED:", full);
   }
-  const catMatches = [...text.matchAll(/category:\s*["']([^"']+)["']/g)].map((m) => m[1]);
-  const lvlMatches = [...text.matchAll(/level:\s*["']([^"']+)["']/g)].map((m) => m[1]);
-  const idMatches = [...text.matchAll(/id:\s*["']([^"']+)["']/g)].map((m) => m[1]);
-  const slugMatches = [...text.matchAll(/slug:\s*["']([^"']+)["']/g)].map((m) => m[1]);
-  const titleMatches = [...text.matchAll(/title:\s*["']([^"']+)["']/g)].map((m) => m[1]);
+  const fieldValues = (key) =>
+    [...text.matchAll(new RegExp(`["']?${key}["']?\\s*:\\s*["']([^"']+)["']`, "g"))].map((m) => m[1]);
+  const catMatches = fieldValues("category");
+  const lvlMatches = fieldValues("level");
+  const idMatches = fieldValues("id");
+  const slugMatches = fieldValues("slug");
+  const titleMatches = fieldValues("title");
 
   for (const c of catMatches) byCategory.set(c, (byCategory.get(c) || 0) + 1);
   for (const l of lvlMatches) byLevel.set(l, (byLevel.get(l) || 0) + 1);
