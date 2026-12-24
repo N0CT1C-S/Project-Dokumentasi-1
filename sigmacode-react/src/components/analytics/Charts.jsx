@@ -48,6 +48,9 @@ export function AnimatedNumber({ value, suffix = "" }) {
 export function LineChart({ data, emptyText }) {
   const prefersReduced = useReducedMotion();
   const [hoverIdx, setHoverIdx] = useState(null);
+  useEffect(() => {
+    setHoverIdx(null);
+  }, [data]);
 
   if (!data || data.length === 0 || data.every((d) => d.value === 0)) {
     return <div className="chart-empty">{emptyText}</div>;
@@ -143,6 +146,29 @@ export function LineChart({ data, emptyText }) {
           />
         )}
 
+        {points.length === 1 && (
+          <g>
+            <line
+              x1={pad.left}
+              x2={width - pad.right}
+              y1={points[0].y}
+              y2={points[0].y}
+              stroke="var(--chart-2)"
+              strokeWidth="1.5"
+              strokeDasharray="4 4"
+              opacity="0.45"
+            />
+            <text
+              x={points[0].x}
+              y={points[0].y - 10}
+              textAnchor="middle"
+              className="axis-label"
+            >
+              {points[0].value}
+            </text>
+          </g>
+        )}
+
         {points.length > 1 && (
           <motion.path
             key={chartKey}
@@ -171,7 +197,7 @@ export function LineChart({ data, emptyText }) {
                 <motion.circle
                   cx={p.x}
                   cy={p.y}
-                  r={hoverIdx === idx ? 4.5 : 3}
+                  r={hoverIdx === idx ? 5 : points.length === 1 ? 5 : 3.5}
                   fill={p.dotColor}
                   initial={prefersReduced ? false : { scale: 0, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
