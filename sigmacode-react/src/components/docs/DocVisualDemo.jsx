@@ -1,8 +1,18 @@
 import { useState } from "react";
+import { Check, Copy } from "lucide-react";
 import { getLanguageColor } from "../../data/languageMeta";
 
 function DemoShell({ title, category, controls, snippet, caption, children }) {
+  const [copied, setCopied] = useState(false);
   const accent = getLanguageColor(category, "var(--text-primary)");
+
+  const handleCopy = () => {
+    if (!snippet) return;
+    navigator.clipboard?.writeText(snippet);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1400);
+  };
+
   return (
     <section className="demo-shell" style={{ "--demo-accent": accent }}>
       <div className="demo-topbar">
@@ -16,7 +26,15 @@ function DemoShell({ title, category, controls, snippet, caption, children }) {
         {children}
         {caption && <span className="demo-caption">{caption}</span>}
       </div>
-      {snippet && <pre className="demo-code-mini"><code>{snippet}</code></pre>}
+      {snippet && (
+        <div className="demo-snippet-bar">
+          <pre className="demo-code-mini"><code>{snippet}</code></pre>
+          <button type="button" className="demo-copy-btn" onClick={handleCopy}>
+            {copied ? <Check size={12} strokeWidth={1.75} /> : <Copy size={12} strokeWidth={1.75} />}
+            <span>{copied ? "Disalin" : "Salin"}</span>
+          </button>
+        </div>
+      )}
     </section>
   );
 }
@@ -323,6 +341,72 @@ function HtmlSemanticDemo() {
   );
 }
 
+
+function HtmlEntitiesDemo() {
+  const presets = [
+    {
+      key: "tag",
+      label: "Tag HTML",
+      raw: '<div class="box">A & B</div>',
+      code: "&lt;div class=&quot;box&quot;&gt;A &amp; B&lt;/div&gt;",
+      note: "Menampilkan tag HTML sebagai teks agar tidak dieksekusi browser."
+    },
+    {
+      key: "symbol",
+      label: "Simbol &copy;",
+      raw: "© 2026 SigmaCode — Dokumentasi Teknis",
+      code: "&copy; 2026 SigmaCode &mdash; Dokumentasi Teknis",
+      note: "Simbol hak cipta dan tanda pisah panjang (em dash)."
+    },
+    {
+      key: "amp",
+      label: "Dan &amp;",
+      raw: "HTML & CSS",
+      code: "HTML &amp; CSS",
+      note: "Gunakan &amp; agar tidak bentrok dengan penulisan entity lain."
+    },
+    {
+      key: "numeric",
+      label: "Kode Numerik",
+      raw: "★ ♥ →",
+      code: "&#9733; &#9829; &#8594;",
+      note: "Entity juga bisa ditulis memakai nomor desimal Unicode."
+    }
+  ];
+  const [active, setActive] = useState("tag");
+  const current = presets.find((p) => p.key === active) || presets[0];
+
+  return (
+    <DemoShell
+      title="Preview HTML Entities"
+      category="HTML"
+      controls={presets.map((p) => (
+        <button
+          key={p.key}
+          type="button"
+          className={`demo-btn ${active === p.key ? "active" : ""}`}
+          onClick={() => setActive(p.key)}
+        >
+          {p.label}
+        </button>
+      ))}
+      caption={current.note}
+      snippet={current.code}
+    >
+      <div className="demo-entity-grid">
+        <div className="demo-entity-box">
+          <span className="demo-entity-label">Kode Entity</span>
+          <div className="demo-entity-val">{current.code}</div>
+        </div>
+        <div className="demo-entity-box" style={{ borderColor: "var(--demo-accent)" }}>
+          <span className="demo-entity-label">Hasil Render</span>
+          <div className="demo-entity-render">{current.raw}</div>
+        </div>
+      </div>
+    </DemoShell>
+  );
+}
+
 const DEMO_MAP = {
   responsive: ResponsiveDemo,
   flexbox: FlexboxDemo,
@@ -333,7 +417,10 @@ const DEMO_MAP = {
   selector: SelectorDemo,
   "html-tables": HtmlTablesDemo,
   "html-forms-input": HtmlFormsDemo,
-  "html-semantic": HtmlSemanticDemo
+  "html-semantic": HtmlSemanticDemo,
+  "html-entities": HtmlEntitiesDemo,
+  "entities": HtmlEntitiesDemo,
+  "html-entity": HtmlEntitiesDemo
 };
 
 export function DocVisualDemo({ slug }) {
