@@ -27,6 +27,7 @@ import { TopBar } from "./components/layout/TopBar";
 import { ContextPanel } from "./components/layout/ContextPanel";
 import { CommandPalette } from "./components/search/CommandPalette";
 import { MarkdownRenderer } from "./components/docs/MarkdownRenderer";
+import { DocVisualDemo } from "./components/docs/DocVisualDemo";
 import { Skeleton } from "./components/ui/Skeleton";
 import { AnalyticsDashboard } from "./components/analytics/AnalyticsDashboard";
 
