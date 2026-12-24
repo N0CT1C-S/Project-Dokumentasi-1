@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { animate, AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { getLanguageColor } from "../../data/languageMeta";
 
 const FALLBACK_COLORS = [
@@ -9,11 +10,43 @@ const FALLBACK_COLORS = [
   "var(--chart-6)"
 ];
 
+const EASE = [0.22, 1, 0.36, 1];
+
 function resolveColor(label, idx) {
   return getLanguageColor(label, FALLBACK_COLORS[idx % FALLBACK_COLORS.length]);
 }
 
+export function AnimatedNumber({ value, suffix = "" }) {
+  const prefersReduced = useReducedMotion();
+  const [display, setDisplay] = useState(value);
+  const prevRef = useRef(0);
+
+  useEffect(() => {
+    if (prefersReduced) {
+      setDisplay(value);
+      prevRef.current = value;
+      return undefined;
+    }
+    const start = prevRef.current;
+    const controls = animate(start, value, {
+      duration: 0.45,
+      ease: EASE,
+      onUpdate: (latest) => setDisplay(Math.round(latest))
+    });
+    prevRef.current = value;
+    return () => controls.stop();
+  }, [value, prefersReduced]);
+
+  return (
+    <span>
+      {display}
+      {suffix}
+    </span>
+  );
+}
+
 export function LineChart({ data, emptyText }) {
+  const prefersReduced = useReducedMotion();
   const [hoverIdx, setHoverIdx] = useState(null);
 
   if (!data || data.length === 0 || data.every((d) => d.value === 0)) {
@@ -33,26 +66,50 @@ export function LineChart({ data, emptyText }) {
         ? pad.left + plotW / 2
         : pad.left + (idx / (data.length - 1)) * plotW;
     const y = pad.top + plotH - (d.value / maxVal) * plotH;
-    return { ...d, x, y, dotColor: d.topCategory ? resolveColor(d.topCategory, idx) : "var(--chart-1)" };
+    return {
+      ...d,
+      x,
+      y,
+      dotColor: d.topCategory ? resolveColor(d.topCategory, idx) : "var(--chart-1)"
+    };
   });
 
-  const polyline = points.map((p) => `${p.x},${p.y}`).join(" ");
+  const pathD = points
+    .map((p, idx) => `${idx === 0 ? "M" : "L"} ${p.x} ${p.y}`)
+    .join(" ");
   const step = Math.max(1, Math.ceil(points.length / 7));
   const active = hoverIdx !== null ? points[hoverIdx] : points[points.length - 1];
+  const chartKey = `${data.length}-${data[0]?.key || ""}-${data[data.length - 1]?.key || ""}`;
 
   return (
     <div>
-      <div className="chart-readout" style={{ marginBottom: 6, display: "flex", alignItems: "center", gap: 6 }}>
-        <span
-          className="legend-dot"
-          style={{ background: active.dotColor, display: "inline-block" }}
-        />
-        <span>
-          {active.label}: {active.value} kunjungan
-          {active.topCategory ? ` · dominan ${active.topCategory}` : ""}
-        </span>
-      </div>
-      <svg viewBox={`0 0 ${width} ${height}`} className="svg-chart" role="img" aria-label="Tren kunjungan">
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={`${active.key}-${active.value}`}
+          className="chart-readout"
+          initial={prefersReduced ? false : { opacity: 0, y: 2 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.14 }}
+          style={{ marginBottom: 6, display: "flex", alignItems: "center", gap: 6 }}
+        >
+          <span
+            className="legend-dot"
+            style={{ background: active.dotColor, display: "inline-block" }}
+          />
+          <span>
+            {active.label}: {active.value} kunjungan
+            {active.topCategory ? ` · dominan ${active.topCategory}` : ""}
+          </span>
+        </motion.div>
+      </AnimatePresence>
+
+      <svg
+        viewBox={`0 0 ${width} ${height}`}
+        className="svg-chart"
+        role="img"
+        aria-label="Tren kunjungan"
+      >
         {[0, 0.5, 1].map((ratio) => {
           const y = pad.top + plotH - ratio * plotH;
           const tick = Math.round(maxVal * ratio);
@@ -72,27 +129,56 @@ export function LineChart({ data, emptyText }) {
             </g>
           );
         })}
+
+        {hoverIdx !== null && (
+          <line
+            x1={active.x}
+            x2={active.x}
+            y1={pad.top}
+            y2={pad.top + plotH}
+            stroke="var(--border-strong)"
+            strokeWidth="1"
+            strokeDasharray="3 3"
+          />
+        )}
+
         {points.length > 1 && (
-          <polyline
+          <motion.path
+            key={chartKey}
+            d={pathD}
             fill="none"
             stroke="var(--chart-2)"
             strokeWidth="1.75"
             strokeLinejoin="round"
             strokeLinecap="round"
-            points={polyline}
+            initial={prefersReduced ? false : { pathLength: 0, opacity: 0.4 }}
+            animate={{ pathLength: 1, opacity: 1 }}
+            transition={{ duration: 0.55, ease: EASE }}
           />
         )}
+
         {points.map((p, idx) => {
           const showDot = p.value > 0 || points.length <= 16 || hoverIdx === idx;
           return (
-            <g key={p.key} onMouseEnter={() => setHoverIdx(idx)} onMouseLeave={() => setHoverIdx(null)}>
+            <g
+              key={p.key}
+              onMouseEnter={() => setHoverIdx(idx)}
+              onMouseLeave={() => setHoverIdx(null)}
+            >
               <circle cx={p.x} cy={p.y} r="10" fill="transparent" />
               {showDot && (
-                <circle
+                <motion.circle
                   cx={p.x}
                   cy={p.y}
                   r={hoverIdx === idx ? 4.5 : 3}
                   fill={p.dotColor}
+                  initial={prefersReduced ? false : { scale: 0, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  transition={{
+                    duration: 0.22,
+                    delay: prefersReduced ? 0 : Math.min(idx * 0.015, 0.35),
+                    ease: EASE
+                  }}
                 />
               )}
               {(idx % step === 0 || idx === points.length - 1) && (
@@ -109,6 +195,8 @@ export function LineChart({ data, emptyText }) {
 }
 
 export function BarChart({ data, emptyText, onSelect }) {
+  const prefersReduced = useReducedMotion();
+
   if (!data || data.length === 0) {
     return <div className="chart-empty">{emptyText}</div>;
   }
@@ -127,30 +215,51 @@ export function BarChart({ data, emptyText, onSelect }) {
                 <span className="legend-dot" style={{ background: barColor }} />
                 <span>{entry.label}</span>
               </span>
-              <span className="bar-count">{entry.value}</span>
+              <span className="bar-count">
+                <AnimatedNumber value={entry.value}/>
+              </span>
             </span>
             <span className="bar-track">
-              <span className="bar-fill" style={{ width: `${pct}%`, background: barColor }} />
+              <motion.span
+                className="bar-fill"
+                style={{ background: barColor }}
+                initial={prefersReduced ? false : { width: "0%" }}
+                animate={{ width: `${pct}%` }}
+                transition={{
+                  duration: 0.42,
+                  delay: prefersReduced ? 0 : idx * 0.04,
+                  ease: EASE
+                }}
+              />
             </span>
           </>
         );
 
         if (onSelect && entry.item) {
           return (
-            <button
+            <motion.button
               key={entry.label}
               type="button"
               className="bar-row"
               onClick={() => onSelect(entry.item)}
+              initial={prefersReduced ? false : { opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.22, delay: prefersReduced ? 0 : idx * 0.03 }}
             >
               {content}
-            </button>
+            </motion.button>
           );
         }
         return (
-          <div key={entry.label} className="bar-row static">
+          <motion.div
+            key={entry.label}
+            className="bar-row static"
+            initial={prefersReduced ? false : { opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.22, delay: prefersReduced ? 0 : idx * 0.03 }}
+          >
             {content}
-          </div>
+          </motion.div>
         );
       })}
     </div>
@@ -158,7 +267,10 @@ export function BarChart({ data, emptyText, onSelect }) {
 }
 
 export function DonutChart({ data, totalLabel }) {
+  const prefersReduced = useReducedMotion();
+  const [hovered, setHovered] = useState(null);
   const total = data.reduce((sum, d) => sum + d.value, 0);
+
   if (total === 0) {
     return <div className="chart-empty">Belum ada data kategori.</div>;
   }
@@ -181,50 +293,104 @@ export function DonutChart({ data, totalLabel }) {
     return acc;
   }, []);
 
+  const activeSeg = hovered ? segments.find((s) => s.label === hovered) : null;
+
   return (
     <div className="donut-layout">
-      <svg viewBox="0 0 160 160" className="donut-svg" role="img" aria-label="Distribusi kategori">
-        <g transform="rotate(-90 80 80)">
-          {segments.map((seg) => (
-            <circle
-              key={seg.label}
-              cx="80"
-              cy="80"
-              r={radius}
-              fill="none"
-              stroke={seg.color}
-              strokeWidth={strokeWidth}
-              strokeDasharray={`${seg.length} ${circumference}`}
-              strokeDashoffset={-seg.start}
-            />
-          ))}
-        </g>
-        <text x="80" y="77" textAnchor="middle" className="donut-total">
-          {total}
-        </text>
-        <text x="80" y="95" textAnchor="middle" className="donut-sub">
-          {totalLabel}
-        </text>
-      </svg>
+      <div className="donut-stage">
+        <svg viewBox="0 0 160 160" className="donut-svg" role="img" aria-label="Distribusi kategori">
+          <g transform="rotate(-90 80 80)">
+            {segments.map((seg, idx) => {
+              const isDimmed = hovered && hovered !== seg.label;
+              const isActive = hovered === seg.label;
+              return (
+                <motion.circle
+                  key={seg.label}
+                  cx="80"
+                  cy="80"
+                  r={radius}
+                  fill="none"
+                  stroke={seg.color}
+                  strokeWidth={isActive ? strokeWidth + 3 : strokeWidth}
+                  strokeDashoffset={-seg.start}
+                  initial={
+                    prefersReduced
+                      ? false
+                      : { strokeDasharray: `0 ${circumference}`, opacity: 0.3 }
+                  }
+                  animate={{
+                    strokeDasharray: `${seg.length} ${circumference}`,
+                    opacity: isDimmed ? 0.35 : 1
+                  }}
+                  transition={{
+                    duration: 0.48,
+                    delay: prefersReduced ? 0 : idx * 0.04,
+                    ease: EASE
+                  }}
+                  style={{ cursor: "pointer" }}
+                  onMouseEnter={() => setHovered(seg.label)}
+                  onMouseLeave={() => setHovered(null)}
+                />
+              );
+            })}
+          </g>
+          <text x="80" y="76" textAnchor="middle" className="donut-total">
+            {activeSeg ? activeSeg.value : total}
+          </text>
+          <text x="80" y="94" textAnchor="middle" className="donut-sub">
+            {activeSeg ? `${activeSeg.pct}%` : totalLabel}
+          </text>
+        </svg>
+
+        <AnimatePresence>
+          {activeSeg && (
+            <motion.div
+              className="donut-tooltip"
+              initial={prefersReduced ? false : { opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 2 }}
+              transition={{ duration: 0.14 }}
+            >
+              <span className="legend-dot" style={{ background: activeSeg.color }} />
+              <span className="donut-tooltip-name">{activeSeg.label}</span>
+              <span className="donut-tooltip-val">
+                {activeSeg.value} · {activeSeg.pct}%
+              </span>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
 
       <div className="donut-legend">
-        {segments.slice(0, 6).map((seg) => (
-          <div key={seg.label} className="legend-item">
-            <span className="legend-left">
-              <span className="legend-dot" style={{ background: seg.color }} />
-              <span className="nav-item-text">{seg.label}</span>
-            </span>
-            <span className="legend-val">
-              {seg.value} ({seg.pct}%)
-            </span>
-          </div>
-        ))}
+        {segments.slice(0, 6).map((seg, idx) => {
+          const isDimmed = hovered && hovered !== seg.label;
+          return (
+            <motion.div
+              key={seg.label}
+              className={`legend-item ${hovered === seg.label ? "active" : ""}`}
+              initial={prefersReduced ? false : { opacity: 0, x: -4 }}
+              animate={{ opacity: isDimmed ? 0.45 : 1, x: 0 }}
+              transition={{ duration: 0.22, delay: prefersReduced ? 0 : idx * 0.03 }}
+              onMouseEnter={() => setHovered(seg.label)}
+              onMouseLeave={() => setHovered(null)}
+            >
+              <span className="legend-left">
+                <span className="legend-dot" style={{ background: seg.color }} />
+                <span className="nav-item-text">{seg.label}</span>
+              </span>
+              <span className="legend-val">
+                <AnimatedNumber value={seg.value}/> (<AnimatedNumber suffix="%" value={seg.pct}/>)
+              </span>
+            </motion.div>
+          );
+        })}
       </div>
     </div>
   );
 }
 
 export function TimeActivityChart({ buckets, hasActivity }) {
+  const prefersReduced = useReducedMotion();
   const [hoverHour, setHoverHour] = useState(null);
 
   if (!hasActivity) {
@@ -248,7 +414,12 @@ export function TimeActivityChart({ buckets, hasActivity }) {
           ? `Pukul ${active.label}:00 - ${active.label}:59 · ${active.value} aktivitas${active.topCategory ? ` · ${active.topCategory}` : ""}`
           : "Arahkan kursor ke batang jam untuk detail"}
       </div>
-      <svg viewBox={`0 0 ${width} ${height}`} className="svg-chart" role="img" aria-label="Aktivitas berdasarkan waktu">
+      <svg
+        viewBox={`0 0 ${width} ${height}`}
+        className="svg-chart"
+        role="img"
+        aria-label="Aktivitas berdasarkan waktu"
+      >
         <line
           x1={pad.left}
           x2={width - pad.right}
@@ -275,7 +446,23 @@ export function TimeActivityChart({ buckets, hasActivity }) {
               onMouseEnter={() => setHoverHour(i)}
               onMouseLeave={() => setHoverHour(null)}
             >
-              <rect x={x} y={y} width={barW} height={h} rx="2" fill={fill} opacity={hoverHour === null || hoverHour === i ? 1 : 0.65} />
+              <motion.rect
+                x={x}
+                width={barW}
+                rx="2"
+                fill={fill}
+                initial={prefersReduced ? false : { y: pad.top + plotH, height: 0 }}
+                animate={{
+                  y,
+                  height: h,
+                  opacity: hoverHour === null || hoverHour === i ? 1 : 0.55
+                }}
+                transition={{
+                  duration: 0.35,
+                  delay: prefersReduced ? 0 : i * 0.01,
+                  ease: EASE
+                }}
+              />
               {(i === 0 || i === 6 || i === 12 || i === 18 || i === 23) && (
                 <text x={x + barW / 2} y={height - 6} textAnchor="middle" className="axis-label">
                   {b.label}

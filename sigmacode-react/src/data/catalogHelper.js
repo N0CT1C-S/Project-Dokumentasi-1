@@ -21,39 +21,43 @@ export function buildDoc({
   bestPractice,
   officialUrl,
   youtubeQuery,
+  youtubeChannel,
   relatedTopics = []
 }) {
   const docUrl = officialUrl || LANGUAGE_DOCS_URL[category] || "https://developer.mozilla.org/";
   const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(
     youtubeQuery || `${category} ${title} tutorial`
   )}`;
+  const ytLabel = youtubeChannel
+    ? `YouTube Tutorial (${youtubeChannel}, English)`
+    : "YouTube Tutorial (English)";
 
-  const furtherLines = [
+  const refLines = [
     `- [Official Documentation (${category})](${docUrl})`,
-    `- [Recommended YouTube Tutorial](${ytUrl})`
+    `- [${ytLabel}](${ytUrl})`
   ];
 
   if (relatedTopics.length > 0) {
-    furtherLines.push(`- Related Topics: ${relatedTopics.join(", ")}`);
+    refLines.push(`- Topik Terkait: ${relatedTopics.join(", ")}`);
   }
 
   const parts = [
-    "## Concept",
+    "## Konsep",
     concept,
-    "## Basic Syntax",
+    "## Sintaks Dasar",
     f + (lang || "text") + "\n" + syntax + "\n" + f,
-    "## Code Example",
+    "## Contoh Kode",
     f + (lang || "text") + "\n" + code + "\n" + f,
-    "## Code Explanation",
+    "## Penjelasan Kode",
     explanation,
-    "## Real-World Usage",
+    "## Penerapan",
     usage,
-    "## Common Mistakes",
+    "## Kesalahan Umum",
     mistake,
     "## Best Practices",
     bestPractice,
-    "## Further Learning",
-    furtherLines.join("\n")
+    "## Referensi Belajar",
+    refLines.join("\n")
   ];
 
   return {

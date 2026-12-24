@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { motion, useScroll, useSpring } from "framer-motion";
+import { MotionConfig, motion, useScroll, useSpring } from "framer-motion";
 import {
   ArrowLeft,
   ArrowRight,
@@ -430,6 +430,7 @@ export default function App() {
   };
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="app-shell">
       {activeItem && <motion.div className="reading-progress" style={{ scaleX }} />}
 
@@ -636,5 +637,6 @@ export default function App() {
         onToggleTheme={toggleTheme}
       />
     </div>
+    </MotionConfig>
   );
 }

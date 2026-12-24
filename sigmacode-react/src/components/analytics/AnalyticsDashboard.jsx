@@ -8,7 +8,8 @@ import {
   Users
 } from "lucide-react";
 import { buildDemoEvents, computeAnalytics } from "../../hooks/useAnalytics";
-import { BarChart, DonutChart, LineChart, TimeActivityChart } from "./Charts";
+import { motion } from "framer-motion";
+import { AnimatedNumber, BarChart, DonutChart, LineChart, TimeActivityChart } from "./Charts";
 
 export function AnalyticsDashboard({
   events,
@@ -110,13 +111,13 @@ export function AnalyticsDashboard({
         {demoMode && <span className="demo-tag">DATA DEMO</span>}
       </div>
 
-      <div className="metrics-grid">
+      <motion.div className="metrics-grid" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.22 }}>
         <div className="metric-card">
           <div className="metric-head">
             <span>Total Dokumentasi</span>
             <BookOpen size={14} strokeWidth={1.75} />
           </div>
-          <span className="metric-val">{stats.totalDocs}</span>
+          <span className="metric-val"><AnimatedNumber value={stats.totalDocs} /></span>
           <span className="metric-sub">{stats.categoryDistribution.length} kategori aktif</span>
         </div>
 
@@ -125,7 +126,7 @@ export function AnalyticsDashboard({
             <span>Total Kunjungan</span>
             <Activity size={14} strokeWidth={1.75} />
           </div>
-          <span className="metric-val">{stats.totalViews}</span>
+          <span className="metric-val"><AnimatedNumber value={stats.totalViews} /></span>
           <span className="metric-sub">{rangeDays} hari terakhir</span>
         </div>
 
@@ -134,7 +135,7 @@ export function AnalyticsDashboard({
             <span>Pengunjung Unik</span>
             <Users size={14} strokeWidth={1.75} />
           </div>
-          <span className="metric-val">{stats.uniqueVisitors}</span>
+          <span className="metric-val"><AnimatedNumber value={stats.uniqueVisitors} /></span>
           <span className="metric-sub">ID lokal browser</span>
         </div>
 
@@ -143,10 +144,10 @@ export function AnalyticsDashboard({
             <span>Bookmarks</span>
             <Bookmark size={14} strokeWidth={1.75} />
           </div>
-          <span className="metric-val">{stats.totalBookmarks}</span>
+          <span className="metric-val"><AnimatedNumber value={stats.totalBookmarks} /></span>
           <span className="metric-sub">{stats.totalSearches} pencarian tercatat</span>
         </div>
-      </div>
+      </motion.div>
 
       <div className="charts-grid">
         <div className="chart-card wide">
