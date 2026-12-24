@@ -1,4 +1,6 @@
-## CSS Margin - Mengatur Ruang di Sekitar Elemen
+## Sesi 1
+
+### CSS Margin - Mengatur Ruang di Sekitar Elemen
 
                  3 September 2025
                  SabilSigma
@@ -28,7 +30,7 @@
 
 - 8. Tips dan Best Practices
 
-## Pengenalan CSS Margin
+### Pengenalan CSS Margin
 
 CSS Margin adalah properti yang digunakan untuk mengatur ruang kosong di sekitar elemen HTML. Margin menciptakan jarak antara elemen dengan elemen lainnya, dan merupakan bagian dari box model CSS yang sangat penting untuk layout halaman web.
 
@@ -52,7 +54,10 @@ Margin berbeda dari padding karena margin adalah ruang di luar border elemen, se
 
                                 CONTENT
 
-## Sintaks Dasar Margin
+
+## Sesi 2
+
+### Sintaks Dasar Margin
 
 Margin dapat ditulis dengan berbagai cara dalam CSS:
 
@@ -97,7 +102,7 @@ Margin 10px semua sisi
 
 Margin 20px semua sisi
 
-## Mengatur Margin Individual
+### Mengatur Margin Individual
 
 Setiap sisi elemen dapat memiliki nilai margin yang berbeda:
 
@@ -163,7 +168,10 @@ Margin Top 30px
 
 Margin Horizontal 40px
 
-## Shorthand Margin Properties
+
+## Sesi 3
+
+### Shorthand Margin Properties
 
 Shorthand properties memungkinkan kita mengatur margin untuk beberapa sisi sekaligus dalam satu deklarasi:
 
@@ -246,7 +254,7 @@ Shorthand properties memungkinkan kita mengatur margin untuk beberapa sisi sekal
 
                         Interactive Box - Klik tombol untuk mengubah margin
 
-## Margin Auto untuk Centering
+### Margin Auto untuk Centering
 
 Margin auto adalah teknik yang sangat berguna untuk memusatkan elemen secara horizontal:
 
@@ -337,7 +345,10 @@ width: 200px;
 }
 ```
 
-## Margin Collapse
+
+## Sesi 4
+
+### Margin Collapse
 
 Margin collapse adalah fenomena dimana margin vertikal dari dua elemen yang berdekatan bergabung menjadi satu:
 
@@ -429,7 +440,7 @@ Margin collapse adalah fenomena dimana margin vertikal dari dua elemen yang berd
 
                             Actual spacing: 30px (bukan 50px)
 
-## Margin Negatif
+### Margin Negatif
 
 Margin negatif adalah teknik yang memungkinkan elemen untuk "tumpang tindih" atau bergerak ke arah yang berlawanan:
 
@@ -507,7 +518,10 @@ Base Element
 
                             Margin Negatif -10px (overlap)
 
-## Tips dan Best Practices
+
+## Sesi 5
+
+### Tips dan Best Practices
 
 ### 1. Consistency dalam Spacing
 

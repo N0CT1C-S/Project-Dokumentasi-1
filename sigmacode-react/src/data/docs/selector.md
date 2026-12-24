@@ -1,8 +1,10 @@
-## Konsep Dasar
+## Sesi 1
+
+### Konsep Dasar
 
 CSS Selectors menentukan elemen HTML mana yang menerima aturan CSS. Mulai dari selector sederhana lalu gunakan combinators, pseudo-classes, dan pseudo-elements untuk penargetan presisi.
 
-## Universal Selector
+### Universal Selector
 
 Memilih seluruh elemen HTML sekaligus, umum digunakan untuk reset margin, padding, dan box-sizing.
 
@@ -12,31 +14,40 @@ Memilih seluruh elemen HTML sekaligus, umum digunakan untuk reset margin, paddin
 }
 ```
 
-## Element Selector
+### Element Selector
 
 Memilih elemen berdasarkan nama tag seperti h4, p, atau div.
 
-## Class dan ID Selector
+
+## Sesi 2
+
+### Class dan ID Selector
 
 Class dipakai ulang pada banyak elemen, sementara ID hanya menargetkan satu elemen unik.
 
-## Attribute Selector
+### Attribute Selector
 
 Menargetkan elemen berdasarkan atribut HTML seperti type, required, atau target.
 
-## Multiple Selector
+
+## Sesi 3
+
+### Multiple Selector
 
 Menggabungkan beberapa selector dengan koma untuk berbagi deklarasi CSS yang sama.
 
-## Combinators
+### Combinators
 
 Mengatur penargetan berdasarkan hubungan pohon DOM: descendant (spasi), child (>), adjacent sibling (+), dan general sibling (~).
 
-## Pseudo-classes
+### Pseudo-classes
 
 Menargetkan kondisi elemen seperti :hover, :focus, :active, :first-child, :last-child, :nth-child(even), :checked, :disabled, dan :not().
 
-## Pseudo-element Selectors
+
+## Sesi 4
+
+### Pseudo-element Selectors
 
 Mengatur bagian spesifik elemen atau konten virtual tanpa menambah markup HTML:
 
@@ -49,15 +60,18 @@ Mengatur bagian spesifik elemen atau konten virtual tanpa menambah markup HTML:
 - ::placeholder mengatur teks petunjuk input kosong.
 - ::backdrop mengatur lapisan latar native dialog fullscreen.
 
-## Kesalahan Umum
+### Kesalahan Umum
 
 Hindari nesting selector terlalu dalam, jangan lupa properti content pada ::before dan ::after, dan hindari menaruh teks penting hanya di pseudo-element.
 
-## Best Practices
+
+## Sesi 5
+
+### Best Practices
 
 Utamakan class selector datar agar specificity rendah, gunakan sintaks dua titik dua untuk pseudo-element, dan selalu siapkan state :focus-visible.
 
-## Referensi Belajar
+### Referensi Belajar
 
 - [Web Dev Simplified: Learn Every CSS Selector In 20 Minutes (English)](https://www.youtube.com/watch?v=l1mER1bV0N0)
 - [Web Dev Simplified: Learn CSS Pseudo Elements In 8 Minutes (English)](https://www.youtube.com/watch?v=OtBpgtqrjyo)

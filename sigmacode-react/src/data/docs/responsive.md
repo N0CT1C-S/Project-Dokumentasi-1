@@ -22,7 +22,9 @@
 
 - 6. Tips dan Best Practices
 
-## Pengenalan Media Queries
+## Sesi 1
+
+### Pengenalan Media Queries
 
 Media Queries adalah fitur CSS yang memungkinkan kita menerapkan styling berbeda berdasarkan karakteristik device seperti ukuran layar, orientasi, dan resolusi. Ini adalah fondasi dari responsive web design modern.
 
@@ -48,7 +50,7 @@ Item 2
 
 Item 3
 
-## Syntax Media Queries
+### Syntax Media Queries
 
 ### Basic Syntax
 
@@ -168,7 +170,10 @@ Item 3
 }
 ```
 
-## Common Breakpoints
+
+## Sesi 2
+
+### Common Breakpoints
 
 Breakpoints adalah titik-titik di mana layout website berubah untuk mengakomodasi ukuran layar yang berbeda.
 
@@ -210,7 +215,10 @@ Breakpoints adalah titik-titik di mana layout website berubah untuk mengakomodas
 }
 ```
 
-## Mobile First Approach
+
+## Sesi 3
+
+### Mobile First Approach
 
 Mobile First adalah metodologi design di mana kita mulai mendesain untuk device terkecil (mobile) kemudian scale up ke device yang lebih besar.
 
@@ -318,7 +326,10 @@ Mobile First adalah metodologi design di mana kita mulai mendesain untuk device 
 }
 ```
 
-## Contoh Praktis
+
+## Sesi 4
+
+### Contoh Praktis
 
 ### 1. Responsive Navigation
 
@@ -531,7 +542,10 @@ img  {
 }
 ```
 
-## Tips dan Best Practices
+
+## Sesi 5
+
+### Tips dan Best Practices
 
 ### 1. Viewport Meta Tag
 

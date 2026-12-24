@@ -26,7 +26,9 @@ CSS Grid Layout - Panduan Lengkap untuk Pemula | SigmaWebsite
 
 - 7. Tips dan Best Practices
 
-## Pengenalan CSS Grid Layout
+## Sesi 1
+
+### Pengenalan CSS Grid Layout
 
 CSS Grid Layout adalah sistem tata letak dua dimensi yang revolusioner dalam dunia web development. Berbeda dengan Flexbox yang bekerja dalam satu dimensi (baik horizontal atau vertikal), CSS Grid memungkinkan kita untuk mengatur elemen dalam dua dimensi sekaligus - baris dan kolom.
 
@@ -44,7 +46,7 @@ Grid Layout memberikan kontrol yang sangat presisi dalam mengatur posisi elemen-
 
 - Kekuatan: Dapat menangani layout yang sangat kompleks
 
-## Konsep Dasar Grid
+### Konsep Dasar Grid
 
 Sebelum mulai coding, penting untuk memahami terminologi dan konsep dasar dalam CSS Grid:
 
@@ -80,7 +82,10 @@ Item 5
 
 Item 6
 
-## Properti Grid Container
+
+## Sesi 2
+
+### Properti Grid Container
 
 Grid container adalah elemen parent yang mengontrol layout grid. Berikut adalah properti-properti penting yang bisa digunakan:
 
@@ -175,7 +180,10 @@ Main Content
 
 Footer
 
-## Properti Grid Items
+
+## Sesi 3
+
+### Properti Grid Items
 
 Grid items adalah elemen-elemen child yang bisa diposisikan dalam grid dengan berbagai cara:
 
@@ -228,7 +236,7 @@ Menempatkan item ke area yang sudah didefinisikan:
 
 Visualisasi grid areas dalam layout web
 
-## Contoh Praktis
+### Contoh Praktis
 
 Mari kita buat contoh website sederhana menggunakan CSS Grid:
 
@@ -278,7 +286,10 @@ Mari kita buat contoh website sederhana menggunakan CSS Grid:
 
 Tutorial praktek membuat layout website dengan CSS Grid
 
-## Membuat Layout Responsive
+
+## Sesi 4
+
+### Membuat Layout Responsive
 
 CSS Grid sangat powerful untuk membuat layout responsive. Kita bisa menggunakan media queries untuk mengubah grid template:
 
@@ -328,7 +339,10 @@ Untuk membuat grid yang benar-benar responsif tanpa media queries:
 
 Implementasi responsive design dengan CSS Grid
 
-## Tips dan Best Practices
+
+## Sesi 5
+
+### Tips dan Best Practices
 
 ### 1. Gunakan fr Unit
 

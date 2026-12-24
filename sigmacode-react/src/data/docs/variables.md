@@ -1,4 +1,6 @@
-## Mastering CSS Variables (Custom Properties)
+## Sesi 1
+
+### Mastering CSS Variables (Custom Properties)
 
                  25 Juli 2025
                  SabilSigma
@@ -10,7 +12,7 @@
                 Custom Properties
                 Theming
 
-## Pengenalan CSS Variables
+### Pengenalan CSS Variables
 
 CSS Variables (Custom Properties) adalah fitur CSS yang memungkinkan kita mendefinisikan nilai yang dapat digunakan kembali dan diubah secara dinamis dalam stylesheet.
 
@@ -24,7 +26,10 @@ CSS Variables (Custom Properties) adalah fitur CSS yang memungkinkan kita mendef
 
 - Theming: Mudah membuat tema light/dark
 
-## Basic Syntax
+
+## Sesi 2
+
+### Basic Syntax
 
 ### Deklarasi Variabel
 
@@ -57,7 +62,10 @@ CSS Variables (Custom Properties) adalah fitur CSS yang memungkinkan kita mendef
 }
 ```
 
-## Color System dengan Variables
+
+## Sesi 3
+
+### Color System dengan Variables
 
 Color Palette dari CSS Variables
 
@@ -81,7 +89,7 @@ Color Palette dari CSS Variables
 
                                 var(--bg-secondary)
 
-## Demo Interaktif
+### Demo Interaktif
 
                             Background Color
 
@@ -105,7 +113,10 @@ Current values:
 
 - --space-md: 16px
 
-## Tips & Best Practices
+
+## Sesi 4
+
+### Tips & Best Practices
 
 ### 1. Organisasi Variabel
 
@@ -156,7 +167,10 @@ padding: var(--space-xl, var(--space-lg, 1rem));
 }
 ```
 
-## Kesimpulan
+
+## Sesi 5
+
+### Kesimpulan
 
 CSS Variables adalah alat yang powerful untuk membuat stylesheet yang lebih dinamis, maintainable, dan fleksibel.
 

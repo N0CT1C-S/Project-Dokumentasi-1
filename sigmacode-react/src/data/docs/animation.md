@@ -27,7 +27,9 @@
 
 - 8. Tips Advanced
 
-## Pengenalan CSS Animation
+## Sesi 1
+
+### Pengenalan CSS Animation
 
 CSS Animation adalah teknologi yang memungkinkan kita membuat elemen HTML bergerak dan berubah secara bertahap. Dengan animasi, kita dapat menciptakan pengalaman pengguna yang lebih menarik, interaktif, dan modern.
 
@@ -55,7 +57,7 @@ Rotate
 
 Pulse
 
-## CSS Transitions
+### CSS Transitions
 
 Transitions adalah cara termudah untuk membuat animasi sederhana. Mereka menganimasikan perubahan properti CSS dari satu nilai ke nilai lainnya.
 
@@ -178,7 +180,10 @@ Hover Me!
 
 Kartu ini menggunakan multiple transitions untuk background, transform, dan box-shadow secara bersamaan.
 
-## CSS Keyframes Animation
+
+## Sesi 2
+
+### CSS Keyframes Animation
 
 Keyframes memungkinkan kita membuat animasi yang lebih kompleks dengan multiple steps dan kontrol penuh atas setiap tahap animasi.
 
@@ -254,7 +259,7 @@ Scale
 
 Flip
 
-## Properti Animation
+### Properti Animation
 
 CSS Animation memiliki berbagai properti yang mengontrol perilaku animasi:
 
@@ -400,7 +405,10 @@ animation-play-state: paused;
 
 Control Me!
 
-## Contoh Praktis
+
+## Sesi 3
+
+### Contoh Praktis
 
 Mari kita lihat berbagai contoh praktis penggunaan CSS Animation dalam pengembangan web:
 
@@ -596,7 +604,10 @@ to  {
 
                             Animated Gradient Text
 
-## Loading Animations
+
+## Sesi 4
+
+### Loading Animations
 
 Loading animations adalah salah satu penggunaan paling umum dari CSS Animation. Mereka memberikan feedback visual kepada pengguna bahwa sesuatu sedang berlangsung.
 
@@ -773,7 +784,7 @@ Loading animations adalah salah satu penggunaan paling umum dari CSS Animation. 
 }
 ```
 
-## Performance & Best Practices
+### Performance & Best Practices
 
 Membuat animasi yang smooth dan performant adalah kunci untuk pengalaman pengguna yang baik. Berikut adalah tips dan best practices:
 
@@ -922,7 +933,10 @@ outline: 1px solid red;
 
 - Jangan lupa fallback untuk browser lama
 
-## Tips Advanced
+
+## Sesi 5
+
+### Tips Advanced
 
 ### 1. Animation dengan JavaScript Integration
 

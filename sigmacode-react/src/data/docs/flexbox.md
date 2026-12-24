@@ -1,4 +1,6 @@
-## CSS Flexbox Layout - Panduan Lengkap untuk Pemula
+## Sesi 1
+
+### CSS Flexbox Layout - Panduan Lengkap untuk Pemula
 
                  15 Januari 2024
                  SabilSigma
@@ -26,7 +28,7 @@
 
 - 7. Tips dan Best Practices
 
-## Pengenalan CSS Flexbox
+### Pengenalan CSS Flexbox
 
 CSS Flexbox (Flexible Box Layout) adalah sistem tata letak satu dimensi yang revolusioner untuk mengatur elemen dalam baris atau kolom. Flexbox memberikan cara yang efisien untuk mendistribusikan ruang dan menyelaraskan item dalam container, bahkan ketika ukurannya tidak diketahui atau dinamis.
 
@@ -46,7 +48,10 @@ Flexbox dirancang khusus untuk mengatasi masalah-masalah layout yang sering diha
 
 - Fleksibel: Item bisa grow, shrink, dan wrap otomatis
 
-## Konsep Dasar Flexbox
+
+## Sesi 2
+
+### Konsep Dasar Flexbox
 
 Flexbox bekerja dengan dua komponen utama: flex container (parent) dan flex items (children). Memahami terminologi dasar sangat penting:
 
@@ -100,7 +105,7 @@ C
 
 Main Axis: Vertikal  | Cross Axis: Horizontal 
 
-## Properti Flex Container
+### Properti Flex Container
 
 Flex container mengontrol bagaimana flex items diatur. Berikut properti-properti penting:
 
@@ -246,7 +251,10 @@ column-gap: 2rem;
 }
 ```
 
-## Properti Flex Items
+
+## Sesi 3
+
+### Properti Flex Items
 
 Flex items memiliki properti untuk mengontrol perilaku individual mereka:
 
@@ -397,7 +405,10 @@ Mengubah urutan visual item tanpa mengubah HTML:
 
 Visualisasi properti-properti CSS Flexbox
 
-## Contoh Praktis
+
+## Sesi 4
+
+### Contoh Praktis
 
 Mari kita lihat beberapa contoh praktis penggunaan Flexbox dalam kehidupan nyata:
 
@@ -524,7 +535,7 @@ Perfectly Centered!
 
 Tutorial praktek membuat layout dengan CSS Flexbox
 
-## Membuat Layout Responsive
+### Membuat Layout Responsive
 
 Flexbox sangat powerful untuk membuat layout responsive. Berikut beberapa teknik:
 
@@ -642,7 +653,10 @@ Layout klasik dengan header, footer, sidebar, dan main content:
 
 Responsive design dengan CSS Flexbox
 
-## Tips dan Best Practices
+
+## Sesi 5
+
+### Tips dan Best Practices
 
 ### 1. Gunakan Flexbox untuk 1D Layout
 
