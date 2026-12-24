@@ -357,9 +357,9 @@ export default function App() {
                       aria-label="Simpan bookmark"
                     >
                       {saved ? (
-                        <BookmarkCheck size="{15}" strokeWidth="{1.75}"/>
+                        <BookmarkCheck size={15} strokeWidth={1.75}/>
                       ) : (
-                        <Bookmark size="{15}" strokeWidth="{1.75}"/>
+                        <Bookmark size={15} strokeWidth={1.75}/>
                       )}
                     </button>
                   </div>
@@ -368,11 +368,11 @@ export default function App() {
                 </div>
                 <div className="doc-card-footer">
                   <span>
-                    <Calendar size="{12}" strokeWidth="{1.75}"/>
+                    <Calendar size={12} strokeWidth={1.75}/>
                     {formatDate(item.date)}
                   </span>
                   <span>
-                    <Clock size="{12}" strokeWidth="{1.75}"/>
+                    <Clock size={12} strokeWidth={1.75}/>
                     {item.readTime}
                   </span>
                 </div>
@@ -399,7 +399,7 @@ export default function App() {
             >
               <div className="doc-row-main">
                 <span className="doc-row-icon">
-                  <Icon size="{14}" strokeWidth="{1.75}"/>
+                  <Icon size={14} strokeWidth={1.75}/>
                 </span>
                 <span className="doc-row-title">{item.title}</span>
               </div>
@@ -416,9 +416,9 @@ export default function App() {
                   aria-label="Simpan bookmark"
                 >
                   {saved ? (
-                    <BookmarkCheck size="{14}" strokeWidth="{1.75}"/>
+                    <BookmarkCheck size={14} strokeWidth={1.75}/>
                   ) : (
-                    <Bookmark size="{14}" strokeWidth="{1.75}"/>
+                    <Bookmark size={14} strokeWidth={1.75}/>
                   )}
                 </button>
               </div>
@@ -441,7 +441,7 @@ export default function App() {
         />
       )}
 
-      <Sidebar onNavigate="{handleNavigate}" onOpenPalette="{()" open="{sidebarOpen}" path="{path}"> setPaletteOpen(true)}
+      <Sidebar open={sidebarOpen} path={path} onNavigate={handleNavigate} onOpenPalette={() => setPaletteOpen(true)}
         onCloseMobile={() => setSidebarOpen(false)}
         theme={theme}
         onToggleTheme={toggleTheme}
@@ -452,7 +452,7 @@ export default function App() {
       />
 
       <div className="workspace">
-        <TopBar breadcrumbs="{breadcrumbs}" contextOpen="{contextOpen}" hasContext="{Boolean(activeItem)}" onToggleSidebar="{()" sidebarOpen="{sidebarOpen}"> setSidebarOpen((v) => !v)}
+        <TopBar breadcrumbs={breadcrumbs} sidebarOpen={sidebarOpen} contextOpen={contextOpen} hasContext={Boolean(activeItem)} onToggleSidebar={() => setSidebarOpen((v) => !v)}
           onToggleContext={() => setContextOpen((v) => !v)}
           onOpenPalette={() => setPaletteOpen(true)}
           onNavigate={handleNavigate}
@@ -476,7 +476,7 @@ export default function App() {
                     </div>
                   </div>
 
-                  <AnalyticsDashboard bookmarks="{bookmarks}" events="{events}" items="{allItems}" onClearAnalytics="{clearAnalytics}" onSelectItem="{handleSelectItem}"/>
+                  <AnalyticsDashboard bookmarks={bookmarks} events={events} items={allItems} onClearAnalytics={clearAnalytics} onSelectItem={handleSelectItem}/>
 
                   <section className="section-block">
                     <div className="section-head">
@@ -487,7 +487,7 @@ export default function App() {
                         onClick={() => handleNavigate("/docs")}
                       >
                         <span>Lihat semua</span>
-                        <ArrowRight size="{13}" strokeWidth="{1.75}"/>
+                        <ArrowRight size={13} strokeWidth={1.75}/>
                       </button>
                     </div>
                     {renderCollection(sortItemsBy(articles, "newest").slice(0, 6), "")}
@@ -505,7 +505,7 @@ export default function App() {
 
                     <div className="page-toolbar">
                       <div className="inline-search">
-                        <Search size="{13}" strokeWidth="{1.75}"/>
+                        <Search size={13} strokeWidth={1.75}/>
                         <input
                           type="text"
                           value={listFilter}
@@ -538,7 +538,7 @@ export default function App() {
                         >
                           {viewMode === "list" && <span className="view-thumb" />}
                           <span className="view-fg">
-                            <List size="{13}" strokeWidth="{1.75}"/>
+                            <List size={13} strokeWidth={1.75}/>
                           </span>
                         </button>
                         <button
@@ -549,7 +549,7 @@ export default function App() {
                         >
                           {viewMode === "grid" && <span className="view-thumb" />}
                           <span className="view-fg">
-                            <LayoutGrid size="{13}" strokeWidth="{1.75}"/>
+                            <LayoutGrid size={13} strokeWidth={1.75}/>
                           </span>
                         </button>
                       </div>
@@ -570,7 +570,7 @@ export default function App() {
                     }
                     style={{ marginBottom: 16 }}
                   >
-                    <ArrowLeft size="{14}" strokeWidth="{1.75}"/>
+                    <ArrowLeft size={14} strokeWidth={1.75}/>
                     <span>
                       Kembali ke {activeItem.kind === "project" ? "Projects" : "Knowledge Base"}
                     </span>
@@ -581,11 +581,11 @@ export default function App() {
                   <div className="detail-meta" style={{ marginBottom: 20 }}>
                     <span className="doc-badge">{activeItem.category}</span>
                     <span>
-                      <Calendar size="{13}" strokeWidth="{1.75}"/>
+                      <Calendar size={13} strokeWidth={1.75}/>
                       {formatDate(activeItem.date)}
                     </span>
                     <span>
-                      <Clock size="{13}" strokeWidth="{1.75}"/>
+                      <Clock size={13} strokeWidth={1.75}/>
                       {activeItem.readTime}
                     </span>
                   </div>
@@ -593,7 +593,7 @@ export default function App() {
                   {currentDoc.status === "loading" && <Skeleton/>}
 
                   {currentDoc.status === "ok" && currentDoc.content.trim().length > 0 && (
-                    <MarkdownRenderer content="{currentDoc.content}"/>
+                    <MarkdownRenderer content={currentDoc.content}/>
                   )}
 
                   {(currentDoc.status === "missing" ||
@@ -602,7 +602,7 @@ export default function App() {
                       <p>{activeItem.excerpt}</p>
                       <p>{activeItem.content}</p>
                       <div className="detail-notice" style={{ marginTop: 24 }}>
-                        <Info 0, 2 flexShrink: marginTop: size="{16}" strokeWidth="{1.75}" style="{{" }}/>
+                        <Info size={16} strokeWidth={1.75} style={{ flexShrink: 0, marginTop: 2 }} />
                         <span>
                           Isi lengkap <code>src/data/docs/{activeItem.slug}.md</code> belum tersedia dari arsip <code>project-2/{activeItem.legacyFile}</code>.
                         </span>
@@ -614,7 +614,7 @@ export default function App() {
             </motion.div>
           </main>
 
-          <ContextPanel onClose="{()" open="{contextOpen}"> setContextOpen(false)}
+          <ContextPanel open={contextOpen} onClose={() => setContextOpen(false)}
             activeItem={activeItem}
             relatedItems={relatedItems}
             isSaved={activeItem ? bookmarks.includes(activeItem.id) : false}
@@ -627,7 +627,7 @@ export default function App() {
         </div>
       </div>
 
-      <CommandPalette onClose="{()" open="{paletteOpen}"> setPaletteOpen(false)}
+      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)}
         items={allItems}
         onSelectItem={handleSelectItem}
         onNavigate={handleNavigate}

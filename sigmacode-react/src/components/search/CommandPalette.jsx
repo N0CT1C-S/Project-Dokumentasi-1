@@ -119,7 +119,7 @@ function PaletteBody({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="palette-input-wrap">
-          <Search size="{15}" strokeWidth="{1.75}"/>
+          <Search size={15} strokeWidth={1.75} />
           <input
             ref={inputRef}
             className="palette-input"
@@ -153,7 +153,7 @@ function PaletteBody({
                       onClick={() => execute(entry)}
                     >
                       <span className="palette-item-left">
-                        <Icon size="{14}" strokeWidth="{1.75}"/>
+                        <Icon size={14} strokeWidth={1.75} />
                         <span className="palette-item-title">{entry.label}</span>
                       </span>
                       <span className="palette-item-meta">{entry.meta}</span>
@@ -177,7 +177,7 @@ function PaletteBody({
 export function CommandPalette(props) {
   return (
     <AnimatePresence>
-      {props.open && <PaletteBody {...props}/>}
+      {props.open && <PaletteBody {...props} />}
     </AnimatePresence>
   );
 }
