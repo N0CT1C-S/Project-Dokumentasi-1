@@ -158,8 +158,11 @@ function pad2(value) {
 }
 
 function formatDayKey(date) {
-  const d = startOfDay(date);
-  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
 }
 
 function formatWeekKey(date) {
