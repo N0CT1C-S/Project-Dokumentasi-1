@@ -95,21 +95,17 @@ export function AnalyticsDashboard({
         </div>
       </div>
 
-      <div className={`analytics-note ${demoMode ? "demo" : ""}`}>
-        <span className="analytics-note-left">
-          <Info size={13} strokeWidth={1.75} />
-          {demoMode ? (
+      {demoMode && (
+        <div className="analytics-note demo">
+          <span className="analytics-note-left">
+            <Info size={13} strokeWidth={1.75} />
             <span>
               Menampilkan data simulasi terpisah untuk pratinjau grafik. Tidak disimpan ke riwayat aktual.
             </span>
-          ) : (
-            <span>
-              Data kunjungan & pencarian dicatat lokal di browser ini (<code>localStorage</code>) karena backend belum tersedia.
-            </span>
-          )}
-        </span>
-        {demoMode && <span className="demo-tag">DATA DEMO</span>}
-      </div>
+          </span>
+          <span className="demo-tag">DATA DEMO</span>
+        </div>
+      )}
 
       <motion.div className="metrics-grid" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.22 }}>
         <div className="metric-card">
