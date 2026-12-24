@@ -8,17 +8,27 @@ export function buildDoc({
   title,
   excerpt,
   category,
-  tags,
+  level,
+  tags = [],
   date,
   readTime,
   lang,
+  objectives = [],
   concept,
+  points = [],
   syntax,
   code,
   explanation,
+  output,
+  diagram,
   usage,
+  scenarios = [],
   mistake,
   bestPractice,
+  exercise,
+  checklist = [],
+  officialUrl,
+  officialLabel,
   youtubeUrl,
   youtubeQuery,
   youtubeChannel,
@@ -26,6 +36,12 @@ export function buildDoc({
   video = null
 }) {
   const extra = catalogDetails[slug] || {};
+  const resolvedLevel = extra.level || level || null;
+  const mergedTags =
+    resolvedLevel && !tags.includes(resolvedLevel)
+      ? [...tags, resolvedLevel]
+      : [...tags];
+
   const ytUrl =
     youtubeUrl ||
     `https://www.youtube.com/results?search_query=${encodeURIComponent(
@@ -35,21 +51,42 @@ export function buildDoc({
     ? `YouTube Tutorial (${youtubeChannel}, English)`
     : "YouTube Tutorial (English)";
 
-  const refLines = [`- [${ytLabel}](${ytUrl})`];
+  const refLines = [];
+  if (officialUrl) {
+    refLines.push(`- [${officialLabel || "Dokumentasi Resmi"}](${officialUrl})`);
+  }
+  refLines.push(`- [${ytLabel}](${ytUrl})`);
   if (relatedTopics.length > 0) {
     refLines.push(`- Topik Terkait: ${relatedTopics.join(", ")}`);
   }
 
-  const parts = [
-    "## Konsep",
-    extra.concept ? `${concept}\n\n${extra.concept}` : concept,
-    "## Sintaks Dasar",
-    f + (lang || "text") + "\n" + syntax + "\n" + f
-  ];
+  const parts = [];
 
-  if (extra.points && extra.points.length > 0) {
+  if (resolvedLevel) {
+    parts.push(`**Tingkat:** ${resolvedLevel} | **Estimasi:** ${extra.readTime || readTime}`);
+  }
+
+  const allObjectives = extra.objectives || objectives;
+  if (allObjectives.length > 0) {
+    parts.push("## Tujuan Pembelajaran");
+    parts.push(allObjectives.map((item) => `- ${item}`).join("\n"));
+  }
+
+  parts.push("## Konsep Inti");
+  parts.push(extra.concept ? `${concept}\n\n${extra.concept}` : concept);
+
+  if (diagram) {
+    parts.push("## Diagram Alur");
+    parts.push(f + "text\n" + diagram + "\n" + f);
+  }
+
+  parts.push("## Sintaks Dasar");
+  parts.push(f + (lang || "text") + "\n" + syntax + "\n" + f);
+
+  const allPoints = extra.points || points;
+  if (allPoints.length > 0) {
     parts.push("## Poin Penting");
-    parts.push(extra.points.map((p) => `- ${p}`).join("\n"));
+    parts.push(allPoints.map((item) => `- ${item}`).join("\n"));
   }
 
   parts.push("## Contoh Kode");
@@ -58,11 +95,17 @@ export function buildDoc({
   parts.push("## Penjelasan Kode");
   parts.push(extra.explanation ? `${explanation}\n\n${extra.explanation}` : explanation);
 
-  if (extra.scenarios && extra.scenarios.length > 0) {
-    parts.push("## Skenario Penerapan");
-    parts.push(extra.scenarios.map((s) => `- ${s}`).join("\n"));
-  } else {
-    parts.push("## Penerapan");
+  if (output) {
+    parts.push("## Contoh Output");
+    parts.push(f + "text\n" + output + "\n" + f);
+  }
+
+  const allScenarios = extra.scenarios || scenarios;
+  if (allScenarios.length > 0) {
+    parts.push("## Penerapan Praktis");
+    parts.push(allScenarios.map((item) => `- ${item}`).join("\n"));
+  } else if (usage) {
+    parts.push("## Penerapan Praktis");
     parts.push(usage);
   }
 
@@ -72,9 +115,16 @@ export function buildDoc({
   parts.push("## Best Practices");
   parts.push(extra.bestPractice ? `${bestPractice}\n\n${extra.bestPractice}` : bestPractice);
 
-  if (extra.checklist && extra.checklist.length > 0) {
+  const resolvedExercise = extra.exercise || exercise;
+  if (resolvedExercise) {
+    parts.push("## Latihan Praktik");
+    parts.push(resolvedExercise);
+  }
+
+  const allChecklist = extra.checklist || checklist;
+  if (allChecklist.length > 0) {
     parts.push("## Checklist Cepat");
-    parts.push(extra.checklist.map((c) => `- [ ] ${c}`).join("\n"));
+    parts.push(allChecklist.map((item) => `- [ ] ${item}`).join("\n"));
   }
 
   parts.push("## Referensi Belajar");
@@ -88,7 +138,8 @@ export function buildDoc({
     title,
     excerpt,
     category,
-    tags,
+    level: resolvedLevel,
+    tags: mergedTags,
     date,
     readTime: extra.readTime || readTime,
     author: "SabilSigma",
