@@ -18,7 +18,6 @@ export default [
     usage: "Dipakai sebagai fondasi antarmuka aplikasi web, dokumentasi teknis, dan landing page sebelum diberi style CSS dan logika JavaScript.",
     mistake: "Menggunakan HTML untuk mengatur jarak atau warna visual menggunakan atribut lama seperti align atau bgcolor.",
     bestPractice: "Fokuskan HTML hanya pada makna dan struktur konten; serahkan tampilan ke CSS.",
-    officialUrl: "[https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content)",
     youtubeQuery: "HTML Full Course freeCodeCamp",
     youtubeChannel: "freeCodeCamp.org",
     relatedTopics: ["Struktur Dasar Dokumen HTML", "HTML Elements dan Attributes", "Semantic HTML"]
@@ -40,7 +39,6 @@ export default [
     usage: "Menjadi template awal setiap halaman statis maupun entry point SPA seperti index.html pada Vite.",
     mistake: "Melupakan tag meta viewport sehingga halaman tampak mengecil saat dibuka di ponsel.",
     bestPractice: "Selalu isi atribut lang pada tag html sesuai bahasa konten agar screen reader membaca dengan pelafalan tepat.",
-    officialUrl: "[https://developer.mozilla.org/en-US/docs/Web/HTML/Element/html](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/html)",
     youtubeQuery: "HTML Crash Course Traversy Media",
     youtubeChannel: "Traversy Media",
     relatedTopics: ["Pengenalan HTML", "SEO Dasar HTML", "HTML Elements dan Attributes"]
@@ -62,7 +60,6 @@ export default [
     usage: "Digunakan di seluruh elemen interaktif, seleksi CSS, serta manipulasi DOM dengan JavaScript.",
     mistake: "Menggunakan nilai id yang sama pada lebih dari satu elemen dalam satu halaman.",
     bestPractice: "Tulis nama tag dan atribut dengan huruf kecil dan selalu apit nilai atribut dengan tanda kutip ganda.",
-    officialUrl: "[https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes)",
     youtubeQuery: "HTML Elements and Attributes Bro Code",
     youtubeChannel: "Bro Code",
     relatedTopics: ["Pengenalan HTML", "Links dan Images", "Forms dan Input Types"]
@@ -84,7 +81,6 @@ export default [
     usage: "Sangat krusial untuk halaman artikel, dokumentasi, dan pembuatan Table of Contents otomatis.",
     mistake: "Memilih h4 hanya karena ukuran hurufnya terasa pas, padahal melompati h2 dan h3.",
     bestPractice: "Gunakan satu h1 untuk topik utama halaman dan atur ukuran visualnya menggunakan CSS.",
-    officialUrl: "[https://developer.mozilla.org/en-US/docs/Web/HTML/Element/Heading_Elements](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/Heading_Elements)",
     youtubeQuery: "HTML Tutorial for Beginners Programming with Mosh",
     youtubeChannel: "Programming with Mosh",
     relatedTopics: ["Text Formatting", "Semantic HTML", "SEO Dasar HTML"]
@@ -106,7 +102,6 @@ export default [
     usage: "Dipakai dalam panduan teknis, artikel blog, dan referensi CLI.",
     mistake: "Memakai b atau i untuk pesan peringatan penting yang seharusnya memakai strong atau em.",
     bestPractice: "Gunakan pre digabung code untuk blok kode multi-baris agar indentasi tetap terjaga.",
-    officialUrl: "[https://developer.mozilla.org/en-US/docs/Web/HTML/Element/strong](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/strong)",
     youtubeQuery: "HTML Text Formatting Bro Code",
     youtubeChannel: "Bro Code",
     relatedTopics: ["Heading dan Paragraph", "HTML Entities", "Semantic HTML"]
@@ -128,7 +123,6 @@ export default [
     usage: "Menghubungkan navigasi menu, tautan unduhan, galeri project, dan diagram dokumentasi.",
     mistake: "Membiarkan atribut alt kosong atau berisi nama file seperti img123.png pada gambar informatif.",
     bestPractice: "Gunakan format modern seperti WebP dan berikan alt deskriptif untuk gambar konten.",
-    officialUrl: "[https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img)",
     youtubeQuery: "HTML Links and Images The Net Ninja",
     youtubeChannel: "The Net Ninja",
     relatedTopics: ["HTML Elements dan Attributes", "HTML Accessibility", "HTML Best Practices"]
@@ -150,7 +144,6 @@ export default [
     usage: "Dipakai untuk daftar fitur, menu navigasi, instruksi instalasi, dan pasangan key-value metadata.",
     mistake: "Menaruh elemen div atau p langsung sebagai anak ul tanpa membungkusnya dalam li.",
     bestPractice: "Gunakan ul untuk menu navigasi di dalam tag nav agar struktur terbaca rapi oleh screen reader.",
-    officialUrl: "[https://developer.mozilla.org/en-US/docs/Web/HTML/Element/ul](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/ul)",
     youtubeQuery: "HTML Lists Bro Code",
     youtubeChannel: "Bro Code",
     relatedTopics: ["Semantic HTML", "Tables", "HTML Best Practices"]
@@ -172,7 +165,6 @@ export default [
     usage: "Menyajikan tabel referensi port, perbandingan spesifikasi, atau jadwal kegiatan.",
     mistake: "Menggunakan table untuk menyusun layout halaman website.",
     bestPractice: "Bungkus tabel lebar di dalam container dengan overflow-x: auto agar tetap rapi di layar mobile.",
-    officialUrl: "[https://developer.mozilla.org/en-US/docs/Web/HTML/Element/table](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/table)",
     youtubeQuery: "HTML Tables Tutorial Web Dev Simplified",
     youtubeChannel: "Web Dev Simplified",
     relatedTopics: ["Lists", "HTML Accessibility", "HTML Best Practices"]
@@ -194,7 +186,6 @@ export default [
     usage: "Dipakai pada form login, registrasi, pencarian, dan pengiriman tiket dukungan.",
     mistake: "Menghilangkan label dan hanya mengandalkan placeholder sebagai petunjuk kolom.",
     bestPractice: "Tetap lakukan validasi di sisi server karena validasi HTML hanya bekerja di browser.",
-    officialUrl: "[https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form)",
     youtubeQuery: "Learn HTML Forms Web Dev Simplified",
     youtubeChannel: "Web Dev Simplified",
     relatedTopics: ["HTML Accessibility", "HTML Elements dan Attributes", "HTML5 API"]
@@ -216,7 +207,6 @@ export default [
     usage: "Menjadi standar wajib pada platform dokumentasi, dashboard, dan aplikasi web modern.",
     mistake: "Menaruh lebih dari satu elemen main yang terlihat bersamaan dalam satu halaman.",
     bestPractice: "Gunakan div hanya untuk kebutuhan pembungkus tata letak CSS tanpa makna konten.",
-    officialUrl: "[https://developer.mozilla.org/en-US/docs/Glossary/Semantics](https://developer.mozilla.org/en-US/docs/Glossary/Semantics)",
     youtubeQuery: "Semantic HTML The Net Ninja",
     youtubeChannel: "The Net Ninja",
     relatedTopics: ["HTML Accessibility", "SEO Dasar HTML", "Heading dan Paragraph"]
@@ -238,7 +228,6 @@ export default [
     usage: "Menampilkan demo rekaman layar project, pratinjau suara, dan materi tutorial interaktif.",
     mistake: "Mengaktifkan autoplay dengan suara karena hampir semua browser modern memblokirnya.",
     bestPractice: "Sediakan poster dan subtitle agar media tetap jelas sebelum diputar maupun saat tanpa suara.",
-    officialUrl: "[https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video)",
     youtubeQuery: "HTML Audio and Video Bro Code",
     youtubeChannel: "Bro Code",
     relatedTopics: ["HTML5 API", "HTML Accessibility", "HTML Best Practices"]
@@ -260,7 +249,6 @@ export default [
     usage: "Penting saat menampilkan contoh kode HTML di halaman dokumentasi atau menghindari bug karakter khusus.",
     mistake: "Menulis tag mentah di dalam pre tanpa escaping sehingga browser langsung mengeksekusinya sebagai elemen.",
     bestPractice: "Gunakan named entity yang mudah dibaca dan hindari menyisipkan kode entitas spasi mentah seperti &#x20;.",
-    officialUrl: "[https://developer.mozilla.org/en-US/docs/Glossary/Entity](https://developer.mozilla.org/en-US/docs/Glossary/Entity)",
     youtubeQuery: "HTML Entities Programming with Mosh",
     youtubeChannel: "Programming with Mosh",
     relatedTopics: ["Text Formatting", "HTML Elements dan Attributes", "HTML Best Practices"]
@@ -282,7 +270,6 @@ export default [
     usage: "Diterapkan pada modal, command palette, drawer mobile, forms, dan tombol ikon tanpa teks.",
     mistake: "Membuat div dengan event onClick sebagai pengganti button sehingga tidak bisa diakses dengan tombol Tab dan Enter.",
     bestPractice: "Dahulukan elemen HTML native sebelum menambah atribut ARIA tambahan.",
-    officialUrl: "[https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility)",
     youtubeQuery: "Web Accessibility Crash Course freeCodeCamp",
     youtubeChannel: "freeCodeCamp.org",
     relatedTopics: ["Semantic HTML", "Forms dan Input Types", "Tables"]
@@ -304,7 +291,6 @@ export default [
     usage: "Wajib diterapkan pada dokumentasi publik, artikel blog, dan halaman portofolio.",
     mistake: "Memakai judul halaman yang sama persis di seluruh halaman website.",
     bestPractice: "Buat title singkat di bawah 60 karakter dan meta description deskriptif sekitar 140 sampai 160 karakter.",
-    officialUrl: "[https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meta](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meta)",
     youtubeQuery: "HTML SEO Meta Tags Fireship",
     youtubeChannel: "Fireship",
     relatedTopics: ["Struktur Dasar Dokumen HTML", "Heading dan Paragraph", "Semantic HTML"]
@@ -326,7 +312,6 @@ export default [
     usage: "Cocok untuk FAQ dokumentasi, panel detail tambahan, dan penyimpanan preferensi lokal.",
     mistake: "Membangun ulang perilaku modal dan accordion yang rumit tanpa memanfaatkan fitur native browser.",
     bestPractice: "Cek dukungan browser dan sediakan fallback aman jika memakai API sensitif seperti Clipboard atau Notifications.",
-    officialUrl: "[https://developer.mozilla.org/en-US/docs/Web/API](https://developer.mozilla.org/en-US/docs/Web/API)",
     youtubeQuery: "HTML Dialog Element Web Dev Simplified",
     youtubeChannel: "Web Dev Simplified",
     relatedTopics: ["Forms dan Input Types", "Audio dan Video", "HTML Best Practices"]
@@ -348,7 +333,6 @@ export default [
     usage: "Menjadi standar pengecekan sebelum commit pada proyek web statis maupun Components JSX di React.",
     mistake: "Menulis struktur HTML bersarang terlalu dalam (div soup) hingga sulit dirawat.",
     bestPractice: "Validasi berkala dengan validator W3C, pastikan semua gambar punya alt, dan jaga indentasi konsisten 2 spasi.",
-    officialUrl: "[https://developer.mozilla.org/en-US/docs/Web/HTML](https://developer.mozilla.org/en-US/docs/Web/HTML)",
     youtubeQuery: "HTML in 100 Seconds Fireship",
     youtubeChannel: "Fireship",
     relatedTopics: ["Semantic HTML", "HTML Accessibility", "SEO Dasar HTML"]

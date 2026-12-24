@@ -1,6 +1,4 @@
-import { LANGUAGE_DOCS_URL } from "./languageMeta";
-
-const f = "```";
+const f = "\x60\x60\x60";
 
 export function buildDoc({
   id,
@@ -19,24 +17,22 @@ export function buildDoc({
   usage,
   mistake,
   bestPractice,
-  officialUrl,
+  youtubeUrl,
   youtubeQuery,
   youtubeChannel,
   relatedTopics = [],
   video = null
 }) {
-  const docUrl = officialUrl || LANGUAGE_DOCS_URL[category] || "https://developer.mozilla.org/";
-  const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(
-    youtubeQuery || `${category} ${title} tutorial`
-  )}`;
+  const ytUrl =
+    youtubeUrl ||
+    `https://www.youtube.com/results?search_query=${encodeURIComponent(
+      youtubeQuery || `${category} ${title} tutorial`
+    )}`;
   const ytLabel = youtubeChannel
     ? `YouTube Tutorial (${youtubeChannel}, English)`
     : "YouTube Tutorial (English)";
 
-  const refLines = [
-    `- [Official Documentation (${category})](${docUrl})`,
-    `- [${ytLabel}](${ytUrl})`
-  ];
+  const refLines = [`- [${ytLabel}](${ytUrl})`];
 
   if (relatedTopics.length > 0) {
     refLines.push(`- Topik Terkait: ${relatedTopics.join(", ")}`);
