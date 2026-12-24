@@ -78,6 +78,14 @@ const legacyArticles = [
     id: "article:4",
     kind: "article",
     slug: "selector",
+    video: {
+      id: "l1mER1bV0N0",
+      url: "https://www.youtube.com/watch?v=l1mER1bV0N0",
+      title: "Learn Every CSS Selector In 20 Minutes",
+      channel: "Web Dev Simplified",
+      language: "English",
+      duration: "19:38"
+    },
     legacyFile: "selector.html",
     title: "CSS Selectors - Memilih Element dengan Tepat",
     excerpt: "Panduan lengkap CSS Selectors dari basic hingga advanced. Pelajari cara memilih element HTML dengan efisien.",

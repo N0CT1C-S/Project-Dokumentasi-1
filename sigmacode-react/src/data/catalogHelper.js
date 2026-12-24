@@ -22,7 +22,8 @@ export function buildDoc({
   officialUrl,
   youtubeQuery,
   youtubeChannel,
-  relatedTopics = []
+  relatedTopics = [],
+  video = null
 }) {
   const docUrl = officialUrl || LANGUAGE_DOCS_URL[category] || "https://developer.mozilla.org/";
   const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(
@@ -72,6 +73,7 @@ export function buildDoc({
     date,
     readTime,
     author: "SabilSigma",
+    video,
     body: parts.join("\n\n")
   };
 }
