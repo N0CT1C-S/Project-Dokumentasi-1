@@ -40,61 +40,6 @@ export function AnalyticsDashboard({
   return (
     <section className="analytics-wrap">
       <div className="analytics-controls">
-        <div className="analytics-control-group">
-          <div className="seg-group" role="group" aria-label="Rentang waktu">
-            {[7, 30, 90].map((d) => (
-              <button
-                key={d}
-                type="button"
-                className={`seg-btn ${rangeDays === d ? "active" : ""}`}
-                aria-pressed={rangeDays === d}
-                onClick={() => setRangeDays(d)}
-              >
-                {d} Hari
-              </button>
-            ))}
-          </div>
-
-          <div className="seg-group" role="group" aria-label="Granularitas tren">
-            {[
-              { id: "daily", label: "Harian" },
-              { id: "weekly", label: "Mingguan" },
-              { id: "monthly", label: "Bulanan" }
-            ].map((g) => (
-              <button
-                key={g.id}
-                type="button"
-                className={`seg-btn ${granularity === g.id ? "active" : ""}`}
-                aria-pressed={granularity === g.id}
-                onClick={() => setGranularity(g.id)}
-              >
-                {g.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="analytics-control-group">
-          <button
-            type="button"
-            className={`icon-btn ${demoMode ? "active" : ""}`}
-            onClick={() => setDemoMode((v) => !v)}
-          >
-            <span>{demoMode ? "Kembali ke Data Aktual" : "Contoh Demo"}</span>
-          </button>
-
-          {!demoMode && events.length > 0 && (
-            <button
-              type="button"
-              className="icon-btn"
-              onClick={onClearAnalytics}
-              title="Reset data tracking lokal"
-            >
-              <RotateCcw size={13} strokeWidth={1.75} />
-              <span>Reset</span>
-            </button>
-          )}
-        </div>
       </div>
 
       {demoMode && (
