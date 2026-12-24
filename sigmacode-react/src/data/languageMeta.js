@@ -15,7 +15,7 @@ export const LANGUAGE_CHART_COLORS = {
   HTML: "#e34f26",
   CSS: "#2563eb",
   JavaScript: "#eab308",
-  Rust: "#ea580c",
+  Rust: "#b87333",
   Kotlin: "#7c3aed",
   "C++": "#0f766e",
   "C#": "#9333ea",
