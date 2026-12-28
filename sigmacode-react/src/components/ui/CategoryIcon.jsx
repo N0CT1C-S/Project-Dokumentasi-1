@@ -39,6 +39,17 @@ const CATEGORY_ICONS = {
 };
 
 export function CategoryIcon({ category, kind = "article", size = 15 }) {
+  if (category === "NoctFlow") {
+    return (
+      <img
+        src="/img/logo_noctflow.jpg"
+        alt="NoctFlow"
+        width={size}
+        height={size}
+        style={{ width: size, height: size, objectFit: "contain", borderRadius: 3, flexShrink: 0 }}
+      />
+    );
+  }
   if (isLanguageCategory(category)) {
     return <LanguageIcon name={category} size={size} />;
   }
