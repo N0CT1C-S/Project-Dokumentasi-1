@@ -41,29 +41,17 @@ const CATEGORY_ICONS = {
 export function CategoryIcon({ category, kind = "article", size = 15 }) {
   if (category === "NoctFlow") {
     return (
-      <svg
-        width={size}
-        height={size}
-        viewBox="0 0 24 24"
-        fill="none"
-        aria-hidden="true"
-        style={{ flexShrink: 0 }}
+      <span
+        style={{
+          fontWeight: 800,
+          fontSize: 13,
+          letterSpacing: "-0.03em",
+          lineHeight: 1,
+          flexShrink: 0
+        }}
       >
-        <path
-          d="M5 19V5L19 19V5"
-          stroke="currentColor"
-          strokeWidth="2.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M15 5H19V9"
-          stroke="#f97316"
-          strokeWidth="2.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
+        Noc<span style={{ color: "#f97316" }}>t</span>Flow
+      </span>
     );
   }
   if (isLanguageCategory(category)) {
