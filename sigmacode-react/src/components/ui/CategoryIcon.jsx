@@ -34,7 +34,8 @@ const CATEGORY_ICONS = {
   "Installation Guides": Download,
   "Configuration Guides": Settings2,
   "Technical References": FileText,
-  "Cheat Sheets": ListChecks
+  "Cheat Sheets": ListChecks,
+  NoctFlow: Workflow
 };
 
 export function CategoryIcon({ category, kind = "article", size = 15 }) {

@@ -28,7 +28,8 @@ export const docCategories = [
   "Configuration Guides",
   "Troubleshooting",
   "Technical References",
-  "Cheat Sheets"
+  "Cheat Sheets",
+  "NoctFlow"
 ];
 
 export function slugifyCategory(name) {
