@@ -40,13 +40,23 @@ const CATEGORY_ICONS = {
 
 export function CategoryIcon({ category, kind = "article", size = 15 }) {
   if (category === "NoctFlow") {
+    const isLight =
+      typeof document !== "undefined" &&
+      (document.documentElement.classList.contains("light") ||
+        document.documentElement.getAttribute("data-theme") === "light" ||
+        document.body.classList.contains("light"));
     return (
       <img
-        src="/img/logo_noctflow.jpg"
+        src={isLight ? "/img/malam.jpg" : "/img/logo_noctflow.jpg"}
         alt="NoctFlow"
-        width={size}
-        height={size}
-        style={{ width: size, height: size, objectFit: "contain", borderRadius: 3, flexShrink: 0 }}
+        style={{
+          height: Math.max(size + 6, 22),
+          width: "auto",
+          maxWidth: 72,
+          objectFit: "contain",
+          borderRadius: 4,
+          flexShrink: 0
+        }}
       />
     );
   }
