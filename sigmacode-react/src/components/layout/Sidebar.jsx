@@ -194,7 +194,7 @@ export function Sidebar({
                         <span className="nav-item-fg">
                           <span className="nav-item-left" style={{ gap: 7 }}>
                             <CategoryIcon category={cat} size={13} />
-                            <span className="nav-item-text">{cat}</span>
+                            {cat !== "NoctFlow" && <span className="nav-item-text">{cat}</span>}
                           </span>
                           {count > 0 && <span className="nav-badge">{count}</span>}
                         </span>
