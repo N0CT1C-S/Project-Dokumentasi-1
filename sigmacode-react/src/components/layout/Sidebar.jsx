@@ -193,7 +193,7 @@ export function Sidebar({
                         {active && <span className="nav-item-bg" />}
                         <span className="nav-item-fg">
                           <span className="nav-item-left" style={{ gap: 7 }}>
-                            <CategoryIcon category={cat} size={13} />
+                            <CategoryIcon category={cat} size={13} mode="wordmark" />
                             {cat !== "NoctFlow" && <span className="nav-item-text">{cat}</span>}
                           </span>
                           {count > 0 && <span className="nav-badge">{count}</span>}
